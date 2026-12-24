@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My 2027 Vision Board | 2027 Bloom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        
+<!-- 2027 BLOOM VISION BOARD -->
+<section id="vision-board" class="vb-page">
+
+    <header class="vb-heading">
+        <span class="vb-eyebrow">✧ DREAM IT · SEE IT · BECOME IT ✧</span>
+        <h1>My Vision Board</h1>
+        <p>Every dream has a place to bloom.</p>
+    </header>
+
+    <!-- RADIAL FLOWER NAVIGATION -->
+    <div class="vb-flower-wrap">
+        <div class="vb-flower" id="vb-flower">
+
+            <button class="vb-petal" data-category="Dream Lifestyle"
+                style="--x:50%;--y:4%"> 
+                <span>🦢</span><small>Dream Lifestyle</small>
+            </button>
+
+            <button class="vb-petal" data-category="Career & Education"
+                style="--x:76%;--y:12%">
+                <span>🎓</span><small>Career & Education</small>
+            </button>
+
+            <button class="vb-petal" data-category="Financial Freedom"
+                style="--x:94%;--y:35%">
+                <span>💎</span><small>Financial Freedom</small>
+            </button>
+
+            <button class="vb-petal" data-category="Business"
+                style="--x:94%;--y:65%">
+                <span>🌷</span><small>Business</small>
+            </button>
+
+            <button class="vb-petal" data-category="Love & Relationships"
+                style="--x:76%;--y:88%">
+                <span>💕</span><small>Love & Relationships</small>
+            </button>
+
+            <button class="vb-petal" data-category="Faith & Spirituality"
+                style="--x:50%;--y:96%">
+                <span>🕊️</span><small>Faith & Spirituality</small>
+            </button>
+
+            <button class="vb-petal" data-category="Health & Wellness"
+                style="--x:24%;--y:88%">
+                <span>🦋</span><small>Health & Wellness</small>
+            </button>
+
+            <button class="vb-petal" data-category="Travel & Adventure"
+                style="--x:6%;--y:65%">
+                <span>✈️</span><small>Travel & Adventure</small>
+            </button>
+
+            <button class="vb-petal" data-category="Personal Growth"
+                style="--x:6%;--y:35%">
+                <span>✨</span><small>Personal Growth</small>
+            </button>
+
+            <button class="vb-petal" data-category="Dream Home"
+                style="--x:24%;--y:12%">
+                <span>🏡</span><small>Dream Home</small>
+            </button>
+
+            <button class="vb-centre" id="vb-show-all">
+                <span>✧</span>
+                <strong>My 2027</strong>
+                <small>♡ MY YEAR ♡</small>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- BOARD CONTENT -->
+    <div class="vb-board-heading">
+        <div>
+            <span class="vb-eyebrow">MY DREAMS, MY DESTINY</span>
+            <h2 id="vb-current-title">Everything I'm Becoming</h2>
+            <p id="vb-current-description">All the beautiful things I'm calling into my life.</p>
+        </div>
+
+        <button id="vb-add-category" class="vb-glass-button">
+            + New category
+        </button>
+    </div>
+
+    <!-- ADD CONTENT -->
+    <div class="vb-toolbar">
+        <button class="vb-add-button" data-type="picture">♡ Add picture</button>
+        <button class="vb-add-button" data-type="quote">“ ” Add quote</button>
+        <button class="vb-add-button" data-type="note">✎ Add note</button>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="vb-empty" class="vb-empty">
+        <div class="vb-empty-flower">✿</div>
+        <h3>Your dreams are waiting to bloom...</h3>
+        <p>Start by adding a picture, a favourite quote or a little note to your vision board.</p>
+        <div class="vb-empty-actions">
+            <button class="vb-add-button" data-type="picture">♡ Add your first picture</button>
+            <button class="vb-add-button" data-type="quote">“ ” Write a quote</button>
+            <button class="vb-add-button" data-type="note">✎ Write a note</button>
+        </div>
+    </div>
+
+    <!-- COLLAGE -->
+    <div id="vb-collage" class="vb-collage"></div>
+
+    <!-- ADD / EDIT ITEM MODAL -->
+    <div id="vb-modal" class="vb-modal" hidden>
+        <div class="vb-modal-content">
+            <button id="vb-close-modal" class="vb-close">×</button>
+
+            <span class="vb-eyebrow">✧ A LITTLE PIECE OF YOUR FUTURE ✧</span>
+            <h2 id="vb-modal-title">Add to your dreams</h2>
+
+            <label for="vb-item-category">Category</label>
+            <select id="vb-item-category"></select>
+
+            <div id="vb-picture-fields" hidden>
+                <label for="vb-picture-file">Choose a photograph</label>
+                <input id="vb-picture-file" type="file" accept="image/*">
+                <img id="vb-image-preview" alt="Image preview" hidden>
+                <label for="vb-picture-caption">Caption</label>
+                <textarea id="vb-picture-caption" placeholder="Describe this dream..."></textarea>
+            </div>
+
+            <div id="vb-quote-fields" hidden>
+                <label for="vb-quote-text">Your quote</label>
+                <textarea id="vb-quote-text" placeholder="Write something beautiful..."></textarea>
+                <label for="vb-quote-author">Author (optional)</label>
+                <input id="vb-quote-author" type="text" placeholder="Who said it?">
+            </div>
+
+            <div id="vb-note-fields" hidden>
+                <label for="vb-note-title">Title</label>
+                <input id="vb-note-title" type="text" placeholder="Give your dream a name">
+                <label for="vb-note-text">Your intention or manifestation</label>
+                <textarea id="vb-note-text" placeholder="Write your heart out..."></textarea>
+            </div>
+
+            <button id="vb-save-item" class="vb-save-button">Save to my vision board ✧</button>
+            <p id="vb-error" class="vb-error" role="alert"></p>
+        </div>
+    </div>
+
+    <!-- CUSTOM CATEGORY MODAL -->
+    <div id="vb-category-modal" class="vb-modal" hidden>
+        <div class="vb-modal-content">
+            <button id="vb-close-category" class="vb-close">×</button>
+            <h2>Create a new petal</h2>
+            <label for="vb-category-name">Category name</label>
+            <input id="vb-category-name" type="text" placeholder="My new dream...">
+            <button id="vb-save-category" class="vb-save-button">Add my category ✧</button>
+            <p id="vb-category-error" class="vb-error" role="alert"></p>
+        </div>
+    </div>
+
+    <p id="vb-status" class="vb-status" role="status"></p>
+
+</section>
+
+<a href="index.html" class="nav-link">
+         ✧ Back to Dashboard
+      </a>
+
+
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,530 @@
+
+/* =========================================
+   2027 BLOOM — THE JOURNAL
+========================================= */
+
+.journal-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(83, 119, 174, 0.22), transparent 55%),
+        linear-gradient(135deg, #0b172c, #142744 55%, #101c32);
+    color: #F5F8FD;
+}
+
+/* MAIN JOURNAL AREA */
+
+.journal-main {
+    padding: 45px 35px;
+    min-height: 100vh;
+}
+
+.journal-container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.journal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.journal-eyebrow {
+    color: #A9C5E8;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.journal-header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400;
+    color: #F5F8FD;
+    margin: 0;
+}
+
+.journal-header h1 span {
+    color: #A9C5E8;
+}
+
+.journal-subtitle {
+    color: #B8C9DF;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.journal-date {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #C9D8EA;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.journal-date strong {
+    font-size: 22px;
+    color: #FFFFFF;
+}
+
+.journal-date span:last-child {
+    color: #D3A9CC;
+    font-size: 20px;
+}
+
+/* JOURNAL NAVIGATION */
+
+.journal-library {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.journal-tab {
+    border: 1px solid rgba(169, 197, 232, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #D8E4F3;
+    padding: 11px 16px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.journal-tab:hover {
+    background: rgba(169, 197, 232, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.journal-tab.active {
+    background: linear-gradient(135deg, #A9C5E8, #D5B7D7);
+    color: #172943;
+    border-color: transparent;
+    box-shadow: 0 5px 20px rgba(169, 197, 232, 0.2);
+}
+
+/* THE OPEN BOOK */
+
+.journal-book {
+    position: relative;
+    padding: 18px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #263D5C, #14243D);
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.book-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* BOTH PAPER PAGES */
+
+.book-page {
+    position: relative;
+    min-height: 650px;
+    padding: 45px 42px 35px;
+    color: #344967;
+    background-color: #F5F0E6;
+    background-image:
+        radial-gradient(rgba(112, 91, 67, 0.07) 0.6px, transparent 0.6px),
+        linear-gradient(90deg, rgba(255,255,255,0.3), transparent 35%);
+    background-size: 5px 5px, 100% 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.left-page {
+    border-radius: 9px 0 0 9px;
+    box-shadow: inset -12px 0 20px rgba(69, 54, 39, 0.08);
+}
+
+.right-page {
+    border-radius: 0 9px 9px 0;
+    box-shadow: inset 12px 0 20px rgba(69, 54, 39, 0.08);
+}
+
+/* CENTRE BOOK SPINE */
+
+.book-spread::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 18px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        rgba(70, 55, 39, 0.02),
+        rgba(70, 55, 39, 0.19),
+        rgba(255, 255, 255, 0.35),
+        rgba(70, 55, 39, 0.04)
+    );
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* PAPER DECORATIONS */
+
+.page-decoration {
+    color: #A9A0B5;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8797AD;
+    margin-bottom: 10px;
+}
+
+.page-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: 400;
+    color: #344F75;
+    margin: 0;
+}
+
+.page-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #65758C;
+    max-width: 280px;
+}
+
+.page-divider {
+    color: #B8A5BE;
+    text-align: center;
+    margin: 22px 0;
+    font-size: 13px;
+}
+
+/* LEFT PAGE ENTRY LIBRARY */
+
+.library-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.library-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #344F75;
+    margin: 0;
+}
+
+.library-heading button {
+    border: 1px solid #B5C3D5;
+    background: rgba(169, 197, 232, 0.2);
+    color: #344F75;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.library-heading button:hover {
+    background: #DCE6F2;
+    transform: translateY(-2px);
+}
+
+.empty-journal {
+    font-family: 'Dancing Script', cursive;
+    color: #8D9AAF;
+    font-size: 23px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* RIGHT PAGE WRITING HEADER */
+
+.writing-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.writing-header h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: 400;
+    color: #344F75;
+    margin: 0;
+}
+
+.bookmark-ribbon {
+    display: inline-block;
+    color: #C58EBB;
+    font-size: 30px;
+    padding: 5px;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.1));
+}
+
+/* WRITING MODE SWITCH */
+
+.writing-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.writing-mode {
+    background: transparent;
+    border: 1px solid #CBD4DF;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: #64758D;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.writing-mode.active {
+    background: #DCE6F2;
+    color: #344F75;
+    border-color: #A9C5E8;
+}
+
+/* WRITING PAPER */
+
+.paper-writing-area {
+    flex: 1;
+    min-height: 350px;
+    position: relative;
+    padding-left: 18px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 34px,
+            rgba(122, 151, 183, 0.28) 35px
+        );
+    border-left: 1px solid rgba(199, 142, 187, 0.55);
+    background-position: 0 12px;
+}
+
+.entry-title-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #344F75;
+    margin-bottom: 12px;
+}
+
+.entry-title-input::placeholder {
+    color: #A5AFC0;
+    font-style: italic;
+}
+
+.journal-writing {
+    width: 100%;
+    min-height: 300px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #35527B;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+    line-height: 35px;
+    padding: 0;
+}
+
+.journal-writing::placeholder {
+    color: #A2AFC0;
+    opacity: 0.85;
+}
+
+/* HANDWRITING MODE */
+
+.journal-writing.handwriting-mode {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+}
+
+/* PAGE FOOTERS */
+
+.left-page-footer,
+.right-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 25px;
+    color: #8797AD;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+}
+
+.right-page-footer {
+    flex-wrap: wrap;
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-controls button {
+    border: none;
+    background: #E1E8F0;
+    color: #344F75;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.page-controls button:hover {
+    background: #C8D8EB;
+    transform: scale(1.1);
+}
+
+#page-number {
+    font-size: 10px;
+    color: #65758C;
+}
+
+/* BOOK CONTROLS */
+
+.book-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 5px 2px;
+}
+
+.book-controls button {
+    border: 1px solid rgba(169, 197, 232, 0.35);
+    background: rgba(255, 255, 255, 0.07);
+    color: #E3ECF8;
+    border-radius: 25px;
+    padding: 11px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-controls button:hover {
+    background: rgba(169, 197, 232, 0.2);
+    transform: translateY(-2px);
+}
+
+/* JOURNAL FOOTNOTE */
+
+.journal-quote {
+    text-align: center;
+    margin: 35px 0 15px;
+}
+
+.journal-quote p {
+    font-family: 'Great Vibes', cursive;
+    color: #D3E2F4;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.journal-quote span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #A9C5E8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .journal-main {
+        padding: 30px 18px;
+    }
+
+    .book-page {
+        padding: 30px 25px;
+    }
+
+    .journal-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .book-spread {
+        grid-template-columns: 1fr;
+    }
+
+    .book-spread::after {
+        display: none;
+    }
+
+    .book-page {
+        min-height: 560px;
+        border-radius: 8px;
+    }
+
+    .left-page {
+        margin-bottom: 12px;
+    }
+
+    .journal-library {
+        gap: 7px;
+    }
+
+    .journal-tab {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .book-controls {
+        flex-direction: column;
+    }
+
+    .book-controls button {
+        width: 100%;
+    }
+
+}

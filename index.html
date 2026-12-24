@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+     <title>2027 Bloom | My Year of Becoming</title>
+
+    <!-- Elegant fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo-area">
+                <span class="logo-star">✧</span>
+                <h2>2027 Bloom</h2>
+                <p>My year of becoming</p>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="#dashboard" class="nav-link active" data-page="dashboard-page">
+                  <span>✧</span> Dashboard
+               </a>
+
+              <a href="vision-board.html" class="nav-link">
+                <span>♡</span> Vision Board
+            </a>
+                <a href="goals.html" class="nav-link">
+                    <span>☾</span> Goals
+                </a>
+
+                <a href="planner.html" class="nav-link">
+               <span>✿</span>
+                Planner
+                </a>
+               
+                <a href="#" class="nav-link">
+                    <span>❀</span> Habit Tracker
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>♔</span> Finance
+                </a>
+
+                <a href="journal.html" class="nav-link">
+                    <span>✎</span> Journal
+                </a>
+
+                
+
+                <a href="#" class="nav-link">
+                    <span>☆</span> Bucket List
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+        <main class="main-content">
+
+            <section id="dashboard-page" class="app-page active">
+
+            <header class="welcome-section">
+                <p id="current-date"></p>
+
+                <h1>
+                    Welcome to your
+                    <span>becoming era.</span>
+                </h1>
+
+                <p>
+                    A little progress every day
+                    creates a beautiful tomorrow. ✧
+                </p>
+            </header>
+
+            <!-- More dashboard sections will go here -->
+        
+<!-- TODAY'S PRIORITIES -->
+<section class="priorities-section">
+
+
+<!-- BLOOM WIDGETS -->
+<section class="bloom-widgets">
+
+    <!-- DAILY AFFIRMATION -->
+    <div class="bloom-widget affirmation-widget">
+        <span class="widget-decoration">✧ ♡ ✧</span>
+        <p class="little-label">A LOVE LETTER TO YOURSELF</p>
+        <h3>Dear beautiful,</h3>
+        <p class="affirmation-text">
+            You are allowed to grow at your own pace.
+            Your dreams are valid, and your future is beautiful.
+        </p>
+        <span class="affirmation-signature">With love, you. ♡</span>
+    </div>
+
+    <!-- MINI CALENDAR -->
+    <div class="bloom-widget calendar-widget">
+        <div class="widget-heading">
+            <h3>My little calendar</h3>
+            <span>✧</span>
+        </div>
+
+        <div class="calendar-month">
+            <button id="previous-month" type="button">‹</button>
+            <h4 id="calendar-month"></h4>
+            <button id="next-month" type="button">›</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-days"></div>
+    </div>
+
+    <!-- MOOD DIARY -->
+    <div class="bloom-widget mood-widget">
+        <div class="widget-heading">
+            <h3>Today's mood</h3>
+            <span>♡</span>
+        </div>
+
+        <p class="little-label">How is your heart feeling today?</p>
+
+        <div class="mood-options">
+            <button type="button" data-mood="Happy">
+                <span>☺</span>
+                Happy
+            </button>
+
+            <button type="button" data-mood="Loved">
+                <span>♡</span>
+                Loved
+            </button>
+
+            <button type="button" data-mood="Okay">
+                <span>☻</span>
+                Okay
+            </button>
+
+            <button type="button" data-mood="Tired">
+                <span>☾</span>
+                Tired
+            </button>
+        </div>
+
+        <p id="mood-message">Choose how you're feeling today. ♡</p>
+    </div>
+
+    <!-- HYDRATION TRACKER -->
+    <div class="bloom-widget hydration-widget">
+        <div class="widget-heading">
+            <h3>Hydration diary</h3>
+            <span>♡</span>
+        </div>
+
+        <p class="little-label">A little reminder to care for yourself.</p>
+
+        <div class="water-glasses" id="water-glasses">
+            <button type="button" class="water-glass" aria-label="Glass 1">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 2">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 3">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 4">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 5">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 6">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 7">♡</button>
+            <button type="button" class="water-glass" aria-label="Glass 8">♡</button>
+        </div>
+
+        <p id="water-count">0 of 8 glasses</p>
+    </div>
+
+</section>
+
+</section>
+
+    <div class="section-heading">
+        <div>
+            <p class="little-label">A little progress every day</p>
+            <h2>Today's little promises to myself <span>♡</span></h2>
+        </div>
+
+        <div class="priority-progress">
+            <div class="progress-circle">
+                <span id="progress-number">0%</span>
+            </div>
+            <p>Daily progress</p>
+        </div>
+    </div>
+
+    <div class="priorities-card">
+
+        <div class="priority-top">
+            <h3>My priorities ✧</h3>
+            <span id="task-count">0 completed</span>
+        </div>
+
+        <div class="task-list" id="task-list">
+
+            <label class="priority-task">
+                <input type="checkbox" class="task-checkbox">
+                <span>Complete my assignments</span>
+                <span class="task-star">✧</span>
+            </label>
+
+            <label class="priority-task">
+                <input type="checkbox" class="task-checkbox">
+                <span>Work on my yearly goals</span>
+                <span class="task-star">♡</span>
+            </label>
+
+            <label class="priority-task">
+                <input type="checkbox" class="task-checkbox">
+                <span>Read for 30 minutes</span>
+                <span class="task-star">✦</span>
+            </label>
+
+            <label class="priority-task">
+                <input type="checkbox" class="task-checkbox">
+                <span>Take care of myself</span>
+                <span class="task-star">✧</span>
+            </label>
+
+        </div>
+
+        <div class="add-task-area">
+            <input type="text" id="new-task"
+                placeholder="Add another little promise...">
+            <button type="button" id="add-task">+ Add task</button>
+        </div>
+
+        <p class="priority-footer">
+            You're doing better than you think. Keep blooming. ♡
+        </p>
+
+    </div>
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

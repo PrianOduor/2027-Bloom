@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2027 Bloom | My Planner</title>
+
+    <!-- Elegant fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="planner-body">
+
+    <!-- SIDEBAR -->
+    <!-- Copy your complete sidebar from index.html here -->
+
+    <main class="main-content planner-main">
+
+        <div class="planner-container">
+
+            <!-- PLANNER HEADER -->
+            <header class="planner-header">
+                <div>
+                    <span class="planner-eyebrow">✧ YOUR TIME, YOUR MAGIC ✧</span>
+                    <h1>My <span>Planner</span></h1>
+                    <p>A beautiful life is built one intentional day at a time.</p>
+                </div>
+
+                <div class="planner-date-card">
+                    <span>♡ TODAY IS</span>
+                    <h3 id="planner-today"></h3>
+                </div>
+            </header>
+
+            <!-- PLANNER NAVIGATION -->
+            <nav class="planner-navigation">
+                <button class="planner-tab active" data-view="monthly">☾ Monthly</button>
+                <button class="planner-tab" data-view="weekly">✧ Weekly</button>
+                <button class="planner-tab" data-view="daily">♡ Daily</button>
+                <button class="planner-tab" data-view="yearly">☆ 52 Weeks</button>
+                <button class="planner-tab" data-view="balance">❀ Life Balance</button>
+            </nav>
+
+            <!-- MONTHLY PLANNER -->
+            <section class="planner-view active" id="monthly-view">
+
+                <div class="calendar-heading">
+                    <div>
+                        <span class="section-eyebrow">✧ YOUR MONTH AT A GLANCE</span>
+                        <h2 id="calendar-month-year"></h2>
+                    </div>
+
+                    <div class="calendar-controls">
+                        <button id="previous-month">←</button>
+                        <button id="today-month">Today</button>
+                        <button id="next-month">→</button>
+                    </div>
+                </div>
+
+                <div class="monthly-calendar">
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendar-days">
+                        <!-- JavaScript generates calendar dates -->
+                    </div>
+                </div>
+
+                <div class="calendar-bottom">
+                    <div class="calendar-events">
+                        <h3>♡ Your Important Dates</h3>
+                        <div id="calendar-events-list">
+                            <p>Your special plans will appear here.</p>
+                        </div>
+                        <button id="add-event-button">+ Add an Event</button>
+                    </div>
+
+                    <div class="monthly-intention">
+                        <span>✧ MONTHLY INTENTION</span>
+                        <textarea id="monthly-intention"
+                            placeholder="What do you want this month to feel like?"></textarea>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- WEEKLY PLANNER -->
+            <section class="planner-view" id="weekly-view">
+                <div class="planner-placeholder">
+                    <h2>My Weekly Bloom ✧</h2>
+                    <p>Plan your week with intention.</p>
+                </div>
+            </section>
+
+            <!-- DAILY PLANNER -->
+            
+<section class="planner-view" id="daily-view">
+
+    <div class="daily-planner">
+
+        <!-- DAILY HEADER -->
+        <header class="daily-welcome">
+            <div>
+                <span class="section-eyebrow">✧ A FRESH PAGE, A FRESH BEGINNING</span>
+                <h2>Today, <span>Beautiful</span> ♡</h2>
+                <p>Be intentional with your time. Make room for magic.</p>
+            </div>
+
+            <div class="daily-date-navigation">
+                <button id="daily-previous">←</button>
+                <div>
+                    <span id="daily-day-name"></span>
+                    <strong id="daily-full-date"></strong>
+                </div>
+                <button id="daily-next">→</button>
+            </div>
+        </header>
+
+        <!-- TOP THREE PRIORITIES -->
+        <section class="daily-panel priorities-panel">
+            <div class="daily-section-heading">
+                <span>♕</span>
+                <div>
+                    <h3>My Top Three Priorities</h3>
+                    <p>What matters most today?</p>
+                </div>
+            </div>
+
+            <div class="priority-inputs">
+                <input id="priority-one" placeholder="01 · My first priority...">
+                <input id="priority-two" placeholder="02 · My second priority...">
+                <input id="priority-three" placeholder="03 · My third priority...">
+            </div>
+        </section>
+
+        <!-- DAILY SCHEDULE -->
+        <section class="daily-panel">
+            <div class="daily-section-heading">
+                <span>☾</span>
+                <div>
+                    <h3>My Daily Schedule</h3>
+                    <p>Give your hours a beautiful purpose.</p>
+                </div>
+            </div>
+
+            <form id="schedule-form" class="daily-add-form">
+                <input type="time" id="schedule-time" required>
+                <input type="text" id="schedule-activity"
+                    placeholder="What are you planning?" required>
+                <button type="submit">+ Add</button>
+            </form>
+
+            <div id="daily-schedule-list" class="daily-list">
+            </div>
+        </section>
+
+        <!-- TO DO LIST -->
+        <section class="daily-panel">
+            <div class="daily-section-heading">
+                <span>♡</span>
+                <div>
+                    <h3>My To-Do List</h3>
+                    <p>Little steps create big transformations.</p>
+                </div>
+            </div>
+
+            <form id="todo-form" class="daily-add-form">
+                <input type="text" id="todo-input"
+                    placeholder="Add something you need to do..." required>
+                <button type="submit">+ Add Task</button>
+            </form>
+
+            <div id="daily-todo-list" class="daily-list">
+            </div>
+
+            <p id="todo-progress" class="daily-progress"></p>
+        </section>
+
+        <!-- APPOINTMENTS -->
+        <section class="daily-panel">
+            <div class="daily-section-heading">
+                <span>✧</span>
+                <div>
+                    <h3>Appointments & Important Plans</h3>
+                    <p>People, places and moments to remember.</p>
+                </div>
+            </div>
+
+            <form id="appointment-form" class="daily-add-form">
+                <input type="time" id="appointment-time" required>
+                <input type="text" id="appointment-title"
+                    placeholder="Appointment or event..." required>
+                <button type="submit">+ Add</button>
+            </form>
+
+            <div id="daily-appointment-list" class="daily-list">
+            </div>
+        </section>
+
+        <!-- NOTES -->
+        <section class="daily-panel">
+            <div class="daily-section-heading">
+                <span>✎</span>
+                <div>
+                    <h3>Little Notes</h3>
+                    <p>Thoughts, reminders and things worth remembering.</p>
+                </div>
+            </div>
+
+            <textarea id="daily-notes"
+                class="daily-writing-area"
+                placeholder="Let your thoughts flow here..."></textarea>
+        </section>
+
+        <!-- GRATITUDE & AFFIRMATION -->
+        <div class="daily-bottom-grid">
+
+            <section class="daily-panel gratitude-panel">
+                <div class="daily-section-heading">
+                    <span>❀</span>
+                    <div>
+                        <h3>Today's Gratitude</h3>
+                        <p>Count your little blessings.</p>
+                    </div>
+                </div>
+
+                <textarea id="daily-gratitude"
+                    class="daily-writing-area"
+                    placeholder="Today, I am grateful for..."></textarea>
+            </section>
+
+            <section class="daily-panel affirmation-panel">
+                <div class="daily-section-heading">
+                    <span>☆</span>
+                    <div>
+                        <h3>Daily Affirmation</h3>
+                        <p>Speak kindly to the woman you're becoming.</p>
+                    </div>
+                </div>
+
+                <textarea id="daily-affirmation"
+                    class="daily-writing-area"
+                    placeholder="Today, I choose to believe..."></textarea>
+            </section>
+
+        </div>
+
+        <p id="daily-save-status" class="daily-save-status">
+            ✧ Your daily plans save automatically.
+        </p>
+
+    </div>
+
+</section>
+
+            <!-- 52-WEEK TRACKER -->
+            
+
+<section class="planner-view" id="yearly-view">
+
+    <div class="yearly-planner">
+
+        <header class="yearly-header">
+            <span class="section-eyebrow">✧ 365 DAYS OF BECOMING</span>
+            <h2>My 52 Weeks of <span>Bloom</span> ♡</h2>
+            <p>One year. Fifty-two opportunities to become a little more of who you dream of being.</p>
+        </header>
+
+        <section class="yearly-overview">
+            <div class="yearly-stat">
+                <span>WEEKS COMPLETED</span>
+                <strong id="weeks-completed">0 / 52</strong>
+            </div>
+
+            <div class="yearly-stat">
+                <span>YEARLY PROGRESS</span>
+                <strong id="yearly-progress">0%</strong>
+            </div>
+
+            <div class="yearly-stat">
+                <span>WEEKS IN PROGRESS</span>
+                <strong id="weeks-in-progress">0</strong>
+            </div>
+        </section>
+
+        <section class="yearly-progress-panel">
+            <div class="yearly-progress-heading">
+                <h3>My Becoming Journey ✧</h3>
+                <span id="yearly-progress-message">Your journey starts here.</span>
+            </div>
+
+            <div class="yearly-progress-track">
+                <div id="yearly-progress-fill"></div>
+            </div>
+        </section>
+
+        <section class="yearly-intention-panel">
+            <span>♡ MY WORD FOR 2027</span>
+            <h3>Who am I becoming this year?</h3>
+
+            <input id="yearly-word"
+                placeholder="My word for the year...">
+
+            <textarea id="yearly-vision"
+                placeholder="Describe the woman you are becoming and the life you are creating..."></textarea>
+        </section>
+
+        <section class="yearly-weeks-section">
+
+            <div class="yearly-section-heading">
+                <div>
+                    <h3>My 52 Chapters ✧</h3>
+                    <p>Every week is a new chapter in your story.</p>
+                </div>
+            </div>
+
+            <div id="yearly-weeks-grid" class="yearly-weeks-grid"></div>
+
+        </section>
+
+        <section class="yearly-reflection-panel">
+            <h3>☆ My Year-End Reflection</h3>
+
+            <label for="yearly-proud">
+                What am I most proud of?
+            </label>
+            <textarea id="yearly-proud"
+                placeholder="Look at how far you've come..."></textarea>
+
+            <label for="yearly-learned">
+                What did this year teach me?
+            </label>
+            <textarea id="yearly-learned"
+                placeholder="The lessons I will carry forward..."></textarea>
+
+            <label for="yearly-next">
+                What do I want to carry into the next year?
+            </label>
+            <textarea id="yearly-next"
+                placeholder="My hopes for the next chapter..."></textarea>
+        </section>
+
+        <p id="yearly-save-status">
+            ✧ Your 2027 journey saves automatically.
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- HEADER -->
+        <header class="weekly-header">
+            <div>
+                <span class="section-eyebrow">✧ SEVEN DAYS OF POSSIBILITY</span>
+                <h2>My Weekly <span>Bloom</span> ♡</h2>
+                <p>A little progress every day adds up to beautiful things.</p>
+            </div>
+
+            <div class="weekly-navigation">
+                <button id="weekly-previous">←</button>
+                <div>
+                    <span>YOUR WEEK</span>
+                    <strong id="weekly-date-range"></strong>
+                </div>
+                <button id="weekly-next">→</button>
+            </div>
+        </header>
+
+        <!-- WEEKLY PROGRESS -->
+        <section class="weekly-progress-panel">
+            <div>
+                <span>✧ WEEKLY COMPLETION</span>
+                <h3 id="weekly-progress-text">0% completed</h3>
+            </div>
+            <div class="weekly-progress-track">
+                <div id="weekly-progress-fill"></div>
+            </div>
+            <p id="weekly-progress-detail">Your little steps will appear here.</p>
+        </section>
+
+        <!-- TOP THREE PRIORITIES -->
+        <section class="weekly-panel">
+            <div class="weekly-section-heading">
+                <span>♕</span>
+                <div>
+                    <h3>My Three Weekly Priorities</h3>
+                    <p>What deserves your attention this week?</p>
+                </div>
+            </div>
+
+            <div class="weekly-priorities">
+                <input id="weekly-priority-one"
+                    placeholder="01 · My biggest priority...">
+                <input id="weekly-priority-two"
+                    placeholder="02 · Another important focus...">
+                <input id="weekly-priority-three"
+                    placeholder="03 · One more thing...">
+            </div>
+        </section>
+
+        <!-- SEVEN DAY PLANNER -->
+        <section class="weekly-panel">
+            <div class="weekly-section-heading">
+                <span>☾</span>
+                <div>
+                    <h3>My Seven-Day Journey</h3>
+                    <p>Give every day a little direction.</p>
+                </div>
+            </div>
+
+            <div id="weekly-days-grid" class="weekly-days-grid"></div>
+        </section>
+
+        <!-- WEEKLY GOALS -->
+        <section class="weekly-panel">
+            <div class="weekly-section-heading">
+                <span>☆</span>
+                <div>
+                    <h3>My Weekly Goals</h3>
+                    <p>Promises I am making to myself.</p>
+                </div>
+            </div>
+
+            <form id="weekly-goal-form" class="weekly-add-form">
+                <input id="weekly-goal-input"
+                    placeholder="Add a goal for this week..."
+                    required>
+                <button type="submit">+ Add Goal</button>
+            </form>
+
+            <div id="weekly-goals-list"></div>
+        </section>
+
+        <!-- HABIT TRACKER -->
+        <section class="weekly-panel">
+            <div class="weekly-section-heading">
+                <span>❀</span>
+                <div>
+                    <h3>My Weekly Habit Garden</h3>
+                    <p>Small habits, beautiful transformations.</p>
+                </div>
+            </div>
+
+            <form id="weekly-habit-form" class="weekly-add-form">
+                <input id="weekly-habit-input"
+                    placeholder="Add a habit to nurture..."
+                    required>
+                <button type="submit">+ Add Habit</button>
+            </form>
+
+            <div id="weekly-habits-container"></div>
+        </section>
+
+        <!-- NOTES AND REFLECTION -->
+        <div class="weekly-bottom-grid">
+
+            <section class="weekly-panel">
+                <div class="weekly-section-heading">
+                    <span>✎</span>
+                    <div>
+                        <h3>Weekly Notes</h3>
+                        <p>Reminders, ideas and important thoughts.</p>
+                    </div>
+                </div>
+
+                <textarea id="weekly-notes"
+                    class="weekly-writing-area"
+                    placeholder="Write down everything you don't want to forget..."></textarea>
+            </section>
+
+            <section class="weekly-panel">
+                <div class="weekly-section-heading">
+                    <span>♡</span>
+                    <div>
+                        <h3>My Weekly Reflection</h3>
+                        <p>Pause, appreciate and grow.</p>
+                    </div>
+                </div>
+
+                <label>What am I proud of this week?</label>
+                <textarea id="weekly-wins"
+                    class="weekly-writing-area"
+                    placeholder="My little victories..."></textarea>
+
+                <label>What challenged me?</label>
+                <textarea id="weekly-challenges"
+                    class="weekly-writing-area"
+                    placeholder="What felt difficult?"></textarea>
+
+                <label>What did I learn?</label>
+                <textarea id="weekly-lessons"
+                    class="weekly-writing-area"
+                    placeholder="Lessons I am carrying forward..."></textarea>
+            </section>
+
+        </div>
+
+        <p id="weekly-save-status" class="weekly-save-status">
+            ✧ Your weekly plans save automatically.
+        </p>
+
+    </div>
+
+</section>
+
+
+            <!-- LIFE BALANCE -->
+           
+<section class="planner-view" id="balance-view">
+
+    <div class="life-balance-container">
+
+        <header class="balance-header">
+            <span class="section-eyebrow">✧ YOUR PERSONAL GROWTH SPACE</span>
+            <h2>Life Balance <span>Observatory</span> ♡</h2>
+            <p>Build a life that feels as beautiful as the one you dream about.</p>
+        </header>
+
+        <section class="balance-overview">
+            <div>
+                <span>MY OVERALL LIFE BALANCE</span>
+                <h3 id="overall-balance-score">0 / 10</h3>
+                <p id="balance-insight">Your journey begins with awareness. ♡</p>
+            </div>
+            <div class="balance-score-circle">
+                <span id="balance-percentage">0%</span>
+            </div>
+        </section>
+
+        <section class="balance-wheel-panel">
+            <h3>✧ My Life Balance Wheel</h3>
+            <p>See how your different life worlds are growing.</p>
+
+            <div class="balance-wheel-wrapper">
+                <canvas id="life-balance-wheel" width="500" height="430"></canvas>
+            </div>
+        </section>
+
+        <section class="life-worlds-section">
+            <div class="balance-section-heading">
+                <h3>My Six Life Worlds ✧</h3>
+                <p>Every world deserves a little love.</p>
+            </div>
+
+            <div id="life-worlds-grid" class="life-worlds-grid"></div>
+        </section>
+
+        <section class="balance-checkin-panel">
+            <h3>♡ My Weekly Check-In</h3>
+            <p>Reflect on the life you are creating.</p>
+
+            <label for="balance-weekly-wins">What went well?</label>
+            <textarea id="balance-weekly-wins"
+                placeholder="Celebrate your progress..."></textarea>
+
+            <label for="balance-weekly-struggles">What needs more attention?</label>
+            <textarea id="balance-weekly-struggles"
+                placeholder="Be honest with yourself..."></textarea>
+
+            <label for="balance-weekly-focus">What will I focus on next week?</label>
+            <textarea id="balance-weekly-focus"
+                placeholder="My next little steps..."></textarea>
+
+            <p id="balance-save-status">✧ Your reflections save automatically.</p>
+        </section>
+
+    </div>
+
+</section>
+
+        </div>
+         <a href="index.html" class="nav-link">
+       ✧ Back to Dashboard
+      </a>
+    </main>
+
+    <script src="planner.js"></script>
+
+</body>
+</html>

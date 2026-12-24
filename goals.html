@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Goals | 2027 Bloom</title>
+
+    <!-- Elegant fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <!-- Existing Bloom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <!-- Copy your complete sidebar from index.html here -->
+
+        <main class="main-content">
+
+            <!-- BLOOM GOALS OBSERVATORY -->
+            <section class="goals-observatory">
+
+                <header class="goals-hero">
+
+                    <div class="goals-hero-text">
+                        <span class="goals-eyebrow">
+                            ✧ YOUR DREAMS HAVE NO LIMITS ✧
+                        </span>
+
+                        <h1>
+                            My Goals,
+                            <span>My Becoming.</span>
+                        </h1>
+
+                        <p>
+                            Every little step is creating the life
+                            I've always dreamed of.
+                        </p>
+                    </div>
+
+                    <div class="goals-year-orb">
+
+                        <div class="orb-glow"></div>
+
+                        <div class="orb-content">
+                            <span>MY YEAR OF</span>
+                            <strong>2027</strong>
+                            <small>BECOMING ✧</small>
+                        </div>
+
+                        <svg class="orb-progress" viewBox="0 0 220 220">
+                            <circle
+                                class="orb-track"
+                                cx="110"
+                                cy="110"
+                                r="96">
+                            </circle>
+
+                            <circle
+                                class="orb-fill"
+                                cx="110"
+                                cy="110"
+                                r="96">
+                            </circle>
+                        </svg>
+
+                    </div>
+
+                </header>
+
+                <!-- FLOATING STATISTICS -->
+                <div class="goals-statistics">
+
+                    <div class="goal-stat glass-panel">
+                        <span class="stat-symbol">✧</span>
+                        <strong id="total-goals">0</strong>
+                        <small>Dreams planted</small>
+                    </div>
+
+                    <div class="goal-stat glass-panel">
+                        <span class="stat-symbol">♡</span>
+                        <strong id="active-goals">0</strong>
+                        <small>Growing dreams</small>
+                    </div>
+
+                    <div class="goal-stat glass-panel">
+                        <span class="stat-symbol">☆</span>
+                        <strong id="completed-goals">0</strong>
+                        <small>Dreams achieved</small>
+                    </div>
+
+                    <div class="goal-stat glass-panel">
+                        <span class="stat-symbol">✿</span>
+                        <strong id="upcoming-goals">0</strong>
+                        <small>Upcoming deadlines</small>
+                    </div>
+
+                </div>
+
+                <!-- MORE OBSERVATORY FEATURES WILL GO HERE -->
+
+
+<!-- =================================
+     SIX LIFE WORLDS
+================================= -->
+<!-- SIX LIFE WORLDS -->
+
+<!-- =================================
+     SIX LIFE WORLDS — BALLOON GARDEN
+================================= -->
+
+<section class="life-worlds-section" id="life-worlds">
+
+    <div class="section-heading">
+        <div>
+            <span class="goals-eyebrow">
+                ✧ SIX WORLDS, ONE BEAUTIFUL LIFE ✧
+            </span>
+            <h2>My Life Worlds</h2>
+            <p>Every part of my life deserves room to bloom.</p>
+        </div>
+    </div>
+
+    <div class="life-worlds-ribbon">
+
+        <div class="life-worlds-grid" id="life-worlds-grid">
+            <!-- JavaScript creates the balloons here -->
+        </div>
+
+    </div>
+
+    <div class="custom-category-panel">
+
+        <h3>✧ Create another Life World</h3>
+        <p>Make room for a new dream or area of your life.</p>
+
+        <form id="category-form">
+
+            <input
+                type="text"
+                id="new-category-name"
+                placeholder="Name your new Life World..."
+                maxlength="35"
+                required
+            >
+
+            <button type="submit">+ Create World</button>
+
+        </form>
+
+        <div id="custom-category-list"></div>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     GROWTH OBSERVATORY
+================================= -->
+
+<section class="growth-observatory" id="growth-observatory">
+
+    <div class="section-heading">
+        <div>
+            <span class="goals-eyebrow">✧ LOOK HOW FAR I'VE COME ✧</span>
+            <h2>My Growth Observatory</h2>
+            <p>A little evidence of the woman I'm becoming.</p>
+        </div>
+    </div>
+
+    <div class="growth-overview-grid">
+
+        <div class="growth-panel">
+            <h3>✧ Life Balance</h3>
+            <p>Progress across my life categories.</p>
+            <div id="life-balance-chart" class="chart-list"></div>
+        </div>
+
+        <div class="growth-panel">
+            <h3>♡ My Priorities</h3>
+            <p>Where my attention is going.</p>
+            <div id="priority-chart" class="chart-list"></div>
+        </div>
+
+    </div>
+
+    <div class="growth-panel monthly-growth-panel">
+        <h3>☆ Monthly Achievements</h3>
+        <p>My completed goals throughout 2027.</p>
+        <div id="monthly-achievements" class="monthly-chart"></div>
+    </div>
+
+    <div class="growth-panel">
+        <h3>✿ My Growth Milestones</h3>
+        <div id="growth-insights" class="growth-insights"></div>
+    </div>
+
+</section>
+
+
+<!-- =================================
+     PROJECT CIRCLES
+================================= -->
+
+<section class="project-universe" id="project-universe">
+
+    <div class="section-heading">
+        <div>
+            <span class="goals-eyebrow">
+                ✧ DREAMS IN MOTION ✧
+            </span>
+
+            <h2>My Project Circles</h2>
+
+            <p>Every little achievement brings me closer.</p>
+        </div>
+
+        <button class="create-goal-button" id="open-goal-modal">
+            + Create a goal
+        </button>
+    </div>
+
+    <!-- GOAL FILTERS -->
+
+    <div class="goal-filters">
+        <button class="goal-filter active" data-filter="all">
+            All dreams
+        </button>
+
+        <button class="goal-filter" data-filter="short-term">
+            Short-term
+        </button>
+
+        <button class="goal-filter" data-filter="monthly">
+            Monthly
+        </button>
+
+        <button class="goal-filter" data-filter="quarterly">
+            Quarterly
+        </button>
+
+        <button class="goal-filter" data-filter="yearly">
+            Yearly
+        </button>
+    </div>
+
+
+<div class="priority-filters">
+    <span>Explore by priority:</span>
+
+    <button class="priority-filter active" data-priority="all">
+        All priorities
+    </button>
+
+    <button class="priority-filter" data-priority="high">
+        High
+    </button>
+
+    <button class="priority-filter" data-priority="medium">
+        Medium
+    </button>
+
+    <button class="priority-filter" data-priority="low">
+        Low
+    </button>
+</div>
+
+
+    <!-- GOAL CIRCLES -->
+
+    <div class="project-circle-grid" id="project-circle-grid">
+
+        <div class="project-empty-state" id="project-empty-state">
+            <span>✧</span>
+            <h3>Your next achievement starts here.</h3>
+            <p>Create your first goal and watch your progress bloom.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CREATE / EDIT GOAL MODAL -->
+
+<div class="goal-modal" id="goal-modal" hidden>
+
+    <div class="goal-modal-content">
+
+        <button class="goal-modal-close" id="close-goal-modal">×</button>
+
+        <span class="goals-eyebrow">✧ PLANT A NEW DREAM ✧</span>
+
+        <h2 id="goal-modal-heading">Create a goal</h2>
+
+        <form id="goal-form">
+
+            <label for="goal-title">Goal title</label>
+            <input id="goal-title" type="text"
+                placeholder="What do you want to achieve?" required>
+
+            <label for="goal-description">Description</label>
+            <textarea id="goal-description"
+                placeholder="Describe your dream..."></textarea>
+
+            <label for="goal-category">Life category</label>
+            <select id="goal-category" required>
+                <option value="">Choose a category</option>
+                <option>Education and Career</option>
+                <option>Business and Money</option>
+                <option>Faith and Spirituality</option>
+                <option>Health and Self-Care</option>
+                <option>Relationships</option>
+                <option>Personal Development</option>
+            </select>
+
+            <label for="goal-duration">Goal duration</label>
+            <select id="goal-duration" required>
+                <option value="short-term">Short-term</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+            </select>
+
+            <label for="goal-priority">Priority</label>
+            <select id="goal-priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+            <label for="goal-deadline">Deadline</label>
+            <input id="goal-deadline" type="date">
+
+            <label for="goal-progress">Current progress (%)</label>
+            <input id="goal-progress" type="number"
+                min="0" max="100" value="0">
+
+            <button type="submit" class="save-goal-button">
+                Save my dream ✧
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+            </section>
+
+
+      <a href="index.html" class="nav-link">
+       ✧ Back to Dashboard
+      </a>
+
+        </main>
+
+    </div>
+
+    <script src="goals.js"></script>
+
+</body>
+</html>
