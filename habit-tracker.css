@@ -1,0 +1,1310 @@
+
+/* ==========================================
+   2027 BLOOM — HABIT GARDEN
+   Enchanted glass • Midnight blue • Pastels
+========================================== */
+
+.habit-main {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.habit-container {
+    width: min(100%, 1550px);
+    margin: auto;
+    padding: 35px 42px 65px;
+}
+
+.habit-body * {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.garden-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.garden-back {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    text-decoration: none;
+    color: #BFD2EF;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.garden-back:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+.garden-title {
+    padding-top: 32px;
+}
+
+.garden-eyebrow {
+    color: #B6C9E9;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+}
+
+.garden-title h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(43px, 6vw, 68px);
+    font-weight: 400;
+    color: #E6EDFF;
+    margin: 8px 0;
+    text-shadow: 0 0 25px rgba(169, 197, 232, 0.45);
+}
+
+.garden-title h1 span {
+    color: #E9A9CA;
+}
+
+.garden-title > p {
+    font-size: 12px;
+    color: #B9C9DF;
+}
+
+.garden-date {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: 1px solid rgba(169, 197, 232, 0.23);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(16px);
+}
+
+.garden-date span {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #D5B7D7;
+}
+
+.garden-date strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+}
+
+.garden-decoration {
+    position: absolute;
+    top: 20px;
+    right: 8%;
+    font-size: 36px;
+    color: #D5B7D7;
+    animation: gardenTwinkle 3s infinite alternate;
+}
+
+@keyframes gardenTwinkle {
+    from {
+        opacity: 0.35;
+        transform: scale(0.8) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15) rotate(25deg);
+    }
+}
+
+/* OVERVIEW */
+
+.garden-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.garden-stat {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid rgba(169, 197, 232, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(48, 75, 113, 0.65),
+        rgba(18, 36, 63, 0.73)
+    );
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    transition: 0.3s;
+}
+
+.garden-stat:hover {
+    transform: translateY(-5px);
+    border-color: rgba(213, 183, 215, 0.55);
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: #B7C7DF;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.garden-stat > strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    color: #FFFFFF;
+}
+
+.garden-stat small {
+    font-size: 10px;
+    color: #AFC1D9;
+}
+
+.progress-stat {
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+/* RING */
+
+.progress-ring {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #D5B7D7 0%,
+        #8FAFE0 0%,
+        rgba(255,255,255,0.1) 0%
+    );
+    transition: background 0.4s;
+}
+
+.ring-inner {
+    width: 61px;
+    height: 61px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #1D3150;
+}
+
+.ring-inner strong {
+    font-size: 16px;
+}
+
+.ring-inner small {
+    font-size: 8px;
+}
+
+/* GENERAL PANELS */
+
+.garden-panel {
+    padding: 27px;
+    border: 1px solid rgba(169, 197, 232, 0.19);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(38, 61, 92, 0.70),
+        rgba(17, 35, 61, 0.72)
+    );
+    backdrop-filter: blur(20px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+    min-width: 0;
+}
+
+.garden-panel + .garden-panel {
+    margin-top: 0;
+}
+
+.monthly-panel,
+.routine-panel,
+.analytics-panel,
+.challenge-panel {
+    margin-bottom: 24px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #E6EDFF;
+    margin: 5px 0;
+}
+
+.panel-heading p {
+    font-size: 10px;
+    color: #B5C6DD;
+    margin: 4px 0;
+}
+
+.panel-flower {
+    font-size: 29px;
+    color: #D5B7D7;
+}
+
+/* BUTTONS */
+
+.habit-body button {
+    font-family: "DM Sans", sans-serif;
+}
+
+.habit-body button:focus-visible,
+.habit-body input:focus-visible {
+    outline: 2px solid #D5B7D7;
+    outline-offset: 3px;
+}
+
+/* MONTHLY TRACKER */
+
+.month-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid rgba(169, 197, 232, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.month-selector strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    min-width: 110px;
+    text-align: center;
+}
+
+.month-selector button {
+    border: none;
+    background: transparent;
+    color: #D9E6FA;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.monthly-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+}
+
+.monthly-table {
+    width: 100%;
+    min-width: 790px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    text-align: center;
+}
+
+.monthly-table th {
+    color: #AFC3E1;
+    font-size: 9px;
+    font-weight: 500;
+    padding: 10px 3px;
+}
+
+.monthly-table td {
+    padding: 3px;
+}
+
+.monthly-table .habit-name-column {
+    min-width: 155px;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.monthly-habit-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    background: rgba(169, 197, 232, 0.09);
+    color: #E7EFFC;
+    min-width: 145px;
+}
+
+.monthly-habit-name button {
+    border: none;
+    background: transparent;
+    color: #D5B7D7;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.monthly-check {
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(169, 197, 232, 0.24);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    color: transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.monthly-check:hover {
+    border-color: #D5B7D7;
+}
+
+.monthly-check.done {
+    background: linear-gradient(135deg, #A9C5E8, #D5B7D7);
+    color: #1B2C49;
+    border-color: transparent;
+}
+
+.monthly-check:disabled {
+    opacity: 0.22;
+    cursor: not-allowed;
+}
+
+.monthly-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #B9C9DF;
+    font-size: 10px;
+    flex-wrap: wrap;
+}
+
+.monthly-footer > span {
+    color: #E9A9CA;
+}
+
+.monthly-footer button {
+    margin-left: auto;
+    border: 1px solid rgba(169, 197, 232, 0.25);
+    background: rgba(169, 197, 232, 0.1);
+    color: #E5EDFA;
+    border-radius: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+/* ROUTINES */
+
+.routine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.routine-card {
+    padding: 20px;
+    border-radius: 19px;
+    border: 1px solid rgba(169, 197, 232, 0.17);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.morning-card {
+    border-top: 3px solid #E9C6A9;
+}
+
+.afternoon-card {
+    border-top: 3px solid #A9C5E8;
+}
+
+.evening-card {
+    border-top: 3px solid #D5B7D7;
+}
+
+.routine-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.routine-title span {
+    font-size: 22px;
+    color: #E9C6CA;
+}
+
+.routine-title h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: #E6EDFF;
+    margin: 0;
+}
+
+.routine-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(169, 197, 232, 0.1);
+}
+
+.routine-item input {
+    accent-color: #D5B7D7;
+    width: 15px;
+    height: 15px;
+}
+
+.routine-item span {
+    flex: 1;
+    font-size: 10px;
+    color: #D6E1F1;
+}
+
+.routine-item span.done-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.routine-item time {
+    font-size: 9px;
+    color: #A9C5E8;
+    white-space: nowrap;
+}
+
+.routine-delete {
+    border: none;
+    background: transparent;
+    color: #E9A9CA;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.add-routine-button {
+    margin-top: 14px;
+    border: none;
+    background: transparent;
+    color: #B9CDEB;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* TWO COLUMNS */
+
+.garden-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+.small-description {
+    font-size: 10px;
+    color: #B9C9DF;
+}
+
+/* MOOD */
+
+.mood-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.mood-options button {
+    flex: 1;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    padding: 10px 3px;
+    background: rgba(255, 255, 255, 0.035);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mood-options button span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.mood-options button small {
+    font-size: 8px;
+    color: #C6D4E8;
+}
+
+.mood-options button.selected {
+    border-color: #D5B7D7;
+    background: rgba(213, 183, 215, 0.15);
+    transform: translateY(-3px);
+}
+
+.weather-divider,
+.winddown-divider {
+    height: 1px;
+    background: rgba(169, 197, 232, 0.16);
+    margin: 20px 0;
+}
+
+.weather-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.weather-options button {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(169, 197, 232, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.weather-options button.selected {
+    background: rgba(213, 183, 215, 0.2);
+    border-color: #D5B7D7;
+}
+
+.selection-message {
+    margin-top: 18px;
+    font-size: 10px;
+    color: #D5B7D7;
+}
+
+/* MINI MATRIX */
+
+.mini-habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.mini-habit-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.mini-habit-item input {
+    accent-color: #D5B7D7;
+    width: 16px;
+    height: 16px;
+}
+
+.mini-habit-item span {
+    flex: 1;
+    font-size: 11px;
+    color: #DCE6F5;
+}
+
+.mini-habit-item span.done-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.mini-habit-item button {
+    border: none;
+    background: transparent;
+    color: #E9A9CA;
+    cursor: pointer;
+}
+
+.soft-action-button {
+    margin-top: 16px;
+    padding: 9px 15px;
+    border: 1px solid rgba(169, 197, 232, 0.24);
+    border-radius: 20px;
+    background: rgba(169, 197, 232, 0.09);
+    color: #E0E9F8;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* ANALYTICS */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.analytics-card {
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(169, 197, 232, 0.16);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.analytics-card > span {
+    font-size: 22px;
+    color: #D5B7D7;
+}
+
+.analytics-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    color: #E5ECF9;
+    font-size: 19px;
+    margin: 7px 0;
+}
+
+.analytics-card strong {
+    display: block;
+    font-size: 20px;
+    color: #FFFFFF;
+}
+
+.analytics-card input[type="range"] {
+    width: 100%;
+    margin: 16px 0 8px;
+    accent-color: #D5B7D7;
+    cursor: pointer;
+}
+
+.analytics-card small {
+    font-size: 9px;
+    color: #AFC1D9;
+}
+
+.analytics-bar {
+    height: 8px;
+    margin: 20px 0 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.analytics-bar div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #A9C5E8, #D5B7D7);
+    transition: width 0.3s;
+}
+
+/* CHALLENGE */
+
+.challenge-progress {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.challenge-progress strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    color: #E9A9CA;
+}
+
+.challenge-progress small {
+    font-size: 9px;
+    color: #B9C9DF;
+}
+
+.challenge-progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.challenge-progress-track div {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #A9C5E8, #D5B7D7, #E9A9CA);
+    transition: width 0.3s;
+}
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.challenge-day {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgba(169, 197, 232, 0.14);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.challenge-day input {
+    accent-color: #D5B7D7;
+    width: 15px;
+    height: 15px;
+}
+
+.challenge-day label {
+    flex: 1;
+    font-size: 10px;
+    color: #DCE6F5;
+    cursor: pointer;
+}
+
+.challenge-day small {
+    display: block;
+    color: #A9C5E8;
+    font-size: 8px;
+    margin-bottom: 3px;
+}
+
+.challenge-day.completed {
+    background: rgba(213, 183, 215, 0.12);
+    border-color: rgba(213, 183, 215, 0.35);
+}
+
+.challenge-quote {
+    text-align: center;
+    margin: 25px 0 10px;
+    color: #E9A9CA;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.challenge-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.challenge-controls label {
+    font-size: 10px;
+    color: #B9C9DF;
+}
+
+.challenge-controls input {
+    border: 1px solid rgba(169, 197, 232, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border-radius: 9px;
+    padding: 8px;
+    font-size: 10px;
+}
+
+.challenge-controls button {
+    margin-left: auto;
+    border: 1px solid rgba(233, 169, 202, 0.3);
+    border-radius: 20px;
+    padding: 8px 13px;
+    color: #E9A9CA;
+    background: rgba(233, 169, 202, 0.06);
+    font-size: 9px;
+    cursor: pointer;
+}
+
+/* CLEANUP */
+
+.cleanup-progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cleanup-ring {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(#D5B7D7 0%, rgba(255,255,255,0.1) 0%);
+}
+
+.cleanup-ring strong {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #1D3150;
+    font-size: 15px;
+    color: white;
+}
+
+.cleanup-progress p {
+    font-size: 10px;
+    color: #B9C9DF;
+}
+
+.cleanup-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cleanup-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.cleanup-item input {
+    accent-color: #D5B7D7;
+    width: 14px;
+    height: 14px;
+}
+
+.cleanup-item span {
+    font-size: 9px;
+    color: #DCE6F5;
+}
+
+.cleanup-item.done span {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+/* EVENING WIND-DOWN */
+
+.hydration-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    color: #E5ECF9;
+    margin: 12px 0;
+}
+
+.water-glasses {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 7px;
+}
+
+.water-glass {
+    min-height: 43px;
+    border: 1px solid rgba(169, 197, 232, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #8FBCEB;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.water-glass.filled {
+    background: rgba(143, 188, 235, 0.2);
+    border-color: #91B6E9;
+    box-shadow: 0 0 12px rgba(143, 188, 235, 0.15);
+}
+
+#water-message {
+    font-size: 9px;
+    color: #B9C9DF;
+    margin-top: 10px;
+}
+
+.evening-mood {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.evening-mood span {
+    font-size: 24px;
+    color: #E9A9CA;
+}
+
+.evening-mood strong {
+    font-size: 10px;
+    font-weight: 500;
+    color: #E2EAF7;
+}
+
+.playlist-widget {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border-radius: 15px;
+    background: linear-gradient(
+        110deg,
+        rgba(113, 94, 152, 0.3),
+        rgba(67, 116, 152, 0.24)
+    );
+    border: 1px solid rgba(213, 183, 215, 0.17);
+}
+
+.playlist-icon {
+    font-size: 29px;
+    color: #D5B7D7;
+}
+
+.playlist-widget div {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-widget strong {
+    display: block;
+    color: #E9EDFA;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.playlist-widget input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 10px;
+}
+
+.playlist-widget input::placeholder {
+    color: #AABBD1;
+}
+
+/* MONTHLY GOALS */
+
+.monthly-goals-panel {
+    min-height: 270px;
+}
+
+.monthly-goal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(169, 197, 232, 0.1);
+}
+
+.monthly-goal-item input {
+    accent-color: #D5B7D7;
+    width: 16px;
+    height: 16px;
+}
+
+.monthly-goal-item span {
+    flex: 1;
+    font-size: 11px;
+    color: #E2EAF7;
+}
+
+.monthly-goal-item span.done-text {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.monthly-goal-item button {
+    border: none;
+    background: transparent;
+    color: #E9A9CA;
+    cursor: pointer;
+}
+
+/* STICKY NOTE */
+
+.sticky-note-area {
+    position: relative;
+    min-height: 270px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(169, 197, 232, 0.15);
+    border-radius: 25px;
+    background: rgba(25, 44, 72, 0.42);
+    backdrop-filter: blur(15px);
+}
+
+.sticky-note {
+    position: relative;
+    width: min(80%, 290px);
+    min-height: 190px;
+    padding: 37px 23px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-3deg);
+    background: linear-gradient(140deg, #F7E9B9, #EAD9A8);
+    color: #5A5262;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.24);
+}
+
+.sticky-pin {
+    position: absolute;
+    top: 8px;
+    color: #C58EBB;
+    font-size: 22px;
+}
+
+.sticky-script {
+    font-family: "Dancing Script", cursive;
+    font-size: 31px;
+    color: #63536D;
+    text-align: center;
+}
+
+.sticky-note p {
+    font-size: 10px;
+    margin-top: 10px;
+    color: #766B7C;
+}
+
+.sticky-heart {
+    font-size: 20px;
+    color: #D78EAF;
+    margin-top: 5px;
+}
+
+.stationery-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stationery-decoration span {
+    position: absolute;
+    color: #D5B7D7;
+    font-size: 27px;
+}
+
+.stationery-decoration span:nth-child(1) {
+    top: 20px;
+    left: 20px;
+}
+
+.stationery-decoration span:nth-child(2) {
+    bottom: 15px;
+    right: 20px;
+}
+
+.stationery-decoration span:nth-child(3) {
+    top: 20px;
+    right: 25px;
+}
+
+.stationery-decoration span:nth-child(4) {
+    bottom: 20px;
+    left: 25px;
+}
+
+/* FOOTER */
+
+.garden-footer {
+    padding: 32px 10px 5px;
+    text-align: center;
+    color: #AFC1D9;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.garden-footer span {
+    color: #E9A9CA;
+    padding: 0 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .garden-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .challenge-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .habit-container {
+        padding: 25px 17px 45px;
+    }
+
+    .garden-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .routine-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .garden-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .garden-back {
+        position: static;
+        display: block;
+        text-align: left;
+        margin-bottom: 15px;
+    }
+
+    .garden-title {
+        padding-top: 10px;
+    }
+
+    .garden-overview {
+        gap: 9px;
+    }
+
+    .garden-stat {
+        min-height: 130px;
+        padding: 14px;
+    }
+
+    .garden-panel {
+        padding: 19px 14px;
+    }
+
+    .panel-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .month-selector {
+        align-self: flex-start;
+    }
+
+    .mood-options {
+        flex-wrap: wrap;
+    }
+
+    .mood-options button {
+        min-width: 48px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cleanup-list {
+        grid-template-columns: 1fr;
+    }
+
+    .water-glasses {
+        gap: 4px;
+    }
+
+    .water-glass {
+        min-height: 36px;
+        font-size: 16px;
+    }
+
+    .monthly-footer {
+        align-items: flex-start;
+    }
+
+    .monthly-footer button {
+        margin-left: 0;
+    }
+}
+
+/* ==========================================
+   2027 BLOOM — BOUNCY TEXT HOVER
+========================================== */
+
+h1, h2, h3, h4,
+p, a, label,
+.nav-link,
+.section-title,
+button {
+    transition: transform 0.3s ease,
+                text-shadow 0.3s ease;
+}
+
+h1:hover, h2:hover, h3:hover,
+h4:hover, p:hover, a:hover,
+label:hover, .nav-link:hover,
+.section-title:hover, button:hover {
+    transform: translateY(-4px) scale(1.03);
+    text-shadow: 0 0 12px rgba(169, 197, 232, 0.65);
+}
+/* ==========================================
+   2027 BLOOM — BOUNCY GLASS BOXES
+========================================== */
+
+.glass-card,
+.glass-panel,
+.section-card,
+.dashboard-card,
+.habit-card,
+.tracker-card,
+.widget,
+.goal-card,
+.note-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.glass-card:hover,
+.glass-panel:hover,
+.section-card:hover,
+.dashboard-card:hover,
+.habit-card:hover,
+.tracker-card:hover,
+.widget:hover,
+.goal-card:hover,
+.note-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 12px 30px rgba(130, 170, 255, 0.18);
+    border-color: rgba(169, 197, 232, 0.55);
+}
+
+
+/* ==========================================
+   2027 BLOOM — FLOATING BOX ANIMATIONS
+========================================== */
+
+/* Smooth movement */
+.habit-main section,
+.habit-main .habit-card,
+.habit-main .tracker-card,
+.habit-main .glass-card,
+.habit-main .glass-panel,
+.habit-main .routine-card,
+.habit-main .challenge-card,
+.habit-main .mood-card,
+.habit-main .goal-card,
+.habit-main .note-card,
+.habit-main .widget {
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+    transform-origin: center;
+}
+

@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bloom Habit Garden | 2027 Bloom</title>
+
+    <!-- Shared website design -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Habit Garden design -->
+    <link rel="stylesheet" href="habit-tracker.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="habit-body">
+
+<main class="habit-main">
+
+<div class="habit-container">
+
+    <!-- HEADER -->
+    <header class="garden-header">
+
+        <a href="index.html" class="garden-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="garden-title">
+            <span class="garden-eyebrow">YOUR LITTLE SPACE FOR GROWTH</span>
+
+            <h1>My Habit Garden <span>✿</span></h1>
+
+            <p>Romanticize your routines. Keep your promises. Become her.</p>
+
+            <div class="garden-date">
+                <span>✧ TODAY ✧</span>
+                <strong id="current-date">Loading date...</strong>
+            </div>
+        </div>
+
+        <div class="garden-decoration">✧</div>
+
+    </header>
+
+
+    <!-- OVERVIEW -->
+    <section class="garden-overview">
+
+        <div class="garden-stat">
+            <span class="stat-icon">🌷</span>
+            <span class="stat-label">MONTHLY HABITS</span>
+            <strong id="total-monthly-habits">0</strong>
+            <small>Seeds you're nurturing</small>
+        </div>
+
+        <div class="garden-stat">
+            <span class="stat-icon">✨</span>
+            <span class="stat-label">COMPLETED TODAY</span>
+            <strong id="completed-today">0</strong>
+            <small>Little wins count</small>
+        </div>
+
+        <div class="garden-stat">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-label">BEST STREAK</span>
+            <strong id="best-streak">0</strong>
+            <small>Days of consistency</small>
+        </div>
+
+        <div class="garden-stat progress-stat">
+
+            <div class="progress-ring" id="daily-ring">
+                <div class="ring-inner">
+                    <strong id="daily-percent">0%</strong>
+                    <small>Blooming</small>
+                </div>
+            </div>
+
+            <span class="stat-label">TODAY'S PROGRESS</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY HABIT TRACKER -->
+    <section class="garden-panel monthly-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="garden-eyebrow">A MONTH OF LITTLE PROMISES</span>
+                <h2>Monthly Habit Tracker</h2>
+                <p>Watch your consistency grow, one day at a time.</p>
+            </div>
+
+            <div class="month-selector">
+                <button id="previous-month" aria-label="Previous month">‹</button>
+                <strong id="month-label">Month Year</strong>
+                <button id="next-month" aria-label="Next month">›</button>
+            </div>
+
+        </div>
+
+        <div class="monthly-table-wrapper">
+            <table class="monthly-table">
+
+                <thead>
+                    <tr id="monthly-header-row">
+                        <th class="habit-name-column">MY HABITS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monthly-habit-body"></tbody>
+
+            </table>
+        </div>
+
+        <div class="monthly-footer">
+            <span>♡</span>
+            Click a day to mark your habit complete.
+            <button id="add-monthly-habit">＋ Add Habit</button>
+        </div>
+
+    </section>
+
+
+    <!-- DAILY ROUTINE -->
+    <section class="garden-panel routine-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="garden-eyebrow">DESIGN YOUR DAY</span>
+                <h2>My Daily Routine</h2>
+                <p>A gentle structure for a beautiful, balanced day.</p>
+            </div>
+
+            <span class="panel-flower">☾</span>
+        </div>
+
+        <div class="routine-grid">
+
+            <div class="routine-card morning-card">
+
+                <div class="routine-title">
+                    <span>☀</span>
+                    <h3>Morning Routine</h3>
+                </div>
+
+                <div id="morning-routine" class="routine-list"></div>
+
+                <button class="add-routine-button" data-period="morning">
+                    ＋ Add morning activity
+                </button>
+
+            </div>
+
+
+            <div class="routine-card afternoon-card">
+
+                <div class="routine-title">
+                    <span>☼</span>
+                    <h3>Afternoon Routine</h3>
+                </div>
+
+                <div id="afternoon-routine" class="routine-list"></div>
+
+                <button class="add-routine-button" data-period="afternoon">
+                    ＋ Add afternoon activity
+                </button>
+
+            </div>
+
+
+            <div class="routine-card evening-card">
+
+                <div class="routine-title">
+                    <span>☾</span>
+                    <h3>Evening Routine</h3>
+                </div>
+
+                <div id="evening-routine" class="routine-list"></div>
+
+                <button class="add-routine-button" data-period="evening">
+                    ＋ Add evening activity
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOOD AND MINI HABITS -->
+    <section class="garden-two-column">
+
+        <div class="garden-panel mood-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="garden-eyebrow">CHECK IN WITH YOURSELF</span>
+                    <h2>Mood & Weather</h2>
+                </div>
+                <span class="panel-flower">☁</span>
+            </div>
+
+            <p class="small-description">How are you feeling today?</p>
+
+            <div class="mood-options" id="mood-options">
+
+                <button data-mood="Happy" title="Happy">
+                    <span>☀️</span>
+                    <small>Happy</small>
+                </button>
+
+                <button data-mood="Calm" title="Calm">
+                    <span>🌤️</span>
+                    <small>Calm</small>
+                </button>
+
+                <button data-mood="Okay" title="Okay">
+                    <span>☁️</span>
+                    <small>Okay</small>
+                </button>
+
+                <button data-mood="Sad" title="Sad">
+                    <span>🌧️</span>
+                    <small>Sad</small>
+                </button>
+
+                <button data-mood="Anxious" title="Anxious">
+                    <span>⛈️</span>
+                    <small>Anxious</small>
+                </button>
+
+            </div>
+
+            <div class="weather-divider"></div>
+
+            <p class="small-description">What's the weather like?</p>
+
+            <div class="weather-options" id="weather-options">
+
+                <button data-weather="Sunny">☀️</button>
+                <button data-weather="Cloudy">☁️</button>
+                <button data-weather="Rainy">🌧️</button>
+                <button data-weather="Stormy">⛈️</button>
+                <button data-weather="Windy">🍃</button>
+
+            </div>
+
+            <p class="selection-message" id="mood-message">
+                Your feelings deserve space here. ♡
+            </p>
+
+        </div>
+
+
+        <div class="garden-panel mini-matrix-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="garden-eyebrow">TINY DAILY WINS</span>
+                    <h2>My Mini Habit Matrix</h2>
+                </div>
+                <span class="panel-flower">✧</span>
+            </div>
+
+            <div id="mini-habit-list" class="mini-habit-list"></div>
+
+            <button id="add-mini-habit" class="soft-action-button">
+                ＋ Add mini habit
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- GROWTH ANALYTICS -->
+    <section class="garden-panel analytics-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="garden-eyebrow">YOUR PERSONAL GROWTH OBSERVATORY</span>
+                <h2>Growth Analytics</h2>
+                <p>Reflect on the habits shaping your lifestyle.</p>
+            </div>
+            <span class="panel-flower">✧</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <span>☾</span>
+                <h3>Sleep</h3>
+                <strong id="sleep-value">0 hrs</strong>
+                <input type="range" id="sleep-input" min="0" max="12" step="0.5" value="0">
+                <small>Hours slept last night</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>❀</span>
+                <h3>Diet</h3>
+                <strong id="diet-value">0/5</strong>
+                <input type="range" id="diet-input" min="0" max="5" step="1" value="0">
+                <small>Healthy choices today</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>♡</span>
+                <h3>Activity</h3>
+                <strong id="activity-value">0 min</strong>
+                <input type="range" id="activity-input" min="0" max="180" step="5" value="0">
+                <small>Minutes of movement</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>✧</span>
+                <h3>Productivity</h3>
+                <strong id="productivity-value">0%</strong>
+                <div class="analytics-bar">
+                    <div id="productivity-bar"></div>
+                </div>
+                <small>Based on completed routines</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 21 DAY CHALLENGE -->
+    <section class="garden-panel challenge-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="garden-eyebrow">A PROMISE TO YOURSELF</span>
+                <h2>21-Day Discipline Challenge</h2>
+                <p>Build consistency through small, intentional actions.</p>
+            </div>
+
+            <div class="challenge-progress">
+                <strong id="challenge-count">0/21</strong>
+                <small>Days completed</small>
+            </div>
+        </div>
+
+        <div class="challenge-progress-track">
+            <div id="challenge-progress-bar"></div>
+        </div>
+
+        <div class="challenge-grid" id="challenge-grid"></div>
+
+        <p class="challenge-quote">
+            "You don't need motivation. You need discipline."
+        </p>
+
+        <div class="challenge-controls">
+            <label for="challenge-start">Challenge start date</label>
+            <input type="date" id="challenge-start">
+            <button id="reset-challenge">Reset Challenge</button>
+        </div>
+
+    </section>
+
+
+    <!-- EVENING RESET -->
+    <section class="garden-two-column evening-section">
+
+        <div class="garden-panel cleanup-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="garden-eyebrow">A PEACEFUL SPACE</span>
+                    <h2>Partner Clean-Up Plan</h2>
+                </div>
+                <span class="panel-flower">♡</span>
+            </div>
+
+            <div class="cleanup-progress">
+                <div class="cleanup-ring" id="cleanup-ring">
+                    <strong id="cleanup-count">0/10</strong>
+                </div>
+
+                <p>Small acts of care make a home feel beautiful.</p>
+            </div>
+
+            <div id="cleanup-list" class="cleanup-list"></div>
+
+        </div>
+
+
+        <div class="garden-panel winddown-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="garden-eyebrow">SLOW DOWN, BEAUTIFUL</span>
+                    <h2>Evening Wind-Down</h2>
+                </div>
+                <span class="panel-flower">☾</span>
+            </div>
+
+            <h3 class="hydration-title">Hydration Garden</h3>
+
+            <div class="water-glasses" id="water-glasses"></div>
+
+            <p id="water-message">Every glass is a little act of self-care.</p>
+
+            <div class="winddown-divider"></div>
+
+            <h3 class="hydration-title">Today's Mood Check</h3>
+
+            <div id="evening-mood" class="evening-mood">
+                <span>♡</span>
+                <strong id="evening-mood-text">How was your day?</strong>
+            </div>
+
+            <div class="winddown-divider"></div>
+
+            <h3 class="hydration-title">Wind-Down Playlist</h3>
+
+            <div class="playlist-widget">
+                <span class="playlist-icon">♫</span>
+
+                <div>
+                    <strong>My Peaceful Moments</strong>
+                    <input
+                        type="text"
+                        id="playlist-name"
+                        placeholder="Enter your playlist or music link"
+                    >
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY GOALS -->
+    <section class="garden-two-column goals-section">
+
+        <div class="garden-panel monthly-goals-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="garden-eyebrow">YOUR MONTHLY INTENTIONS</span>
+                    <h2>Goals This Month</h2>
+                </div>
+                <span class="panel-flower">♛</span>
+            </div>
+
+            <div id="monthly-goals-list"></div>
+
+            <button id="add-monthly-goal" class="soft-action-button">
+                ＋ Add monthly goal
+            </button>
+
+        </div>
+
+
+        <div class="sticky-note-area">
+
+            <div class="sticky-note">
+                <span class="sticky-pin">✦</span>
+                <span class="sticky-script">Believe & Achieve!!</span>
+                <p>Dream it. Plan it. Bloom into it.</p>
+                <span class="sticky-heart">♡</span>
+            </div>
+
+            <div class="stationery-decoration">
+                <span>✧</span>
+                <span>🎀</span>
+                <span>🌷</span>
+                <span>✧</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="index.html" class="nav-link">
+       ✧ Back to Dashboard
+      </a>
+
+
+    <!-- FOOTER -->
+    <footer class="garden-footer">
+        <span>✧</span>
+        Bloom gently. Grow intentionally. Become beautifully.
+        <span>♡</span>
+    </footer>
+
+</div>
+
+</main>
+
+<script src="habit-tracker.js"></script>
+
+</body>
+</html>

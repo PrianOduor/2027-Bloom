@@ -1,0 +1,799 @@
+
+/* ==========================================
+   2027 BLOOM — FINANCE GARDEN
+   Midnight luxury • Feminine • Magical
+========================================== */
+
+:root {
+    --finance-navy: #101C32;
+    --finance-deep: #142440;
+    --finance-panel: rgba(29, 49, 80, 0.83);
+    --finance-glass: rgba(169, 197, 232, 0.09);
+    --finance-blue: #A9C5E8;
+    --finance-ice: #D5E5FA;
+    --finance-lavender: #D5B7D7;
+    --finance-pink: #E9A9CA;
+    --finance-gold: #D8BD7B;
+    --finance-white: #F5F8FD;
+    --finance-muted: #B3C1D7;
+    --finance-border: rgba(205, 222, 247, 0.18);
+    --finance-shadow: 0 15px 40px rgba(0, 0, 0, 0.23);
+}
+
+/* Keep the existing shared background */
+
+/* FALLING DOLLAR BILLS */
+
+.coin {
+    position: absolute;
+    top: -70px;
+    font-size: 25px;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(212, 189, 123, 0.35));
+    animation: coinFall linear infinite;
+    will-change: transform;
+}
+
+@keyframes coinFall {
+    0% {
+        transform: translate3d(0, -70px, 0) rotate(-20deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translate3d(45px, 50vh, 0) rotate(180deg);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate3d(-35px, 110vh, 0) rotate(380deg);
+        opacity: 0;
+    }
+}
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.finance-main {
+    position: relative;
+    z-index: 1;
+    width: min(1450px, 94%);
+    margin: auto;
+    padding: 45px 0 30px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.finance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 15px 40px;
+}
+
+.eyebrow {
+    color: var(--finance-pink);
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.finance-header h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(55px, 7vw, 92px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #E5D5F1;
+    text-shadow:
+        0 0 12px rgba(213, 183, 215, 0.5),
+        0 0 30px rgba(169, 197, 232, 0.3);
+}
+
+.header-subtitle {
+    color: var(--finance-muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.header-decoration {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: var(--finance-gold);
+    font-size: 28px;
+}
+
+.header-decoration span:nth-child(2) {
+    color: var(--finance-pink);
+    font-size: 42px;
+}
+
+.header-decoration span:nth-child(3) {
+    color: var(--finance-lavender);
+}
+
+/* ==========================================
+   FILTER PANEL
+========================================== */
+
+.filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--finance-border);
+    background: rgba(16, 28, 50, 0.76);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow: var(--finance-shadow);
+    margin-bottom: 55px;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.finance-page label {
+    display: block;
+    color: var(--finance-muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.finance-page input,
+.finance-page select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    color: var(--finance-white);
+    background: rgba(10, 23, 43, 0.85);
+    border: 1px solid var(--finance-border);
+    border-radius: 10px;
+    outline: none;
+    font: inherit;
+}
+
+.finance-page select option {
+    background: #142440;
+    color: white;
+}
+
+.finance-page input:focus,
+.finance-page select:focus {
+    border-color: var(--finance-lavender);
+    box-shadow: 0 0 12px rgba(213, 183, 215, 0.18);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.soft-button,
+.primary-button {
+    border: 1px solid var(--finance-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.soft-button {
+    color: var(--finance-ice);
+    background: rgba(169, 197, 232, 0.1);
+}
+
+.primary-button {
+    width: 100%;
+    color: #18263D;
+    font-weight: 700;
+    background: linear-gradient(120deg, #D5B7D7, #A9C5E8, #E9A9CA);
+    border: none;
+    margin-top: 12px;
+}
+
+.soft-button:hover,
+.primary-button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(169, 197, 232, 0.22);
+}
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.section-block {
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    color: var(--finance-white);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(29px, 4vw, 39px);
+    font-weight: 500;
+}
+
+.heading-flower {
+    color: var(--finance-pink);
+    font-size: 35px;
+    text-shadow: 0 0 15px rgba(233, 169, 202, 0.5);
+}
+
+/* ==========================================
+   OVERVIEW CARDS
+========================================== */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.overview-card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px;
+    min-height: 160px;
+    border: 1px solid var(--finance-border);
+    border-radius: 20px;
+    background: var(--finance-panel);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--finance-shadow);
+    transition: 0.35s ease;
+}
+
+.overview-card::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -40px;
+    bottom: -50px;
+    border-radius: 50%;
+    background: rgba(169, 197, 232, 0.12);
+    filter: blur(5px);
+}
+
+.overview-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(213, 183, 215, 0.6);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3),
+                0 0 18px rgba(213, 183, 215, 0.13);
+}
+
+.overview-card p {
+    color: var(--finance-muted);
+    font-size: 13px;
+}
+
+.overview-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(22px, 2vw, 30px);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.overview-card small {
+    color: var(--finance-muted);
+    font-size: 11px;
+}
+
+.card-icon {
+    display: block;
+    color: var(--finance-lavender);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.income-card h3 {
+    color: #B8E3D0;
+}
+
+.expense-card h3 {
+    color: #F0B9D3;
+}
+
+.savings-card h3 {
+    color: #E5D5F1;
+}
+
+.balance-card h3 {
+    color: #C6DDF7;
+}
+
+/* ==========================================
+   GLASS PANELS
+========================================== */
+
+.glass-panel {
+    padding: 25px;
+    background: var(--finance-panel);
+    border: 1px solid var(--finance-border);
+    border-radius: 21px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--finance-shadow);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(169, 197, 232, 0.38);
+}
+
+.glass-panel h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading p {
+    color: var(--finance-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.chart-decoration {
+    color: var(--finance-pink);
+    font-size: 25px;
+}
+
+/* ==========================================
+   ANALYTICS GRID
+========================================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.chart-panel {
+    min-width: 0;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 270px;
+}
+
+.large-chart {
+    grid-column: span 2;
+}
+
+.large-chart .chart-container {
+    height: 330px;
+}
+
+.doughnut-container {
+    height: 250px;
+}
+
+.expense-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--finance-muted);
+    font-size: 11px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   FORMS AND TRANSACTIONS
+========================================== */
+
+.transaction-layout,
+.budget-layout,
+.savings-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.7fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.form-panel h3,
+.list-panel h3 {
+    margin-bottom: 22px;
+}
+
+.form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-panel input,
+.form-panel select {
+    margin-bottom: 7px;
+}
+
+.history-panel {
+    min-width: 0;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.finance-page table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+.finance-page th,
+.finance-page td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--finance-border);
+    font-size: 12px;
+}
+
+.finance-page th {
+    color: var(--finance-lavender);
+    font-weight: 600;
+}
+
+.finance-page td {
+    color: var(--finance-muted);
+}
+
+.income-text {
+    color: #B8E3D0 !important;
+}
+
+.expense-text {
+    color: #F0B9D3 !important;
+}
+
+.delete-button {
+    border: 0;
+    color: #F0B9D3;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.empty-message {
+    padding: 25px 5px;
+    color: var(--finance-muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* ==========================================
+   BUDGETS AND SAVINGS
+========================================== */
+
+.budget-list,
+.savings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.progress-item {
+    padding: 17px;
+    border-radius: 15px;
+    background: var(--finance-glass);
+    border: 1px solid var(--finance-border);
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.progress-top strong {
+    color: var(--finance-white);
+    font-size: 13px;
+}
+
+.progress-top span {
+    color: var(--finance-muted);
+    font-size: 11px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(9, 19, 36, 0.8);
+    border-radius: 30px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #A9C5E8, #D5B7D7, #E9A9CA);
+    transition: width 0.6s ease;
+}
+
+.progress-fill.over-budget {
+    background: linear-gradient(90deg, #E9A9CA, #D77B9D);
+}
+
+.progress-item small {
+    color: var(--finance-muted);
+    font-size: 11px;
+}
+
+.item-delete {
+    float: right;
+    border: 0;
+    background: transparent;
+    color: var(--finance-pink);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* ==========================================
+   REPORTS
+========================================== */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.report-card {
+    text-align: center;
+}
+
+.report-card > span {
+    display: block;
+    color: var(--finance-pink);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.report-card h3 {
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: var(--finance-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+    margin-bottom: 15px;
+}
+
+.report-card .soft-button {
+    width: 100%;
+    font-size: 11px;
+}
+
+/* ==========================================
+   CALENDAR
+========================================== */
+
+.calendar-panel {
+    max-width: 850px;
+    margin: auto;
+}
+
+.calendar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.calendar-top h3 {
+    color: var(--finance-lavender);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-day {
+    min-height: 70px;
+    padding: 9px 5px;
+    text-align: center;
+    border-radius: 12px;
+    background: rgba(169, 197, 232, 0.06);
+    border: 1px solid transparent;
+    color: var(--finance-muted);
+    font-size: 12px;
+}
+
+.calendar-day.weekday {
+    min-height: auto;
+    color: var(--finance-pink);
+    background: transparent;
+    font-weight: 700;
+}
+
+.calendar-day.has-transaction {
+    border-color: var(--finance-lavender);
+    background: rgba(213, 183, 215, 0.12);
+    color: var(--finance-white);
+}
+
+.calendar-day.today {
+    box-shadow: inset 0 0 0 1px var(--finance-gold);
+}
+
+.calendar-day small {
+    display: block;
+    color: var(--finance-blue);
+    margin-top: 7px;
+    font-size: 9px;
+}
+
+.calendar-note {
+    margin-top: 20px;
+    color: var(--finance-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.finance-footer {
+    text-align: center;
+    padding: 35px 10px;
+    border-top: 1px solid var(--finance-border);
+}
+
+.finance-footer p {
+    font-family: "Great Vibes", cursive;
+    color: var(--finance-lavender);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.finance-footer span {
+    color: var(--finance-muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+    .overview-grid,
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transaction-layout,
+    .budget-layout,
+    .savings-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .finance-main {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .finance-header {
+        align-items: flex-start;
+    }
+
+    .header-decoration {
+        display: none;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .large-chart {
+        grid-column: span 1;
+    }
+
+    .large-chart .chart-container {
+        height: 260px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .overview-card {
+        padding: 17px;
+    }
+
+    .overview-card h3 {
+        font-size: 21px;
+    }
+
+    .filter-panel {
+        align-items: stretch;
+    }
+
+    .filter-group {
+        flex-basis: 100%;
+    }
+
+    .filter-panel .soft-button {
+        width: 100%;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        font-size: 10px;
+    }
+
+    .glass-panel {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coin {
+        animation: none;
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

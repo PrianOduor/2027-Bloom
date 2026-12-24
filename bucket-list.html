@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Bloom | My Bucket List</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bucket-list.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body class="bucket-body">
+
+<main class="bucket-page">
+
+    <div class="floating-decoration butterfly">🦋</div>
+    <div class="floating-decoration heart-one">💙</div>
+    <div class="floating-decoration star-one">✦</div>
+    <div class="floating-decoration flower-one">✿</div>
+    <div class="floating-decoration heart-two">♡</div>
+
+    <!-- AIRPLANE -->
+    <div class="flying-plane">
+        <span>✈</span>
+        <div class="plane-trail"></div>
+    </div>
+
+    <!-- SCRAPBOOK HEADER -->
+    <header class="scrapbook-header">
+        <div class="header-tape"></div>
+
+        <p class="header-kicker">A little adventure called life ✧</p>
+        <h1>My 2027 <span>Bucket List</span></h1>
+
+        <p class="header-subtitle">
+            A year of trying, exploring, laughing, loving and becoming.
+        </p>
+
+        <div class="header-doodle">♡ ✧ 🦋 ✧ ♡</div>
+    </header>
+
+    <!-- MAIN SCRAPBOOK COLLAGE -->
+    <section class="scrapbook-board">
+
+        <div class="board-note">
+            <span class="pin"></span>
+            <p>Dear 2027,</p>
+            <p>Let's make memories worth keeping.</p>
+            <span class="note-signature">Love, me ♡</span>
+        </div>
+
+        <!-- SIX STICKY NOTES -->
+        <nav class="sticky-navigation" aria-label="Bucket list sections">
+
+            <button class="sticky-note sticky-pink" data-section="bucketList">
+                <span class="sticky-icon">♡</span>
+                <span>My 2027</span>
+                <strong>Bucket List</strong>
+                <small>things I dream of</small>
+            </button>
+
+            <button class="sticky-note sticky-yellow" data-section="categories">
+                <span class="sticky-icon">✿</span>
+                <span>Adventure</span>
+                <strong>Categories</strong>
+                <small>little worlds to explore</small>
+            </button>
+
+            <button class="sticky-note sticky-blue" data-section="tracker">
+                <span class="sticky-icon">✧</span>
+                <span>Adventure</span>
+                <strong>Tracker</strong>
+                <small>one step at a time</small>
+            </button>
+
+            <button class="sticky-note sticky-lavender" data-section="memories">
+                <span class="sticky-icon">📸</span>
+                <span>Memory</span>
+                <strong>Scrapbook</strong>
+                <small>moments to remember</small>
+            </button>
+
+            <button class="sticky-note sticky-peach" data-section="progress">
+                <span class="sticky-icon">☆</span>
+                <span>My Little</span>
+                <strong>Progress</strong>
+                <small>look how far I've come</small>
+            </button>
+
+            <button class="sticky-note sticky-mint" data-section="highlights">
+                <span class="sticky-icon">🎀</span>
+                <span>2027</span>
+                <strong>Highlights</strong>
+                <small>the best of the year</small>
+            </button>
+
+        </nav>
+
+        <!-- COLLAGE DECORATIONS -->
+        <div class="polaroid polaroid-novel">
+            <img src="novels.jpg" alt="Books and novels" onerror="this.style.display='none'">
+            <div class="polaroid-placeholder">📚</div>
+            <p>Lost in another world...</p>
+        </div>
+
+        <div class="polaroid polaroid-car">
+            <img src="dream-car.jpg" alt="My dream car" onerror="this.style.display='none'">
+            <div class="polaroid-placeholder">🚘</div>
+            <p>One day, mine ♡</p>
+        </div>
+
+        <div class="polaroid polaroid-girly">
+            <img src="girly-details.jpg" alt="Girly inspiration" onerror="this.style.display='none'">
+            <div class="polaroid-placeholder">🎀 💄 💍</div>
+            <p>Pretty little things</p>
+        </div>
+
+        <!-- MASON JAR -->
+        <div class="mason-jar">
+            <div class="jar-lid"></div>
+            <div class="jar-bow">🎀</div>
+            <div class="jar-glow"></div>
+
+            <div class="jar-label">Dreams<br>& Wishes</div>
+
+            <div class="jar-notes">
+                <span>♡</span>
+                <span>✧</span>
+                <span>2027</span>
+                <span>🦋</span>
+            </div>
+
+            <div class="jar-lights">✦ · ✧ · ✦ · ✧</div>
+        </div>
+
+        <div class="board-doodle doodle-one">♡</div>
+        <div class="board-doodle doodle-two">✿</div>
+        <div class="board-doodle doodle-three">✧</div>
+
+    </section>
+
+    <!-- FEATURE DISPLAY -->
+    <section class="feature-display">
+
+        <div class="feature-welcome" id="featureWelcome">
+            <span class="welcome-decoration">🦋 ✧ ♡ ✧ 🦋</span>
+            <h2>Choose a little adventure</h2>
+            <p>
+                Tap one of the sticky notes above to open your adventure journal.
+                Your dreams deserve their own little space.
+            </p>
+            <span class="welcome-handwriting">The best is yet to come...</span>
+        </div>
+
+        <!-- 1. BUCKET LIST -->
+        <section class="feature-section" id="bucketList">
+            <div class="section-heading">
+                <span>01 · DREAM IT</span>
+                <h2>My 2027 Bucket List</h2>
+                <p>All the things I want to experience this year.</p>
+            </div>
+
+            <form id="adventureForm" class="adventure-form">
+                <input id="adventureInput" type="text" placeholder="Something I want to do..." required>
+
+                <select id="adventureCategory">
+                    <option value="Travel">Travel</option>
+                    <option value="Food & Experiences">Food & Experiences</option>
+                    <option value="Fun & Entertainment">Fun & Entertainment</option>
+                    <option value="Relationships">Relationships</option>
+                    <option value="Personal Growth">Personal Growth</option>
+                    <option value="Faith & Spirituality">Faith & Spirituality</option>
+                    <option value="Education & Career">Education & Career</option>
+                    <option value="Money & Business">Money & Business</option>
+                </select>
+
+                <button type="submit">Add to my list +</button>
+            </form>
+
+            <div id="bucketItems" class="bucket-items"></div>
+        </section>
+
+        <!-- 2. CATEGORIES -->
+        <section class="feature-section" id="categories">
+            <div class="section-heading">
+                <span>02 · EXPLORE</span>
+                <h2>Adventure Categories</h2>
+                <p>Every part of life deserves a little adventure.</p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card">✈️ <h3>Travel</h3><p>Places to see and memories to make.</p></div>
+                <div class="category-card">🍓 <h3>Food & Experiences</h3><p>New tastes and lovely experiences.</p></div>
+                <div class="category-card">🎡 <h3>Fun & Entertainment</h3><p>Joy, laughter and spontaneous plans.</p></div>
+                <div class="category-card">♡ <h3>Relationships</h3><p>Love, friendship and meaningful moments.</p></div>
+                <div class="category-card">🌷 <h3>Personal Growth</h3><p>Becoming the person I dream of.</p></div>
+                <div class="category-card">☾ <h3>Faith & Spirituality</h3><p>Growing closer to God.</p></div>
+                <div class="category-card">📚 <h3>Education & Career</h3><p>Learning, building and achieving.</p></div>
+                <div class="category-card">💰 <h3>Money & Business</h3><p>Building the life I envision.</p></div>
+            </div>
+        </section>
+
+        <!-- 3. TRACKER -->
+        <section class="feature-section" id="tracker">
+            <div class="section-heading">
+                <span>03 · TAKE ACTION</span>
+                <h2>Adventure Tracker</h2>
+                <p>Every completed adventure is a little victory.</p>
+            </div>
+
+            <div class="tracker-summary">
+                <div><strong id="trackerTotal">0</strong><span>Total adventures</span></div>
+                <div><strong id="trackerCompleted">0</strong><span>Completed</span></div>
+                <div><strong id="trackerRemaining">0</strong><span>Still waiting</span></div>
+            </div>
+
+            <div id="trackerItems" class="tracker-items"></div>
+        </section>
+
+        <!-- 4. MEMORIES -->
+        <section class="feature-section" id="memories">
+            <div class="section-heading">
+                <span>04 · KEEP THE MOMENT</span>
+                <h2>Memory Scrapbook</h2>
+                <p>A collection of little moments that became big memories.</p>
+            </div>
+
+            <form id="memoryForm" class="memory-form">
+                <input id="memoryTitle" type="text" placeholder="What happened?" required>
+                <textarea id="memoryDescription" placeholder="Write a little note about this memory..."></textarea>
+                <input id="memoryImage" type="url" placeholder="Paste an image URL (optional)">
+                <button type="submit">Save this memory ♡</button>
+            </form>
+
+            <div id="memoryWall" class="memory-wall"></div>
+
+            <div class="journal-girl">
+                <div class="floating-journal-hearts">
+                    <span>💙</span><span>♡</span><span>💙</span><span>✧</span>
+                </div>
+                <img src="journal-girl.png" alt="Your blue anime journal girl">
+                <p>Collect moments, not just things. ♡</p>
+            </div>
+        </section>
+
+        <!-- 5. PROGRESS -->
+        <section class="feature-section" id="progress">
+            <div class="section-heading">
+                <span>05 · LOOK HOW FAR</span>
+                <h2>My Little Progress</h2>
+                <p>Every checked-off dream is a reason to celebrate.</p>
+            </div>
+
+            <div class="progress-paper">
+                <div class="progress-number" id="progressPercentage">0%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressMessage">Your adventure is just beginning. ✨</p>
+            </div>
+
+            <div class="progress-breakdown" id="progressBreakdown"></div>
+        </section>
+
+        <!-- 6. HIGHLIGHTS -->
+        <section class="feature-section" id="highlights">
+            <div class="section-heading">
+                <span>06 · THE BEST BITS</span>
+                <h2>2027 Highlights</h2>
+                <p>Save the moments you never want to forget.</p>
+            </div>
+
+            <form id="highlightForm" class="highlight-form">
+                <input id="highlightInput" type="text" placeholder="A highlight worth remembering..." required>
+                <button type="submit">Add highlight ✧</button>
+            </form>
+
+            <div id="highlightWall" class="highlight-wall"></div>
+        </section>
+
+    </section>
+
+    <footer class="bucket-footer">
+        <p>Made with dreams, a little courage and lots of love.</p>
+        <span>2027 · My Year of Becoming ♡</span>
+    </footer>
+
+</main>
+
+<script src="bucket-list.js"></script>
+</body>
+</html>

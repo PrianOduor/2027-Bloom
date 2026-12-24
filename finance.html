@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2027 Bloom | My Finance Garden</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Existing shared design -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Finance design -->
+    <link rel="stylesheet" href="finance.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="finance-page">
+
+    <!-- Falling coins -->
+    <div class="coin-rain" id="coinRain" aria-hidden="true"></div>
+
+    <main class="finance-main">
+
+        <!-- HEADER -->
+        <header class="finance-header">
+
+            <div>
+                <p class="eyebrow">✧ YOUR MONEY, YOUR EMPIRE ✧</p>
+
+                <h1>My Finance Garden</h1>
+
+                <p class="header-subtitle">
+                    Growing wealth, one beautiful decision at a time.
+                </p>
+            </div>
+
+            <div class="header-decoration">
+                <span>♛</span>
+                <span>✧</span>
+                <span>❀</span>
+            </div>
+
+        </header>
+
+
+        <!-- FILTERS -->
+        <section class="filter-panel">
+
+            <div class="filter-group">
+                <label for="accountFilter">Financial view</label>
+
+                <select id="accountFilter">
+                    <option value="all">All finances</option>
+                    <option value="personal">Personal</option>
+                    <option value="business">Business</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="currencyFilter">Currency</label>
+
+                <select id="currencyFilter">
+                    <option value="KES">KES (KSh)</option>
+                    <option value="USD">USD ($)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="yearFilter">Year</label>
+
+                <select id="yearFilter">
+                    <option value="2026">2026</option>
+                    <option value="2027" selected>2027</option>
+                    <option value="2028">2028</option>
+                </select>
+            </div>
+
+            <button class="soft-button" id="resetFilters">
+                ↺ Reset filters
+            </button>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE BIG PICTURE</p>
+                    <h2>Your Financial Kingdom</h2>
+                </div>
+
+                <span class="heading-flower">✿</span>
+            </div>
+
+            <div class="overview-grid">
+
+                <article class="overview-card income-card">
+                    <span class="card-icon">✧</span>
+                    <p>Total Income</p>
+                    <h3 id="totalIncome">KSh 0.00</h3>
+                    <small>Money coming in</small>
+                </article>
+
+                <article class="overview-card expense-card">
+                    <span class="card-icon">♡</span>
+                    <p>Total Expenses</p>
+                    <h3 id="totalExpenses">KSh 0.00</h3>
+                    <small>Money going out</small>
+                </article>
+
+                <article class="overview-card savings-card">
+                    <span class="card-icon">♛</span>
+                    <p>Total Savings</p>
+                    <h3 id="totalSavings">KSh 0.00</h3>
+                    <small>Across your savings goals</small>
+                </article>
+
+                <article class="overview-card balance-card">
+                    <span class="card-icon">☾</span>
+                    <p>Net Balance</p>
+                    <h3 id="totalBalance">KSh 0.00</h3>
+                    <small>Income minus expenses</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR MONEY STORY</p>
+                    <h2>Financial Analytics</h2>
+                </div>
+
+                <span class="heading-flower">✧</span>
+            </div>
+
+            <div class="analytics-grid">
+
+                <article class="glass-panel chart-panel large-chart">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Income vs Expenses</h3>
+                            <p>Your monthly financial journey</p>
+                        </div>
+
+                        <span class="chart-decoration">✧</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+
+                </article>
+
+
+                <article class="glass-panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Where Your Money Goes</h3>
+                            <p>Your spending breakdown</p>
+                        </div>
+
+                        <span class="chart-decoration">♡</span>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+
+                    <div id="expenseLegend" class="expense-legend"></div>
+
+                </article>
+
+
+                <article class="glass-panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Savings Growth</h3>
+                            <p>Watch your wealth grow</p>
+                        </div>
+
+                        <span class="chart-decoration">♛</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="savingsChart"></canvas>
+                    </div>
+
+                </article>
+
+
+                <article class="glass-panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Personal vs Business</h3>
+                            <p>Compare your financial worlds</p>
+                        </div>
+
+                        <span class="chart-decoration">☾</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="accountChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTIONS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EVERY COIN COUNTS</p>
+                    <h2>Money Transactions</h2>
+                </div>
+            </div>
+
+            <div class="transaction-layout">
+
+                <article class="glass-panel form-panel">
+
+                    <h3>Add a Transaction</h3>
+
+                    <form id="transactionForm">
+
+                        <label for="transactionType">Transaction type</label>
+                        <select id="transactionType" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <label for="transactionAccount">Account</label>
+                        <select id="transactionAccount" required>
+                            <option value="personal">Personal</option>
+                            <option value="business">Business</option>
+                        </select>
+
+                        <label for="businessName">Business name (optional)</label>
+                        <input type="text" id="businessName" placeholder="e.g. Favoured">
+
+                        <label for="transactionCurrency">Currency</label>
+                        <select id="transactionCurrency" required>
+                            <option value="KES">KES</option>
+                            <option value="USD">USD</option>
+                        </select>
+
+                        <label for="transactionAmount">Amount</label>
+                        <input type="number" id="transactionAmount" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+                        <label for="transactionCategory">Category</label>
+                        <select id="transactionCategory" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Webnovel earnings">Webnovel earnings</option>
+                            <option value="Business sales">Business sales</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Education">Education</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Business expenses">Business expenses</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" required>
+
+                        <label for="transactionDescription">Description</label>
+                        <input type="text" id="transactionDescription" placeholder="What was this transaction for?">
+
+                        <button type="submit" class="primary-button">
+                            + Add Transaction
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <article class="glass-panel history-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your financial activity</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Details</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionList"></tbody>
+                        </table>
+
+                    </div>
+
+                    <p id="emptyTransactions" class="empty-message">
+                        ✧ Your money story starts with your first transaction.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUDGETS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SPEND WITH INTENTION</p>
+                    <h2>My Monthly Budgets</h2>
+                </div>
+
+                <span class="heading-flower">❀</span>
+            </div>
+
+            <div class="budget-layout">
+
+                <article class="glass-panel form-panel">
+
+                    <h3>Create a Budget</h3>
+
+                    <form id="budgetForm">
+
+                        <label for="budgetName">Budget category</label>
+                        <input type="text" id="budgetName" placeholder="e.g. Food" required>
+
+                        <label for="budgetLimit">Budget limit</label>
+                        <input type="number" id="budgetLimit" min="0.01" step="0.01" required>
+
+                        <label for="budgetAccount">Account</label>
+                        <select id="budgetAccount">
+                            <option value="personal">Personal</option>
+                            <option value="business">Business</option>
+                        </select>
+
+                        <label for="budgetCurrency">Currency</label>
+                        <select id="budgetCurrency">
+                            <option value="KES">KES</option>
+                            <option value="USD">USD</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">
+                            + Create Budget
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <article class="glass-panel list-panel">
+                    <h3>Budget Garden</h3>
+                    <div id="budgetList" class="budget-list"></div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVINGS GOALS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DREAM IT. SAVE FOR IT.</p>
+                    <h2>My Savings Dreams</h2>
+                </div>
+
+                <span class="heading-flower">♡</span>
+            </div>
+
+            <div class="savings-layout">
+
+                <article class="glass-panel form-panel">
+
+                    <h3>Create a Savings Goal</h3>
+
+                    <form id="savingsForm">
+
+                        <label for="savingsName">Goal name</label>
+                        <input type="text" id="savingsName" placeholder="e.g. Dream Laptop" required>
+
+                        <label for="savingsTarget">Target amount</label>
+                        <input type="number" id="savingsTarget" min="0.01" step="0.01" required>
+
+                        <label for="savingsCurrent">Amount already saved</label>
+                        <input type="number" id="savingsCurrent" min="0" step="0.01" value="0">
+
+                        <label for="savingsAccount">Account</label>
+                        <select id="savingsAccount">
+                            <option value="personal">Personal</option>
+                            <option value="business">Business</option>
+                        </select>
+
+                        <label for="savingsCurrency">Currency</label>
+                        <select id="savingsCurrency">
+                            <option value="KES">KES</option>
+                            <option value="USD">USD</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">
+                            + Add Savings Goal
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <article class="glass-panel list-panel">
+                    <h3>My Growing Dreams</h3>
+                    <div id="savingsList" class="savings-list"></div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINANCIAL REPORTS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A LITTLE FINANCIAL REFLECTION</p>
+                    <h2>Your Financial Reports</h2>
+                </div>
+
+                <span class="heading-flower">✧</span>
+            </div>
+
+            <div class="report-grid">
+
+                <article class="glass-panel report-card">
+                    <span>✧</span>
+                    <h3>Income Report</h3>
+                    <p>Review your earnings and income sources.</p>
+                    <button class="soft-button" id="exportIncome">Export Income CSV</button>
+                </article>
+
+                <article class="glass-panel report-card">
+                    <span>♡</span>
+                    <h3>Expense Report</h3>
+                    <p>Understand your spending habits.</p>
+                    <button class="soft-button" id="exportExpenses">Export Expenses CSV</button>
+                </article>
+
+                <article class="glass-panel report-card">
+                    <span>♛</span>
+                    <h3>Complete Report</h3>
+                    <p>Keep a record of your financial journey.</p>
+                    <button class="soft-button" id="exportAll">Export All CSV</button>
+                </article>
+
+                <article class="glass-panel report-card">
+                    <span>☾</span>
+                    <h3>Print Report</h3>
+                    <p>Print or save your report as a PDF.</p>
+                    <button class="soft-button" id="printReport">Print / Save PDF</button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINANCIAL CALENDAR -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAN AHEAD, BEAUTIFUL</p>
+                    <h2>Financial Calendar</h2>
+                </div>
+            </div>
+
+            <article class="glass-panel calendar-panel">
+
+                <div class="calendar-top">
+                    <button id="previousMonth" class="soft-button">←</button>
+                    <h3 id="calendarMonth"></h3>
+                    <button id="nextMonth" class="soft-button">→</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <p class="calendar-note">
+                    Your recorded transactions appear on their respective dates.
+                </p>
+
+            </article>
+
+        </section>
+
+        
+            <a href="index.html" class="nav-link">
+            ✧ Back to Dashboard
+             </a>
+
+
+        <!-- FOOTER -->
+        <footer class="finance-footer">
+
+            <p>✧ She who manages her coins, builds her empire. ✧</p>
+
+            <span>2027 BLOOM · MY YEAR OF BECOMING</span>
+
+        </footer>
+
+    </main>
+
+    <script src="finance.js"></script>
+
+</body>
+</html>
