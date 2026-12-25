@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2027 Bloom | Settings & My Safe Haven</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body class="settings-page">
+
+    <main class="settings-container">
+
+        <!-- HEADER -->
+        <header class="settings-header">
+
+            <a href="index.html" class="back-dashboard">
+                ← Back to Dashboard
+            </a>
+
+            <div class="settings-title">
+                <span class="handwriting">your little world, your rules ♡</span>
+
+                <h1>My Safe Haven</h1>
+
+                <p>
+                    A little space to personalise, protect and take care
+                    of everything you've created.
+                </p>
+            </div>
+
+            <div class="settings-decoration">
+                🦋 ✧ ♡ ✧ 🦋
+            </div>
+
+        </header>
+
+
+        <!-- QUICK NAVIGATION -->
+        <nav class="settings-navigation">
+
+            <a href="#personalisation">♡ Personalisation</a>
+            <a href="#appearance">✧ Appearance</a>
+            <a href="#backup">☁ Backup & Restore</a>
+            <a href="#data">❀ Data Management</a>
+            <a href="#about">☆ About Bloom</a>
+
+        </nav>
+
+
+        <!-- PERSONALISATION -->
+        <section class="settings-section" id="personalisation">
+
+            <div class="settings-section-heading">
+                <span class="handwriting">make yourself at home...</span>
+                <h2>My Personal Space</h2>
+            </div>
+
+            <div class="settings-paper">
+
+                <div class="settings-field">
+                    <label for="displayName">What should Bloom call you?</label>
+
+                    <input
+                        type="text"
+                        id="displayName"
+                        placeholder="Your preferred name..."
+                    >
+                </div>
+
+                <div class="settings-field">
+                    <label for="welcomeMessage">Your welcome message</label>
+
+                    <input
+                        type="text"
+                        id="welcomeMessage"
+                        placeholder="Good morning, beautiful..."
+                    >
+                </div>
+
+                <button class="settings-button" id="savePersonalisation">
+                    Save my preferences ♡
+                </button>
+
+                <p class="settings-feedback" id="personalisationFeedback"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPEARANCE -->
+        <section class="settings-section" id="appearance">
+
+            <div class="settings-section-heading">
+                <span class="handwriting">a little touch of magic...</span>
+                <h2>Appearance & Style</h2>
+            </div>
+
+            <div class="settings-paper">
+
+                <div class="settings-field">
+                    <label for="bloomTheme">My Bloom colour theme</label>
+
+                    <select id="bloomTheme">
+                        <option value="blue">Blue Dream Edition</option>
+                        <option value="lavender">Lavender Dreams</option>
+                        <option value="pink">Blush Pink</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label for="decorationPreference">Decorations</label>
+
+                    <select id="decorationPreference">
+                        <option value="full">All the magic ✧</option>
+                        <option value="minimal">A little more minimal</option>
+                    </select>
+                </div>
+
+                <button class="settings-button" id="saveAppearance">
+                    Save appearance ♡
+                </button>
+
+                <p class="settings-feedback" id="appearanceFeedback"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BACKUP AND RESTORE -->
+        <section class="settings-section backup-section" id="backup">
+
+            <div class="settings-section-heading">
+                <span class="handwriting">because my memories matter...</span>
+                <h2>Backup & Restore</h2>
+
+                <p>
+                    Keep your dreams, plans, goals and memories safe.
+                    Create a backup before changing devices or clearing browser data.
+                </p>
+            </div>
+
+            <div class="backup-grid">
+
+                <!-- CREATE BACKUP -->
+                <div class="backup-card backup-create">
+
+                    <div class="backup-icon">☁</div>
+
+                    <h3>Save My Bloom</h3>
+
+                    <p>
+                        Collect your saved planner information into
+                        one downloadable backup file.
+                    </p>
+
+                    <button class="settings-button" id="createBackup">
+                        <span>↓</span> Download My Backup
+                    </button>
+
+                    <p class="settings-feedback" id="backupFeedback"></p>
+
+                </div>
+
+
+                <!-- RESTORE BACKUP -->
+                <div class="backup-card backup-restore">
+
+                    <div class="backup-icon">♡</div>
+
+                    <h3>Restore My Bloom</h3>
+
+                    <p>
+                        Have an older backup? Upload it to bring
+                        your saved information back.
+                    </p>
+
+                    <label for="restoreFile" class="settings-button restore-label">
+                        ↑ Choose Backup File
+                    </label>
+
+                    <input
+                        type="file"
+                        id="restoreFile"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                    <p class="settings-feedback" id="restoreFeedback"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BACKUP REMINDER -->
+            <div class="backup-reminder sticky-settings-note">
+
+                <span>✧ A little reminder ✧</span>
+
+                <p class="handwriting">
+                    Your browser is not a permanent storage vault.
+                    Save a backup regularly, beautiful. ♡
+                </p>
+
+            </div>
+
+
+            <!-- BACKUP DETAILS -->
+            <div class="backup-details">
+
+                <h3>My Backup Information</h3>
+
+                <div class="backup-detail-row">
+                    <span>Last backup created</span>
+                    <strong id="lastBackupDate">Not created yet</strong>
+                </div>
+
+                <div class="backup-detail-row">
+                    <span>Backup format</span>
+                    <strong>JSON file</strong>
+                </div>
+
+                <div class="backup-detail-row">
+                    <span>Backup contents</span>
+                    <strong id="backupContents">Checking saved data...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA MANAGEMENT -->
+        <section class="settings-section" id="data">
+
+            <div class="settings-section-heading">
+                <span class="handwriting">tidy little world...</span>
+                <h2>Data Management</h2>
+            </div>
+
+            <div class="settings-paper">
+
+                <div class="storage-overview">
+                    <div>
+                        <span>Saved browser data</span>
+                        <h3 id="storageSize">Calculating...</h3>
+                    </div>
+
+                    <span class="storage-icon">🗂️</span>
+                </div>
+
+                <p class="storage-description">
+                    This is an estimate of your website's locally saved data.
+                </p>
+
+                <button class="settings-button secondary-button" id="refreshStorage">
+                    Refresh storage information
+                </button>
+
+                <div class="danger-zone">
+
+                    <h3>Careful, beautiful!</h3>
+
+                    <p>
+                        Clearing website data may permanently delete your
+                        saved planner information if you have no backup.
+                    </p>
+
+                    <button class="danger-button" id="resetBloom">
+                        Reset My Bloom
+                    </button>
+
+                </div>
+
+                <p class="settings-feedback" id="dataFeedback"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="settings-section" id="about">
+
+            <div class="settings-section-heading">
+                <span class="handwriting">a little note about us...</span>
+                <h2>About My Bloom</h2>
+            </div>
+
+            <div class="about-paper">
+
+                <h3>2027 Bloom</h3>
+
+                <p class="handwriting">
+                    My Year of Becoming ♡
+                </p>
+
+                <div class="about-details">
+                    <p>Version: <strong>1.0</strong></p>
+                    <p>Created with dreams, determination and love.</p>
+                </div>
+
+                <div class="about-decoration">
+                    ✧ 🦋 ♡ ❀ ✧
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="settings-footer">
+
+            <p class="handwriting">
+                Take care of your little world. It's growing with you. ♡
+            </p>
+
+            <span>✧ 2027 BLOOM ✧</span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="settings.js"></script>
+
+</body>
+</html>

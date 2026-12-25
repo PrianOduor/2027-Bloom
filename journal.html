@@ -173,20 +173,31 @@
 
 
                         <!-- JOURNAL WRITING -->
-                        <div class="paper-writing-area">
+                        <!-- JOURNAL WRITING -->
+<div class="paper-writing-area">
 
-                            <input
-                                type="text"
-                                id="entry-title"
-                                class="entry-title-input"
-                                placeholder="Give this page a title..."
-                            >
+    <input
+        type="text"
+        id="entry-title"
+        class="entry-title-input"
+        placeholder="Give this page a title..."
+    >
 
-                            <textarea>
-                id="journal-writing"
-                class="journal-writing"
-              placeholder="Dear diary, today I want to remember..."
-        </textarea>
+    <textarea
+        id="journal-writing"
+        class="journal-writing"
+        placeholder="Dear diary, today I want to remember..."
+        maxlength="10000"
+    ></textarea>
+
+    <div class="page-writing-footer">
+        <span id="word-counter">0 / 500 words</span>
+        <span id="word-warning">✧ Every word matters</span>
+    </div>
+
+</div>
+
+                           
 
   <div class="page-writing-footer">
     <span id="word-counter">0 / 500 words</span>
@@ -278,7 +289,7 @@
         </section>
 
     </main>
-
+     <script src="bloom-engine.js"></script>
     <script src="script.js"></script>
 
 </body>

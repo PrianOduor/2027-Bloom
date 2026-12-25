@@ -1,81 +1,13 @@
 
-/* =========================================
+/* =========================================================
    2027 BLOOM — GOALS OBSERVATORY
-========================================= */
-
-// Temporary empty goal collection.
-// We will connect this to the goal creation system next.
-
-let bloomgoals = [];
-
-// Calculate goal statistics
-function updateGoalStatistics() {
-
-    const total = bloomGoals.length;
-
-    const completed = bloomGoals.filter(
-        goal => goal.completed
-    ).length;
-
-    const active = bloomGoals.filter(
-        goal => !goal.completed
-    ).length;
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const upcoming = bloomGoals.filter(goal => {
-
-        if (!goal.deadline || goal.completed) return false;
-
-        const deadline = new Date(goal.deadline + "T00:00:00");
-
-        const difference = deadline - today;
-
-        return difference >= 0 &&
-               difference <= 7 * 24 * 60 * 60 * 1000;
-
-    }).length;
-
-    document.getElementById("total-goals").textContent = total;
-
-    document.getElementById("active-goals").textContent = active;
-
-    document.getElementById("completed-goals").textContent = completed;
-
-    document.getElementById("upcoming-goals").textContent = upcoming;
-
-    // Calculate overall progress
-    const progress = total === 0
-        ? 0
-        : Math.round(
-            bloomGoals.reduce(
-                (sum, goal) => sum + (goal.completed ? 100 : goal.progress || 0),
-                0
-            ) / total
-        );
-
-    // Update the yearly progress ring
-    const circumference = 2 * Math.PI * 96;
-
-    const ring = document.querySelector(".orb-fill");
-
-    if (ring) {
-        ring.style.strokeDasharray = circumference;
-        ring.style.strokeDashoffset =
-            circumference - (progress / 100) * circumference;
-    }
-}
-
-// Initial display
-updateGoalStatistics();
+   Complete JavaScript
+========================================================= */
 
 
-
-/* =========================================
-   2027 BLOOM — GOALS OBSERVATORY
-   COMPLETE GOAL MANAGEMENT ENGINE
-========================================= */
+/* =========================================================
+   1. STORAGE AND DEFAULT DATA
+========================================================= */
 
 const GOALS_STORAGE_KEY = "bloom2027Goals";
 const CATEGORIES_STORAGE_KEY = "bloom2027Categories";
@@ -89,35 +21,48 @@ const DEFAULT_CATEGORIES = [
     "Personal Development"
 ];
 
-let bloomGoals = JSON.parse(
-    localStorage.getItem(GOALS_STORAGE_KEY) || "[]"
-);
+function loadFromStorage(key, fallback) {
+    try {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
+    } catch (error) {
+        console.error(`Could not load ${key}:`, error);
+        return fallback;
+    }
+}
 
-let customCategories = JSON.parse(
-    localStorage.getItem(CATEGORIES_STORAGE_KEY) || "[]"
-);
+let bloomGoals = loadFromStorage(GOALS_STORAGE_KEY, []);
+let customCategories = loadFromStorage(CATEGORIES_STORAGE_KEY, []);
 
-let editingGoalId = null;
-let currentFilter = "all";
-let currentPriority = "all";
+if (!Array.isArray(bloomGoals)) bloomGoals = [];
+if (!Array.isArray(customCategories)) customCategories = [];
+
 let currentCategory = "all";
+let currentDuration = "all";
+let currentPriority = "all";
+let editingGoalId = null;
 
 
-/* =========================================
-   ELEMENTS
-========================================= */
+/* =========================================================
+   2. HTML ELEMENTS
+========================================================= */
 
 const goalForm = document.getElementById("goal-form");
 const goalModal = document.getElementById("goal-modal");
-const goalGrid = document.getElementById("project-circle-grid");
+const goalGrid = document.getElementById("goal-grid");
 
 const categoryForm = document.getElementById("category-form");
 const categorySelect = document.getElementById("goal-category");
 
+const durationFilter = document.getElementById("duration-filter");
+const priorityFilter = document.getElementById("priority-filter");
 
-/* =========================================
-   STORAGE
-========================================= */
+const newCategoryInput = document.getElementById("new-category-name");
+
+
+/* =========================================================
+   3. STORAGE FUNCTIONS
+========================================================= */
 
 function saveGoals() {
     localStorage.setItem(
@@ -137,146 +82,73 @@ function getAllCategories() {
     return [...DEFAULT_CATEGORIES, ...customCategories];
 }
 
+function generateId() {
+    return Date.now().toString() + Math.random().toString(36).slice(2, 8);
+}
 
-/* =========================================
-   DATE HELPERS
-========================================= */
 
-function getToday() {
+/* =========================================================
+   4. DATE FUNCTIONS
+========================================================= */
+
+function formatDate(dateString) {
+    if (!dateString) return "No deadline";
+
+    const date = new Date(dateString + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return "No deadline";
+
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function getDaysRemaining(dateString) {
+    if (!dateString) return null;
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    return today;
+
+    const deadline = new Date(dateString + "T00:00:00");
+
+    if (Number.isNaN(deadline.getTime())) return null;
+
+    return Math.ceil(
+        (deadline.getTime() - today.getTime()) /
+        (1000 * 60 * 60 * 24)
+    );
 }
 
-function getDeadlineStatus(deadline, completed) {
+function getDeadlineMessage(goal) {
+    if (!goal.deadline) return "No deadline set";
 
-    if (completed) return "Completed";
-    if (!deadline) return "No deadline";
+    const days = getDaysRemaining(goal.deadline);
 
-    const date = new Date(deadline + "T00:00:00");
-    const difference = date - getToday();
+    if (days === null) return "No deadline set";
+    if (days < 0) return `${Math.abs(days)} days overdue`;
+    if (days === 0) return "Due today";
+    if (days === 1) return "Due tomorrow";
 
-    if (difference < 0) return "Overdue";
-    if (difference === 0) return "Due today";
-
-    if (difference <= 7 * 86400000) {
-        return "Due soon";
-    }
-
-    return "Upcoming";
-}
-
-
-/* =========================================
-   STATISTICS + DREAM UNIVERSE
-========================================= */
-
-function updateGoalStatistics() {
-
-    const total = bloomGoals.length;
-
-    const completed = bloomGoals.filter(
-        goal => goal.completed
-    ).length;
-
-    const active = total - completed;
-
-    const upcoming = bloomGoals.filter(goal => {
-
-        if (!goal.deadline || goal.completed) return false;
-
-        const difference =
-            new Date(goal.deadline + "T00:00:00") - getToday();
-
-        return difference >= 0 &&
-            difference <= 7 * 86400000;
-
-    }).length;
-
-    const overdue = bloomGoals.filter(goal =>
-        !goal.completed &&
-        getDeadlineStatus(goal.deadline, false) === "Overdue"
-    ).length;
-
-    const progress = total
-        ? Math.round(
-            bloomGoals.reduce(
-                (sum, goal) =>
-                    sum + (goal.completed ? 100 : Number(goal.progress || 0)),
-                0
-            ) / total
-        )
-        : 0;
-
-    document.getElementById("total-goals").textContent = total;
-    document.getElementById("active-goals").textContent = active;
-    document.getElementById("completed-goals").textContent = completed;
-    document.getElementById("upcoming-goals").textContent = upcoming;
-
-    const ring = document.querySelector(".orb-fill");
-    const circumference = 2 * Math.PI * 96;
-
-    if (ring) {
-        ring.style.strokeDasharray = circumference;
-        ring.style.strokeDashoffset =
-            circumference - progress / 100 * circumference;
-    }
-
-    renderGrowthInsights(progress, overdue);
+    return `${days} days remaining`;
 }
 
 
-/* =========================================
-   GOAL MODAL
-========================================= */
-
-document.getElementById("open-goal-modal")
-    .addEventListener("click", () => {
-
-        editingGoalId = null;
-        goalForm.reset();
-
-        document.getElementById("goal-modal-heading").textContent =
-            "Create a goal";
-
-        document.getElementById("goal-progress").value = 0;
-
-        updateCategoryOptions();
-
-        goalModal.hidden = false;
-    });
-
-document.getElementById("close-goal-modal")
-    .addEventListener("click", () => {
-        goalModal.hidden = true;
-    });
-
-goalModal.addEventListener("click", event => {
-    if (event.target === goalModal) {
-        goalModal.hidden = true;
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        goalModal.hidden = true;
-    }
-});
-
-
-/* =========================================
-   CATEGORY OPTIONS
-========================================= */
+/* =========================================================
+   5. CATEGORY DROPDOWN
+========================================================= */
 
 function updateCategoryOptions() {
+    if (!categorySelect) return;
 
     const previousValue = categorySelect.value;
 
-    categorySelect.innerHTML =
-        '<option value="">Choose a category</option>';
+    categorySelect.innerHTML = `
+        <option value="">Choose a Life World</option>
+    `;
 
     getAllCategories().forEach(category => {
-
         const option = document.createElement("option");
         option.value = category;
         option.textContent = category;
@@ -290,397 +162,495 @@ function updateCategoryOptions() {
 }
 
 
-/* =========================================
-   CREATE OR EDIT GOAL
-========================================= */
+/* =========================================================
+   6. CUSTOM LIFE WORLDS
+========================================================= */
 
-goalForm.addEventListener("submit", event => {
+if (categoryForm) {
+    categoryForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    event.preventDefault();
+        const name = newCategoryInput?.value.trim();
 
-    const goalData = {
-
-        title: document.getElementById("goal-title").value.trim(),
-
-        description:
-            document.getElementById("goal-description").value.trim(),
-
-        category: categorySelect.value,
-
-        duration: document.getElementById("goal-duration").value,
-
-        priority: document.getElementById("goal-priority").value,
-
-        deadline: document.getElementById("goal-deadline").value,
-
-        progress: Math.min(100, Math.max(0,
-            Number(document.getElementById("goal-progress").value) || 0
-        ))
-    };
-
-    if (!goalData.title || !goalData.category) return;
-
-    if (editingGoalId) {
-
-        const goal = bloomGoals.find(
-            item => item.id === editingGoalId
-        );
-
-        if (goal) {
-
-            Object.assign(goal, goalData);
-
-            goal.completed = goalData.progress === 100;
-
-            if (goal.completed && !goal.completedAt) {
-                goal.completedAt = new Date().toISOString();
-            }
-
-            if (!goal.completed) {
-                goal.completedAt = null;
-            }
+        if (!name) {
+            alert("Please enter a name for your new Life World.");
+            return;
         }
 
-    } else {
-
-        bloomGoals.push({
-
-            id: Date.now().toString(),
-
-            ...goalData,
-
-            completed: goalData.progress === 100,
-
-            completedAt: goalData.progress === 100
-                ? new Date().toISOString()
-                : null,
-
-            createdAt: new Date().toISOString()
-        });
-    }
-
-    saveGoals();
-
-    refreshObservatory();
-
-    goalModal.hidden = true;
-    goalForm.reset();
-    editingGoalId = null;
-});
-
-
-/* =========================================
-   PROJECT CIRCLES
-========================================= */
-
-function renderGoals() {
-
-    goalGrid.innerHTML = "";
-
-    const filteredGoals = bloomGoals.filter(goal => {
-
-        const durationMatches =
-            currentFilter === "all" ||
-            goal.duration === currentFilter;
-
-        const priorityMatches =
-            currentPriority === "all" ||
-            goal.priority === currentPriority;
-
-        const categoryMatches =
-            currentCategory === "all" ||
-            goal.category === currentCategory;
-
-        return durationMatches &&
-            priorityMatches &&
-            categoryMatches;
-    });
-
-    if (filteredGoals.length === 0) {
-
-        const empty = document.createElement("div");
-
-        empty.className = "project-empty-state";
-
-        empty.innerHTML = `
-            <span>✧</span>
-            <h3>Your next achievement starts here.</h3>
-            <p>No goals found in this selection. Create a new dream!</p>
-        `;
-
-        goalGrid.appendChild(empty);
-        return;
-    }
-
-    filteredGoals.forEach(goal => {
-
-        const progress = goal.completed
-            ? 100
-            : Number(goal.progress || 0);
-
-        const radius = 48;
-        const circumference = 2 * Math.PI * radius;
-
-        const card = document.createElement("article");
-        card.className = "project-goal-card";
-
-        const circle = document.createElement("div");
-        circle.className = "goal-circle";
-
-        const svg = document.createElementNS(
-            "http://www.w3.org/2000/svg", "svg"
+        const exists = getAllCategories().some(
+            category => category.toLowerCase() === name.toLowerCase()
         );
 
-        svg.setAttribute("viewBox", "0 0 120 120");
+        if (exists) {
+            alert("This Life World already exists.");
+            return;
+        }
 
-        const track = document.createElementNS(
-            "http://www.w3.org/2000/svg", "circle"
-        );
+        customCategories.push(name);
 
-        track.setAttribute("cx", "60");
-        track.setAttribute("cy", "60");
-        track.setAttribute("r", radius);
-        track.classList.add("goal-circle-track");
+        saveCategories();
 
-        const fill = document.createElementNS(
-            "http://www.w3.org/2000/svg", "circle"
-        );
+        if (newCategoryInput) {
+            newCategoryInput.value = "";
+        }
 
-        fill.setAttribute("cx", "60");
-        fill.setAttribute("cy", "60");
-        fill.setAttribute("r", radius);
-        fill.classList.add("goal-circle-progress");
-
-        fill.style.strokeDasharray = circumference;
-        fill.style.strokeDashoffset =
-            circumference - progress / 100 * circumference;
-
-        svg.append(track, fill);
-
-        const value = document.createElement("div");
-        value.className = "goal-circle-value";
-        value.textContent = progress + "%";
-
-        circle.append(svg, value);
-
-        const title = document.createElement("h3");
-        title.textContent = goal.title;
-
-        const category = document.createElement("span");
-        category.className = "goal-category-label";
-        category.textContent = goal.category;
-
-        const description = document.createElement("p");
-        description.className = "goal-description";
-        description.textContent =
-            goal.description || "A dream waiting to bloom.";
-
-        const details = document.createElement("div");
-        details.className = "goal-card-details";
-
-        const priority = document.createElement("span");
-        priority.className = "priority-label priority-" + goal.priority;
-        priority.textContent =
-            "✧ " + goal.priority + " priority";
-
-        const deadline = document.createElement("span");
-        const deadlineStatus =
-            getDeadlineStatus(goal.deadline, goal.completed);
-
-        deadline.className = "deadline-label deadline-" +
-            deadlineStatus.toLowerCase().replaceAll(" ", "-");
-
-        deadline.textContent = goal.deadline
-            ? "♡ " + goal.deadline + " · " + deadlineStatus
-            : "♡ No deadline";
-
-        details.append(priority, deadline);
-
-        const actions = document.createElement("div");
-        actions.className = "goal-card-actions";
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
-        editButton.addEventListener("click", () => editGoal(goal.id));
-
-        const completeButton = document.createElement("button");
-        completeButton.textContent =
-            goal.completed ? "Reopen" : "Complete";
-
-        completeButton.addEventListener("click", () =>
-            toggleGoalCompletion(goal.id)
-        );
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-
-        deleteButton.addEventListener("click", () =>
-            deleteGoal(goal.id)
-        );
-
-        actions.append(editButton, completeButton, deleteButton);
-
-        card.append(
-            circle,
-            title,
-            category,
-            description,
-            details,
-            actions
-        );
-
-        goalGrid.appendChild(card);
+        updateCategoryOptions();
+        refreshObservatory();
     });
 }
 
-
-/* =========================================
-   EDIT GOAL
-========================================= */
-
-function editGoal(id) {
-
-    const goal = bloomGoals.find(item => item.id === id);
-
-    if (!goal) return;
-
-    editingGoalId = id;
-
-    updateCategoryOptions();
-
-    document.getElementById("goal-modal-heading").textContent =
-        "Edit your goal";
-
-    document.getElementById("goal-title").value = goal.title;
-
-    document.getElementById("goal-description").value =
-        goal.description || "";
-
-    categorySelect.value = goal.category;
-
-    document.getElementById("goal-duration").value = goal.duration;
-
-    document.getElementById("goal-priority").value = goal.priority;
-
-    document.getElementById("goal-deadline").value = goal.deadline || "";
-
-    document.getElementById("goal-progress").value =
-        goal.completed ? 100 : goal.progress || 0;
-
-    goalModal.hidden = false;
-}
-
-
-/* =========================================
-   COMPLETE / REOPEN
-========================================= */
-
-function toggleGoalCompletion(id) {
-
-    const goal = bloomGoals.find(item => item.id === id);
-
-    if (!goal) return;
-
-    if (!goal.completed) {
-
-        goal.previousProgress = goal.progress || 0;
-        goal.completed = true;
-        goal.progress = 100;
-        goal.completedAt = new Date().toISOString();
-
-    } else {
-
-        goal.completed = false;
-        goal.progress = goal.previousProgress || 0;
-        goal.completedAt = null;
-    }
-
-    saveGoals();
-    refreshObservatory();
-}
-
-
-/* =========================================
-   DELETE GOAL
-========================================= */
-
-function deleteGoal(id) {
-
-    if (!confirm("Are you sure you want to delete this goal?")) {
-        return;
-    }
-
-    bloomGoals = bloomGoals.filter(goal => goal.id !== id);
-
-    saveGoals();
-    refreshObservatory();
-}
-
-
-/* =========================================
-   DURATION FILTERS
-========================================= */
-
-document.querySelectorAll(".goal-filter").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".goal-filter")
-            .forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-
-        currentFilter = button.dataset.filter;
-
-        renderGoals();
-    });
-});
-
-
-/* =========================================
-   PRIORITY FILTERS
-========================================= */
-
-document.querySelectorAll(".priority-filter").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".priority-filter")
-            .forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-
-        currentPriority = button.dataset.priority;
-
-        renderGoals();
-    });
-});
-
-
-/* =========================================
-   SIX LIFE WORLDS
-========================================= */
-
-const WORLD_SYMBOLS = {
-    "Education and Career": "✧",
-    "Business and Money": "♛",
-    "Faith and Spirituality": "☾",
-    "Health and Self-Care": "❀",
-    "Relationships": "♡",
-    "Personal Development": "☆"
-};
-
-
-function renderLifeWorlds() {
-
-    const container = document.getElementById("life-worlds-grid");
+function renderCustomCategoryList() {
+    const container = document.getElementById("custom-category-list");
 
     if (!container) return;
 
     container.innerHTML = "";
 
-    getAllCategories().forEach((category, index) => {
+    if (customCategories.length === 0) {
+        container.innerHTML = `
+            <p class="empty-category-message">
+                Your custom Life Worlds will appear here ✧
+            </p>
+        `;
+        return;
+    }
 
+    customCategories.forEach(category => {
+        const item = document.createElement("div");
+        item.className = "custom-category-item";
+
+        const name = document.createElement("span");
+        name.textContent = "✧ " + category;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", `Delete ${category}`);
+
+        removeButton.addEventListener("click", function () {
+            const hasGoals = bloomGoals.some(
+                goal => goal.category === category
+            );
+
+            if (hasGoals) {
+                alert(
+                    "This Life World contains goals. Move or delete those goals before removing it."
+                );
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete "${category}"?`)) {
+                return;
+            }
+
+            customCategories = customCategories.filter(
+                item => item !== category
+            );
+
+            saveCategories();
+            updateCategoryOptions();
+            refreshObservatory();
+        });
+
+        item.append(name, removeButton);
+        container.appendChild(item);
+    });
+}
+
+
+/* =========================================================
+   7. MODAL FUNCTIONS
+========================================================= */
+
+function openGoalModal(goal = null) {
+    if (!goalModal || !goalForm) return;
+
+    goalForm.reset();
+
+    editingGoalId = goal ? goal.id : null;
+
+    const modalTitle = document.getElementById("goal-modal-title");
+    const submitButton = goalForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    if (goal) {
+        if (modalTitle) modalTitle.textContent = "Edit Your Dream";
+        if (submitButton) submitButton.textContent = "Save Changes";
+
+        setFieldValue("goal-title", goal.title);
+        setFieldValue("goal-description", goal.description || "");
+        setFieldValue("goal-category", goal.category);
+        setFieldValue("goal-deadline", goal.deadline || "");
+        setFieldValue("goal-priority", goal.priority || "medium");
+        setFieldValue("goal-progress", goal.progress ?? 0);
+    } else {
+        if (modalTitle) modalTitle.textContent = "Create a New Dream";
+        if (submitButton) submitButton.textContent = "Save My Goal";
+
+        setFieldValue("goal-progress", 0);
+    }
+
+    goalModal.classList.add("active");
+    goalModal.style.display = "flex";
+    document.body.classList.add("modal-open");
+}
+
+function closeGoalModal() {
+    if (!goalModal) return;
+
+    goalModal.classList.remove("active");
+    goalModal.style.display = "";
+    document.body.classList.remove("modal-open");
+
+    editingGoalId = null;
+
+    if (goalForm) goalForm.reset();
+}
+
+function setFieldValue(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) element.value = value;
+}
+
+function bindClick(id, callback) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.addEventListener("click", callback);
+    }
+}
+
+bindClick("add-goal-btn", () => openGoalModal());
+bindClick("open-goal-modal", () => openGoalModal());
+bindClick("close-goal-modal", closeGoalModal);
+bindClick("cancel-goal", closeGoalModal);
+
+if (goalModal) {
+    goalModal.addEventListener("click", function (event) {
+        if (event.target === goalModal) {
+            closeGoalModal();
+        }
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && goalModal?.classList.contains("active")) {
+        closeGoalModal();
+    }
+});
+
+
+/* =========================================================
+   8. CREATE AND EDIT GOALS
+========================================================= */
+
+if (goalForm) {
+    goalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const title = document.getElementById("goal-title")?.value.trim();
+        const description =
+            document.getElementById("goal-description")?.value.trim() || "";
+
+        const category =
+            document.getElementById("goal-category")?.value;
+
+        const deadline =
+            document.getElementById("goal-deadline")?.value || "";
+
+        const priority =
+            document.getElementById("goal-priority")?.value || "medium";
+
+        const progressInput =
+            document.getElementById("goal-progress");
+
+        const progress = Math.min(
+            100,
+            Math.max(0, Number(progressInput?.value || 0))
+        );
+
+        if (!title) {
+            alert("Please give your goal a title.");
+            return;
+        }
+
+        if (!category) {
+            alert("Please choose a Life World.");
+            return;
+        }
+
+        if (editingGoalId) {
+            const goal = bloomGoals.find(
+                item => item.id === editingGoalId
+            );
+
+            if (goal) {
+                goal.title = title;
+                goal.description = description;
+                goal.category = category;
+                goal.deadline = deadline;
+                goal.priority = priority;
+                goal.progress = progress;
+
+                if (progress === 100) {
+                    goal.completed = true;
+                }
+            }
+        } else {
+            bloomGoals.push({
+                id: generateId(),
+                title,
+                description,
+                category,
+                deadline,
+                priority,
+                progress,
+                completed: progress === 100,
+                createdAt: new Date().toISOString()
+            });
+        }
+
+        saveGoals();
+        closeGoalModal();
+        refreshObservatory();
+    });
+}
+
+
+/* =========================================================
+   9. FILTERING GOALS
+========================================================= */
+
+function getFilteredGoals() {
+    let filtered = [...bloomGoals];
+
+    if (currentCategory !== "all") {
+        filtered = filtered.filter(
+            goal => goal.category === currentCategory
+        );
+    }
+
+    if (currentPriority !== "all") {
+        filtered = filtered.filter(
+            goal => goal.priority === currentPriority
+        );
+    }
+
+    if (currentDuration !== "all") {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        filtered = filtered.filter(goal => {
+            if (!goal.deadline) return false;
+
+            const deadline = new Date(goal.deadline + "T00:00:00");
+            const days = Math.ceil(
+                (deadline - today) / (1000 * 60 * 60 * 24)
+            );
+
+            if (currentDuration === "week") {
+                return days >= 0 && days <= 7;
+            }
+
+            if (currentDuration === "month") {
+                return days >= 0 && days <= 30;
+            }
+
+            if (currentDuration === "overdue") {
+                return days < 0 && !goal.completed;
+            }
+
+            return true;
+        });
+    }
+
+    return filtered;
+}
+
+if (durationFilter) {
+    durationFilter.addEventListener("change", function () {
+        currentDuration = this.value || "all";
+        renderGoals();
+    });
+}
+
+if (priorityFilter) {
+    priorityFilter.addEventListener("change", function () {
+        currentPriority = this.value || "all";
+        renderGoals();
+    });
+}
+
+
+/* =========================================================
+   10. GOAL CARDS
+========================================================= */
+
+function renderGoals() {
+    if (!goalGrid) return;
+
+    const goals = getFilteredGoals();
+
+    goalGrid.innerHTML = "";
+
+    if (goals.length === 0) {
+        goalGrid.innerHTML = `
+            <div class="empty-goals-message">
+                <div class="empty-goals-icon">✧</div>
+                <h3>Your dream space is waiting</h3>
+                <p>Every beautiful achievement begins with one little step.</p>
+                <p>Add a goal and begin your becoming era.</p>
+            </div>
+        `;
+        return;
+    }
+
+    goals.forEach(goal => {
+        const card = document.createElement("article");
+
+        card.className = "goal-card";
+
+        if (goal.completed) {
+            card.classList.add("completed");
+        }
+
+        const progress = goal.completed
+            ? 100
+            : Math.min(100, Math.max(0, Number(goal.progress || 0)));
+
+        const priority = ["low", "medium", "high"].includes(goal.priority)
+            ? goal.priority
+            : "medium";
+
+        card.innerHTML = `
+            <div class="goal-card-top">
+                <span class="goal-category">${escapeHTML(goal.category)}</span>
+                <span class="goal-priority ${priority}">
+                    ${priority} priority
+                </span>
+            </div>
+
+            <h3 class="goal-title">${escapeHTML(goal.title)}</h3>
+
+            <p class="goal-description">
+                ${escapeHTML(goal.description || "A beautiful dream worth working towards.")}
+            </p>
+
+            <div class="goal-deadline">
+                <span>♡ ${escapeHTML(formatDate(goal.deadline))}</span>
+                <span>${escapeHTML(getDeadlineMessage(goal))}</span>
+            </div>
+
+            <div class="goal-progress-info">
+                <span>Progress</span>
+                <strong>${progress}%</strong>
+            </div>
+
+            <div class="goal-progress-track">
+                <div class="goal-progress-fill"
+                     style="width: ${progress}%"></div>
+            </div>
+
+            <div class="goal-card-actions">
+                <button type="button" data-action="edit">
+                    Edit
+                </button>
+
+                <button type="button" data-action="complete">
+                    ${goal.completed ? "Reopen" : "Complete"}
+                </button>
+
+                <button type="button" data-action="delete">
+                    Delete
+                </button>
+            </div>
+        `;
+
+        card.querySelectorAll("[data-action]").forEach(button => {
+            button.addEventListener("click", function () {
+                const action = this.dataset.action;
+
+                if (action === "edit") editGoal(goal.id);
+                if (action === "complete") toggleGoalCompletion(goal.id);
+                if (action === "delete") deleteGoal(goal.id);
+            });
+        });
+
+        goalGrid.appendChild(card);
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => {
+        const replacements = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return replacements[character];
+    });
+}
+
+
+/* =========================================================
+   11. EDIT, COMPLETE AND DELETE
+========================================================= */
+
+function editGoal(id) {
+    const goal = bloomGoals.find(item => item.id === id);
+
+    if (!goal) return;
+
+    openGoalModal(goal);
+}
+
+function toggleGoalCompletion(id) {
+    const goal = bloomGoals.find(item => item.id === id);
+
+    if (!goal) return;
+
+    goal.completed = !goal.completed;
+    goal.progress = goal.completed ? 100 : 0;
+
+    saveGoals();
+    refreshObservatory();
+}
+
+function deleteGoal(id) {
+    const goal = bloomGoals.find(item => item.id === id);
+
+    if (!goal) return;
+
+    if (!confirm(`Delete "${goal.title}" from your goals?`)) {
+        return;
+    }
+
+    bloomGoals = bloomGoals.filter(item => item.id !== id);
+
+    saveGoals();
+    refreshObservatory();
+}
+
+
+/* =========================================================
+   12. LIFE WORLDS
+========================================================= */
+
+function renderLifeWorlds() {
+    const container = document.getElementById("life-worlds-grid");
+
+    if (!container) return;
+
+    const symbols = ["🎓", "💎", "🕊️", "🦋", "♡", "🌷"];
+
+    container.innerHTML = "";
+
+    getAllCategories().forEach((category, index) => {
         const goals = bloomGoals.filter(
             goal => goal.category === category
         );
@@ -692,246 +662,398 @@ function renderLifeWorlds() {
         const progress = goals.length
             ? Math.round(
                 goals.reduce(
-                    (sum, goal) =>
-                        sum + (goal.completed ? 100 : Number(goal.progress || 0)),
+                    (sum, goal) => sum +
+                        (goal.completed ? 100 : Number(goal.progress || 0)),
                     0
                 ) / goals.length
             )
             : 0;
 
-        // BALLOON
-        const world = document.createElement("article");
-        world.className = "life-world-card";
-        world.style.setProperty("--balloon-index", index);
+        const card = document.createElement("div");
+        card.className = "life-world-card";
 
-        // CATEGORY SYMBOL
-        const symbol = document.createElement("span");
-        symbol.className = "world-symbol";
-        symbol.textContent = WORLD_SYMBOLS[category] || "✧";
+        card.innerHTML = `
+            <div class="world-symbol">
+                ${symbols[index % symbols.length]}
+            </div>
 
-        // CATEGORY NAME
-        const heading = document.createElement("h3");
-        heading.textContent = category;
+            <h3>${escapeHTML(category)}</h3>
 
-        // GOAL COUNT
-        const count = document.createElement("p");
-        count.className = "world-count";
-        count.textContent = `${goals.length} dreams · ${completed} achieved`;
+            <p class="world-count">
+                ${goals.length} ${goals.length === 1 ? "goal" : "goals"}
+                · ${completed} completed
+            </p>
 
-        // PROGRESS TRACK
-        const progressTrack = document.createElement("div");
-        progressTrack.className = "world-progress-track";
+            <div class="world-progress-track">
+                <div class="world-progress-fill"
+                     style="width: ${progress}%"></div>
+            </div>
 
-        const progressFill = document.createElement("div");
-        progressFill.className = "world-progress-fill";
-        progressFill.style.width = progress + "%";
+            <div class="world-percentage">${progress}%</div>
 
-        progressTrack.appendChild(progressFill);
+            <button type="button" class="world-explore-button">
+                Explore this world ✧
+            </button>
+        `;
 
-        // PERCENTAGE
-        const percentage = document.createElement("span");
-        percentage.className = "world-percentage";
-        percentage.textContent = progress + "% blooming";
-
-        // EXPLORE BUTTON
-        const viewButton = document.createElement("button");
-        viewButton.className = "world-explore-button";
-        viewButton.textContent = "Explore ✧";
-
-        viewButton.addEventListener("click", () => {
-
+        card.querySelector("button").addEventListener("click", function () {
             currentCategory = category;
-            currentFilter = "all";
-            currentPriority = "all";
 
-            document.querySelectorAll(".goal-filter")
-                .forEach(item => item.classList.remove("active"));
-
-            document.querySelector('[data-filter="all"]')
-                ?.classList.add("active");
-
-            document.querySelectorAll(".priority-filter")
-                .forEach(item => item.classList.remove("active"));
-
-            document.querySelector('[data-priority="all"]')
-                ?.classList.add("active");
+            const projectUniverse = document.getElementById(
+                "project-universe"
+            );
 
             renderGoals();
 
-            document.getElementById("project-universe")
-                ?.scrollIntoView({ behavior: "smooth" });
+            projectUniverse?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
         });
 
-        world.append(
-            symbol,
-            heading,
-            count,
-            progressTrack,
-            percentage,
-            viewButton
-        );
-
-        container.appendChild(world);
+        container.appendChild(card);
     });
 }
 
 
-/* =========================================
-   GROWTH OBSERVATORY — PRIORITIES
-========================================= */
+/* =========================================================
+   13. GOAL STATISTICS
+========================================================= */
 
-function renderPriorityChart() {
-
-    const container =
-        document.getElementById("priority-chart");
-
-    container.innerHTML = "";
-
-    ["high", "medium", "low"].forEach(priority => {
-
-        const count = bloomGoals.filter(
-            goal => goal.priority === priority
-        ).length;
-
-        const row = document.createElement("div");
-        row.className = "priority-chart-row";
-
-        const label = document.createElement("span");
-        label.textContent =
-            priority.charAt(0).toUpperCase() + priority.slice(1);
-
-        const value = document.createElement("strong");
-        value.textContent = count + " goals";
-
-        row.append(label, value);
-        container.appendChild(row);
-    });
-}
-
-
-/* =========================================
-   MONTHLY ACHIEVEMENTS
-========================================= */
-
-function renderMonthlyAchievements() {
-
-    const container =
-        document.getElementById("monthly-achievements");
-
-    container.innerHTML = "";
-
-    const months = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ];
-
-    const counts = Array(12).fill(0);
-
-    bloomGoals.forEach(goal => {
-
-        if (!goal.completedAt) return;
-
-        const date = new Date(goal.completedAt);
-
-        if (date.getFullYear() === 2027) {
-            counts[date.getMonth()]++;
-        }
-    });
-
-    const max = Math.max(1, ...counts);
-
-    months.forEach((month, index) => {
-
-        const column = document.createElement("div");
-        column.className = "month-column";
-
-        const bar = document.createElement("div");
-        bar.className = "month-bar";
-
-        bar.style.height =
-            Math.max(5, counts[index] / max * 130) + "px";
-
-        const number = document.createElement("span");
-        number.textContent = counts[index];
-
-        const label = document.createElement("small");
-        label.textContent = month;
-
-        column.append(number, bar, label);
-
-        container.appendChild(column);
-    });
-}
-
-
-/* =========================================
-   GROWTH INSIGHTS
-========================================= */
-
-function renderGrowthInsights(progress, overdue) {
-
-    const container =
-        document.getElementById("growth-insights");
-
-    if (!container) return;
-
-    container.innerHTML = "";
+function updateGoalStatistics() {
+    const total = bloomGoals.length;
 
     const completed = bloomGoals.filter(
         goal => goal.completed
     ).length;
 
-    const insights = [
-        "You have planted " + bloomGoals.length + " dreams.",
-        "You have achieved " + completed + " goals.",
-        "Your overall progress is " + progress + "%.",
-        "You have " + overdue + " overdue goals."
+    const active = total - completed;
+
+    const averageProgress = total
+        ? Math.round(
+            bloomGoals.reduce(
+                (sum, goal) => sum +
+                    (goal.completed ? 100 : Number(goal.progress || 0)),
+                0
+            ) / total
+        )
+        : 0;
+
+    setText("total-goals", total);
+    setText("total-goals-count", total);
+
+    setText("completed-goals", completed);
+    setText("goals-completed", completed);
+
+    setText("active-goals", active);
+    setText("goals-in-progress", active);
+
+    setText("overall-progress", averageProgress + "%");
+    setText("goal-progress-percentage", averageProgress + "%");
+
+    const ring = document.getElementById("overall-progress-ring");
+
+    if (ring) {
+        ring.style.setProperty("--progress", averageProgress);
+        ring.style.background =
+            `conic-gradient(#8fb5e8 ${averageProgress}%, #e7edf7 ${averageProgress}%)`;
+    }
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+
+/* =========================================================
+   14. LIFE BALANCE OBSERVATORY
+========================================================= */
+
+function renderLifeBalance() {
+    const container = document.getElementById("life-balance-chart");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    getAllCategories().forEach(category => {
+        const goals = bloomGoals.filter(
+            goal => goal.category === category
+        );
+
+        const progress = goals.length
+            ? Math.round(
+                goals.reduce(
+                    (sum, goal) => sum +
+                        (goal.completed ? 100 : Number(goal.progress || 0)),
+                    0
+                ) / goals.length
+            )
+            : 0;
+
+        const row = document.createElement("div");
+        row.className = "life-balance-row";
+
+        row.innerHTML = `
+            <div class="life-balance-heading">
+                <span>${escapeHTML(category)}</span>
+                <strong>${progress}%</strong>
+            </div>
+
+            <div class="life-balance-track">
+                <div class="life-balance-fill"
+                     style="width: ${progress}%"></div>
+            </div>
+        `;
+
+        container.appendChild(row);
+    });
+}
+
+
+/* =========================================================
+   15. PRIORITY CHART
+========================================================= */
+
+function renderPriorityChart() {
+    const container = document.getElementById("priority-chart");
+
+    if (!container) return;
+
+    const priorities = [
+        { name: "High", value: "high" },
+        { name: "Medium", value: "medium" },
+        { name: "Low", value: "low" }
     ];
 
-    insights.forEach(message => {
+    const total = bloomGoals.length;
 
+    container.innerHTML = "";
+
+    priorities.forEach(priority => {
+        const count = bloomGoals.filter(
+            goal => (goal.priority || "medium") === priority.value
+        ).length;
+
+        const percentage = total
+            ? Math.round((count / total) * 100)
+            : 0;
+
+        const row = document.createElement("div");
+        row.className = "priority-chart-row";
+
+        row.innerHTML = `
+            <div class="priority-chart-heading">
+                <span>${priority.name} Priority</span>
+                <strong>${count}</strong>
+            </div>
+
+            <div class="priority-chart-track">
+                <div class="priority-chart-fill ${priority.value}"
+                     style="width: ${percentage}%"></div>
+            </div>
+        `;
+
+        container.appendChild(row);
+    });
+}
+
+
+/* =========================================================
+   16. MONTHLY ACHIEVEMENTS
+========================================================= */
+
+function renderMonthlyAchievements() {
+    const container = document.getElementById("monthly-achievements");
+
+    if (!container) return;
+
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+
+    const completedThisMonth = bloomGoals.filter(goal => {
+        if (!goal.completed || !goal.completedAt) return false;
+
+        const date = new Date(goal.completedAt);
+
+        return (
+            date.getMonth() === currentMonth &&
+            date.getFullYear() === currentYear
+        );
+    });
+
+    container.innerHTML = "";
+
+    if (completedThisMonth.length === 0) {
+        container.innerHTML = `
+            <div class="empty-achievements">
+                <span>✧</span>
+                <p>Your monthly victories will bloom here.</p>
+            </div>
+        `;
+        return;
+    }
+
+    completedThisMonth.forEach(goal => {
         const item = document.createElement("div");
-        item.className = "growth-insight";
-        item.textContent = "✧ " + message;
+        item.className = "achievement-item";
+
+        item.innerHTML = `
+            <span class="achievement-star">✧</span>
+            <div>
+                <strong>${escapeHTML(goal.title)}</strong>
+                <small>${escapeHTML(goal.category)}</small>
+            </div>
+        `;
 
         container.appendChild(item);
     });
 }
 
 
-/* =========================================
-   REFRESH THE ENTIRE OBSERVATORY
-========================================= */
+/* =========================================================
+   17. GROWTH INSIGHTS
+========================================================= */
 
-function refreshObservatory() {
+function renderGrowthInsights() {
+    const container = document.getElementById("growth-insights");
 
-    saveGoals();
+    if (!container) return;
 
-    renderGoals();
-    renderLifeWorlds();
-    renderCustomCategoryList();
+    const total = bloomGoals.length;
 
-    updateGoalStatistics();
+    const completed = bloomGoals.filter(
+        goal => goal.completed
+    ).length;
 
-    renderLifeBalance();
-    renderPriorityChart();
-    renderMonthlyAchievements();
+    const highPriority = bloomGoals.filter(
+        goal => goal.priority === "high" && !goal.completed
+    ).length;
+
+    const overdue = bloomGoals.filter(goal => {
+        return (
+            !goal.completed &&
+            goal.deadline &&
+            getDaysRemaining(goal.deadline) < 0
+        );
+    }).length;
+
+    let message = "";
+
+    if (total === 0) {
+        message = "Your next chapter starts with a dream. Add your first goal and begin building your future.";
+    } else if (completed === total) {
+        message = "Look at you, gorgeous! Every goal you've added has been completed. Keep dreaming bigger.";
+    } else if (overdue > 0) {
+        message = `You have ${overdue} overdue ${overdue === 1 ? "goal" : "goals"}. Give yourself grace, review your deadlines, and make a fresh plan.`;
+    } else if (highPriority > 0) {
+        message = `You have ${highPriority} high-priority ${highPriority === 1 ? "goal" : "goals"}. Focus on the most important steps first.`;
+    } else {
+        message = `You've completed ${completed} out of ${total} goals. Every small step is part of your becoming era.`;
+    }
+
+    container.textContent = message;
 }
 
 
-/* =========================================
-   INITIALISE
-========================================= */
+/* =========================================================
+   18. RESET FILTERS
+========================================================= */
 
-updateCategoryOptions();
+function resetGoalFilters() {
+    currentCategory = "all";
+    currentDuration = "all";
+    currentPriority = "all";
 
-renderLifeWorlds();
-renderCustomCategoryList();
+    if (durationFilter) durationFilter.value = "all";
+    if (priorityFilter) priorityFilter.value = "all";
 
-renderGoals();
+    renderGoals();
+}
 
-updateGoalStatistics();
+bindClick("show-all-goals", resetGoalFilters);
+bindClick("all-life-worlds", resetGoalFilters);
 
-renderLifeBalance();
-renderPriorityChart();
-renderMonthlyAchievements();
+
+/* =========================================================
+   19. COMPLETION DATE TRACKING
+========================================================= */
+
+// Ensure completion dates exist for goals completed through this script.
+const originalToggleGoalCompletion = toggleGoalCompletion;
+
+// Completion date is saved whenever a goal is completed.
+function completeGoal(id) {
+    const goal = bloomGoals.find(item => item.id === id);
+
+    if (!goal) return;
+
+    goal.completed = true;
+    goal.progress = 100;
+    goal.completedAt = new Date().toISOString();
+
+    saveGoals();
+    refreshObservatory();
+}
+
+
+/* =========================================================
+   20. REFRESH ALL OBSERVATORY SECTIONS
+========================================================= */
+
+function refreshObservatory() {
+    saveGoals();
+    saveCategories();
+
+    updateCategoryOptions();
+    renderGoals();
+    renderLifeWorlds();
+    renderCustomCategoryList();
+    updateGoalStatistics();
+    renderLifeBalance();
+    renderPriorityChart();
+    renderMonthlyAchievements();
+    renderGrowthInsights();
+}
+
+
+/* =========================================================
+   21. INITIAL PAGE LOAD
+========================================================= */
+
+function initialiseGoals() {
+    // Repair older goal records without deleting saved data.
+    bloomGoals = bloomGoals.map(goal => ({
+        ...goal,
+        id: goal.id || generateId(),
+        title: goal.title || "Untitled Goal",
+        category: goal.category || DEFAULT_CATEGORIES[0],
+        description: goal.description || "",
+        deadline: goal.deadline || "",
+        priority: goal.priority || "medium",
+        progress: Math.min(
+            100,
+            Math.max(0, Number(goal.progress || 0))
+        ),
+        completed: Boolean(goal.completed),
+        completedAt: goal.completedAt || null
+    }));
+
+    saveGoals();
+
+    updateCategoryOptions();
+    renderGoals();
+    renderLifeWorlds();
+    renderCustomCategoryList();
+    updateGoalStatistics();
+    renderLifeBalance();
+    renderPriorityChart();
+    renderMonthlyAchievements();
+    renderGrowthInsights();
+}
+
+initialiseGoals();
