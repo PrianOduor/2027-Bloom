@@ -8,114 +8,174 @@
 
     <title>My Journal | 2027 Bloom</title>
 
-    <!-- Elegant fonts -->
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Main stylesheet -->
+    <!-- MAIN WEBSITE CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- JOURNAL CSS -->
+    <link rel="stylesheet" href="journal.css">
+
 </head>
 
 <body class="journal-body">
 
-    <!-- SIDEBAR -->
-    <!-- Copy your complete sidebar from index.html here -->
+    <!-- =====================================
+         SIDEBAR
+         Insert your complete existing sidebar
+         from index.html here.
+    ====================================== -->
 
     <main class="main-content journal-main">
 
         <section class="journal-container">
 
-            <!-- JOURNAL HEADER -->
+            <!-- =====================================
+                 JOURNAL HEADER
+            ====================================== -->
+
             <header class="journal-header">
 
-                <div>
-                    <p class="journal-eyebrow">✧ YOUR PRIVATE LITTLE UNIVERSE ✧</p>
+                <div class="journal-heading-group">
 
-                    <h1>The Art of <span>Becoming</span></h1>
+                    <p class="journal-eyebrow">
+                        ✧ YOUR PRIVATE LITTLE UNIVERSE ✧
+                    </p>
+
+                    <h1>
+                        The Art of <span>Becoming</span>
+                    </h1>
 
                     <p class="journal-subtitle">
                         A thousand little pieces of me, written with love.
                     </p>
+
                 </div>
 
                 <div class="journal-date">
+
                     <span id="journal-day"></span>
+
                     <strong id="journal-date"></strong>
+
                     <span>♡</span>
+
                 </div>
 
             </header>
 
 
-            <!-- JOURNAL NAVIGATION -->
-            <nav class="journal-library">
+            <!-- =====================================
+                 JOURNAL CATEGORIES
+            ====================================== -->
 
-                <button class="journal-tab active" data-section="diary">
+            <nav class="journal-library" aria-label="Journal categories">
+
+                <button type="button"
+                        class="journal-tab active"
+                        data-section="diary">
                     ♡ My Diary
                 </button>
 
-                <button class="journal-tab" data-section="reflections">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="reflections">
                     ☾ Reflections
                 </button>
 
-                <button class="journal-tab" data-section="gratitude">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="gratitude">
                     ✿ Gratitude
                 </button>
 
-                <button class="journal-tab" data-section="lessons">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="lessons">
                     ✧ Lessons
                 </button>
 
-                <button class="journal-tab" data-section="victories">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="victories">
                     ♕ Victories
                 </button>
 
-                <button class="journal-tab" data-section="challenges">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="challenges">
                     🦋 Growth
                 </button>
 
-                <button class="journal-tab" data-section="letters">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="letters">
                     ✉ Future Letters
                 </button>
 
-                <button class="journal-tab" data-section="private">
+                <button type="button"
+                        class="journal-tab"
+                        data-section="private">
                     ♥ Private
                 </button>
 
             </nav>
 
 
-            <!-- OPEN BOOK -->
+            <!-- =====================================
+                 OPEN JOURNAL BOOK
+            ====================================== -->
+
             <section class="journal-book">
 
                 <div class="book-spread">
 
-                    <!-- LEFT PAGE -->
+
+                    <!-- =================================
+                         LEFT PAGE — ENTRY LIBRARY
+                    ================================== -->
+
                     <article class="book-page left-page">
 
-                        <div class="page-decoration">✧ ❀ ✧</div>
+                        <div class="page-decoration">
+                            ✧ ❀ ✧
+                        </div>
 
-                        <p class="page-label">MY LITTLE COLLECTION</p>
+                        <p class="page-label">
+                            MY LITTLE COLLECTION
+                        </p>
 
-                        <h2 class="page-heading">Dear Diary...</h2>
+                        <h2 class="page-heading">
+                            Dear Diary...
+                        </h2>
 
                         <p class="page-intro">
                             Every page holds a memory.
                             Every word holds a piece of me.
                         </p>
 
-                        <div class="page-divider">♡ ───── ✧ ───── ♡</div>
+                        <div class="page-divider">
+                            ♡ ───── ✧ ───── ♡
+                        </div>
+
+
+                        <!-- ENTRY LIBRARY -->
 
                         <div class="entry-library">
 
                             <div class="library-heading">
+
                                 <h3>My Pages</h3>
 
-                                <button id="new-entry-button">
+                                <button type="button"
+                                        id="new-entry-button">
                                     + New Page
                                 </button>
+
                             </div>
 
                             <div id="journal-entry-list">
@@ -128,43 +188,70 @@
 
                         </div>
 
+
+                        <!-- LEFT PAGE FOOTER -->
+
                         <div class="left-page-footer">
+
                             <span>2027 BLOOM</span>
+
                             <span>♡</span>
+
                             <span>01</span>
+
                         </div>
 
                     </article>
 
 
-                    <!-- RIGHT PAGE -->
+
+                    <!-- =================================
+                         RIGHT PAGE — WRITING AREA
+                    ================================== -->
+
                     <article class="book-page right-page">
 
-                        <div class="page-decoration">✧</div>
+                        <div class="page-decoration">
+                            ✧
+                        </div>
+
+
+                        <!-- WRITING HEADER -->
 
                         <div class="writing-header">
 
                             <div>
-                                <p class="page-label">TODAY'S THOUGHTS</p>
+
+                                <p class="page-label">
+                                    TODAY'S THOUGHTS
+                                </p>
 
                                 <h2 id="entry-heading">
                                     A New Beginning
                                 </h2>
+
                             </div>
 
-                            <span class="bookmark-ribbon">♡</span>
+                            <span class="bookmark-ribbon">
+                                ♡
+                            </span>
 
                         </div>
 
-                        <!-- WRITING TOOLBAR -->
+
+
+                        <!-- WRITING STYLE SELECTOR -->
+
                         <div class="writing-toolbar">
 
-                            <button class="writing-mode active"
+                            <button type="button"
+                                    class="writing-mode active"
                                     data-mode="calligraphy">
                                 ✒ Calligraphy
                             </button>
 
-                            <button class="writing-mode"
+                            <button type="button"
+                                    class="writing-mode"
                                     data-mode="handwriting">
                                 ♡ Handwritten
                             </button>
@@ -172,57 +259,83 @@
                         </div>
 
 
-                        <!-- JOURNAL WRITING -->
-                        <!-- JOURNAL WRITING -->
-<div class="paper-writing-area">
 
-    <input
-        type="text"
-        id="entry-title"
-        class="entry-title-input"
-        placeholder="Give this page a title..."
-    >
+                        <!-- =================================
+                             ACTUAL JOURNAL WRITING
+                        ================================== -->
 
-    <textarea
-        id="journal-writing"
-        class="journal-writing"
-        placeholder="Dear diary, today I want to remember..."
-        maxlength="10000"
-    ></textarea>
+                        <div class="paper-writing-area">
 
-    <div class="page-writing-footer">
-        <span id="word-counter">0 / 500 words</span>
-        <span id="word-warning">✧ Every word matters</span>
-    </div>
+                            <!-- ENTRY TITLE -->
 
-</div>
+                            <input
+                                type="text"
+                                id="entry-title"
+                                class="entry-title-input"
+                                placeholder="Give this page a title..."
+                                maxlength="100"
+                                autocomplete="off"
+                                aria-label="Journal entry title"
+                            >
 
-                           
 
-  <div class="page-writing-footer">
-    <span id="word-counter">0 / 500 words</span>
-    <span id="word-warning">✧ Every word matters</span>
-   </div>
+                            <!-- ENTRY CONTENT -->
+
+                            <textarea
+                                id="journal-writing"
+                                class="journal-writing"
+                                placeholder="Dear diary, today I want to remember..."
+                                aria-label="Write your journal entry"
+                                spellcheck="true"
+                            ></textarea>
+
+
+                            <!-- WORD COUNTER: ONLY ONE -->
+
+                            <div class="page-writing-footer">
+
+                                <span id="word-counter">
+                                    0 / 500 words
+                                </span>
+
+                                <span id="word-warning">
+                                    ✧ Every word matters
+                                </span>
+
+                            </div>
 
                         </div>
 
 
-                        <!-- PAGE FOOTER -->
+
+                        <!-- =================================
+                             PAGE FOOTER AND NAVIGATION
+                        ================================== -->
+
                         <div class="right-page-footer">
 
                             <span id="save-status">
                                 ✧ Your thoughts are waiting...
                             </span>
 
+
                             <div class="page-controls">
 
-                                <button id="previous-page">
+                                <button
+                                    type="button"
+                                    id="previous-page"
+                                    aria-label="Previous page">
                                     ←
                                 </button>
 
-                                <span id="page-number">01 / 01</span>
+                                <span id="page-number">
+                                    01 / 01
+                                </span>
 
-                                <button id="next-page">
+                                <button
+                                    type="button"
+                                    id="next-page"
+                                    aria-label="Next page">
                                     →
                                 </button>
 
@@ -235,14 +348,20 @@
                 </div>
 
 
-                <!-- BOOK BOTTOM CONTROLS -->
+
+                <!-- =====================================
+                     BOOK ACTION BUTTONS
+                ====================================== -->
+
                 <div class="book-controls">
 
-                    <button id="bookmark-entry">
+                    <button type="button"
+                            id="bookmark-entry">
                         ♡ Bookmark this page
                     </button>
 
-                    <button id="save-entry">
+                    <button type="button"
+                            id="save-entry">
                         ✧ Save my thoughts
                     </button>
 
@@ -250,47 +369,84 @@
 
             </section>
 
-            <!-- JOURNAL FOOTER DECORATION -->
-<div class="journal-footer-decor">
 
-    <div class="journal-heart-garden" aria-hidden="true">
-        <span>♡</span>
-        <span>♥</span>
-        <span>♡</span>
-        <span>♥</span>
-        <span>♡</span>
-        <span>♥</span>
-        <span>♡</span>
-        <span>♥</span>
-    </div>
 
-    <div class="journal-girl">
-        <img src="journal-girl.png"
-             alt="Cute blue anime girl with her white cat and P decoration">
-    </div>
+            <!-- =====================================
+                 JOURNAL DECORATIONS
+            ====================================== -->
 
-</div>
+            <div class="journal-footer-decor">
 
-            <!-- JOURNAL FOOTNOTE -->
+                <div class="journal-heart-garden"
+                     aria-hidden="true">
+
+                    <span>♡</span>
+                    <span>♥</span>
+                    <span>♡</span>
+                    <span>♥</span>
+                    <span>♡</span>
+                    <span>♥</span>
+                    <span>♡</span>
+                    <span>♥</span>
+
+                </div>
+
+
+                <!-- JOURNAL GIRL -->
+
+                <div class="journal-girl">
+
+                    <img
+                        src="journal-girl.png"
+                        alt="Cute blue anime girl with her white cat and P decoration"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 JOURNAL QUOTE
+            ====================================== -->
+
             <footer class="journal-quote">
 
                 <p>
                     "She is becoming someone she will be proud of."
                 </p>
 
-                <span>✧ 2027 BLOOM ✧</span>
+                <span>
+                    ✧ 2027 BLOOM ✧
+                </span>
 
             </footer>
 
+
+
+            <!-- BACK TO DASHBOARD -->
+
             <a href="index.html" class="nav-link">
-       ✧ Back to Dashboard
-      </a>
+                ✧ Back to Dashboard
+            </a>
+
 
         </section>
 
     </main>
-     <script src="bloom-engine.js"></script>
-    <script src="script.js"></script>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <!-- SHARED WEBSITE ENGINE -->
+    <script src="bloom-engine.js"></script>
+
+    <!-- JOURNAL ENGINE -->
+    <script src="journal.js"></script>
 
 </body>
+
 </html>

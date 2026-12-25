@@ -1,169 +1,443 @@
 
-const dateElement = document.getElementById("current-date");
+/* =========================================
+   2027 BLOOM — DASHBOARD FUNCTIONALITY
+   BLUE DREAM EDITION
+========================================= */
 
-const today = new Date();
+document.addEventListener("DOMContentLoaded", () => {
 
-dateElement.textContent = today.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-});
+    /* =====================================
+       1. STORAGE KEYS
+    ===================================== */
 
-// ==============================
-// TODAY'S PRIORITIES
-// ==============================
+    const TASKS_KEY = "bloom2027DashboardTasks";
+    const MOOD_KEY = "bloom2027DashboardMood";
+    const WATER_KEY = "bloom2027DashboardWater";
 
-const taskList = document.getElementById("task-list");
-const addTaskButton = document.getElementById("add-task");
-const newTaskInput = document.getElementById("new-task");
+    const GOALS_KEY = "bloom2027Goals";
 
-function updateTaskProgress() {
-    const tasks = document.querySelectorAll(".task-checkbox");
-    const completed = document.querySelectorAll(".task-checkbox:checked");
-
-    const total = tasks.length;
-    const done = completed.length;
-
-    const percentage = total === 0
-        ? 0
-        : Math.round((done / total) * 100);
-
-    document.getElementById("progress-number").textContent =
-        percentage + "%";
-
-    document.querySelector(".progress-circle").style.background =
-        `conic-gradient(#DCA9D2 ${percentage * 3.6}deg,
-        rgba(255,255,255,.12) ${percentage * 3.6}deg)`;
-
-    document.getElementById("task-count").textContent =
-        `${done} of ${total} completed`;
-}
-
-taskList.addEventListener("change", updateTaskProgress);
-
-addTaskButton.addEventListener("click", function () {
-    const taskName = newTaskInput.value.trim();
-
-    if (taskName === "") return;
-
-    const task = document.createElement("label");
-    task.className = "priority-task";
-
-    task.innerHTML = `
-        <input type="checkbox" class="task-checkbox">
-        <span></span>
-        <span class="task-star">✧</span>
-    `;
-
-    task.querySelector("span:nth-child(2)").textContent = taskName;
-
-    taskList.appendChild(task);
-
-    newTaskInput.value = "";
-    updateTaskProgress();
-});
-
-
-// ==============================
-// MINI CALENDAR
-// ==============================
-
-let calendarDate = new Date();
-
-function renderCalendar() {
-    const year = calendarDate.getFullYear();
-    const month = calendarDate.getMonth();
-
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    document.getElementById("calendar-month").textContent =
-        calendarDate.toLocaleDateString("en-US", {
-            month: "long",
-            year: "numeric"
-        });
-
-    const calendar = document.getElementById("calendar-days");
-    calendar.innerHTML = "";
-
-    ["S", "M", "T", "W", "T", "F", "S"].forEach(day => {
-        const heading = document.createElement("span");
-        heading.textContent = day;
-        calendar.appendChild(heading);
-    });
-
-    for (let i = 0; i < firstDay; i++) {
-        calendar.appendChild(document.createElement("span"));
+    function saveData(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
     }
 
-    for (let day = 1; day <= daysInMonth; day++) {
-        const date = document.createElement("span");
-        date.textContent = day;
-        date.classList.add("calendar-day");
+    function loadData(key, fallback) {
+        try {
+            const saved = localStorage.getItem(key);
+            return saved === null ? fallback : JSON.parse(saved);
+        } catch (error) {
+            console.error("Could not load saved data:", error);
+            return fallback;
+        }
+    }
+
+
+    /* =====================================
+       2. CURRENT DATE
+    ===================================== */
+
+    const currentDate = document.getElementById("current-date");
+
+    function updateCurrentDate() {
+        if (!currentDate) return;
 
         const today = new Date();
 
-        if (
-            day === today.getDate() &&
-            month === today.getMonth() &&
-            year === today.getFullYear()
-        ) {
-            date.classList.add("today");
+        currentDate.textContent = today.toLocaleDateString("en-US", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    updateCurrentDate();
+
+
+    /* =====================================
+       3. DAILY PRIORITIES
+    ===================================== */
+
+    const taskList = document.getElementById("task-list");
+    const newTaskInput = document.getElementById("new-task");
+    const addTaskButton = document.getElementById("add-task");
+
+    let tasks = loadData(TASKS_KEY, null);
+
+    // Import existing HTML tasks on the first run.
+    if (tasks === null) {
+        tasks = [];
+
+        if (taskList) {
+            taskList.querySelectorAll(".priority-task").forEach(row => {
+                const checkbox = row.querySelector(".task-checkbox");
+                const label = row.querySelector("span:nth-child(2)");
+
+                if (label) {
+                    tasks.push({
+                        id: Date.now() + Math.random(),
+                        title: label.textContent.trim(),
+                        completed: checkbox ? checkbox.checked : false
+                    });
+                }
+            });
         }
 
-        calendar.appendChild(date);
+        saveData(TASKS_KEY, tasks);
     }
-}
 
-document.getElementById("previous-month").addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() - 1);
-    renderCalendar();
-});
+    const progressNumber = document.getElementById("progress-number");
+    const taskCount = document.getElementById("task-count");
 
-document.getElementById("next-month").addEventListener("click", () => {
-    calendarDate.setMonth(calendarDate.getMonth() + 1);
-    renderCalendar();
-});
+    function renderTasks() {
+        if (!taskList) return;
 
-renderCalendar();
+        taskList.innerHTML = "";
 
+        tasks.forEach(task => {
+            const row = document.createElement("div");
+            row.className = "priority-task";
 
-// ==============================
-// MOOD DIARY
-// ==============================
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "task-checkbox";
+            checkbox.checked = task.completed;
 
-const moodButtons = document.querySelectorAll("[data-mood]");
+            checkbox.addEventListener("change", () => {
+                task.completed = checkbox.checked;
+                saveData(TASKS_KEY, tasks);
+                renderTasks();
+            });
 
-moodButtons.forEach(button => {
-    button.addEventListener("click", function () {
-        moodButtons.forEach(item => item.classList.remove("selected"));
+            const label = document.createElement("span");
+            label.textContent = task.title;
 
-        this.classList.add("selected");
+            const star = document.createElement("span");
+            star.className = "task-star";
+            star.textContent = "✧";
 
-        const mood = this.dataset.mood;
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "×";
+            deleteButton.setAttribute("aria-label", "Delete task");
+            deleteButton.style.cssText =
+                "margin-left:10px;background:none;border:none;color:#E9A9CA;font-size:20px;cursor:pointer;";
 
-        document.getElementById("mood-message").textContent =
-            `Today, I'm feeling ${mood.toLowerCase()}. ♡`;
-    });
-});
+            deleteButton.addEventListener("click", () => {
+                tasks = tasks.filter(item => item.id !== task.id);
+                saveData(TASKS_KEY, tasks);
+                renderTasks();
+            });
 
-
-// ==============================
-// HYDRATION TRACKER
-// ==============================
-
-const waterGlasses = document.querySelectorAll(".water-glass");
-
-waterGlasses.forEach((glass, index) => {
-    glass.addEventListener("click", function () {
-        waterGlasses.forEach((item, i) => {
-            item.classList.toggle("filled", i <= index);
+            row.append(checkbox, label, star, deleteButton);
+            taskList.appendChild(row);
         });
 
-        document.getElementById("water-count").textContent =
-            `${index + 1} of 8 glasses`;
+        updateTaskProgress();
+    }
+
+    function updateTaskProgress() {
+        const total = tasks.length;
+        const completed = tasks.filter(task => task.completed).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        if (progressNumber) {
+            progressNumber.textContent = percentage + "%";
+        }
+
+        if (taskCount) {
+            taskCount.textContent = `${completed} of ${total} completed`;
+        }
+
+        const circle = document.querySelector(".progress-circle");
+
+        if (circle) {
+            circle.style.background = `conic-gradient(
+                #DCA9D2 ${percentage * 3.6}deg,
+                rgba(255,255,255,.12) ${percentage * 3.6}deg
+            )`;
+        }
+    }
+
+    function addTask() {
+        if (!newTaskInput) return;
+
+        const title = newTaskInput.value.trim();
+
+        if (!title) return;
+
+        tasks.push({
+            id: Date.now() + Math.random(),
+            title,
+            completed: false
+        });
+
+        saveData(TASKS_KEY, tasks);
+        newTaskInput.value = "";
+        renderTasks();
+    }
+
+    if (addTaskButton) {
+        addTaskButton.addEventListener("click", addTask);
+    }
+
+    if (newTaskInput) {
+        newTaskInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+    }
+
+    renderTasks();
+
+
+    /* =====================================
+       4. MOOD DIARY
+    ===================================== */
+
+    const moodButtons = document.querySelectorAll(
+        ".mood-options button[data-mood]"
+    );
+
+    const moodMessage = document.getElementById("mood-message");
+
+    const moodMessages = {
+        Happy: "Keep shining, beautiful. Let your happiness bloom. ✨",
+        Loved: "You are worthy of love, care and beautiful things. 💗",
+        Okay: "One step at a time. You are doing just fine. 🌷",
+        Tired: "Rest is productive too. Be gentle with yourself. 💙"
+    };
+
+    function selectMood(mood) {
+        moodButtons.forEach(button => {
+            button.classList.toggle(
+                "selected",
+                button.dataset.mood === mood
+            );
+        });
+
+        if (moodMessage) {
+            moodMessage.textContent =
+                moodMessages[mood] || "Your feelings matter. 💙";
+        }
+    }
+
+    moodButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const mood = button.dataset.mood;
+
+            saveData(MOOD_KEY, mood);
+            selectMood(mood);
+        });
     });
+
+    const savedMood = loadData(MOOD_KEY, null);
+
+    if (savedMood) {
+        selectMood(savedMood);
+    }
+
+
+    /* =====================================
+       5. HYDRATION TRACKER
+    ===================================== */
+
+    const waterGlasses = document.querySelectorAll(".water-glass");
+    const waterCount = document.getElementById("water-count");
+
+    let glassesDrunk = loadData(WATER_KEY, 0);
+
+    function updateWater() {
+        waterGlasses.forEach((glass, index) => {
+            glass.classList.toggle(
+                "filled",
+                index < glassesDrunk
+            );
+        });
+
+        if (waterCount) {
+            waterCount.textContent =
+                `${glassesDrunk} / 8 glasses completed`;
+        }
+    }
+
+    waterGlasses.forEach((glass, index) => {
+        glass.addEventListener("click", () => {
+            // Clicking a glass sets the total to that glass number.
+            glassesDrunk = index + 1;
+
+            saveData(WATER_KEY, glassesDrunk);
+            updateWater();
+        });
+    });
+
+    updateWater();
+
+
+    /* =====================================
+       6. MINI CALENDAR
+    ===================================== */
+
+    const calendarMonth = document.getElementById("calendar-month");
+    const calendarDays = document.getElementById("calendar-days");
+
+    const previousMonth = document.getElementById("previous-month");
+    const nextMonth = document.getElementById("next-month");
+
+    let displayedDate = new Date();
+    displayedDate.setDate(1);
+
+    function renderCalendar() {
+        if (!calendarMonth || !calendarDays) return;
+
+        const year = displayedDate.getFullYear();
+        const month = displayedDate.getMonth();
+
+        calendarMonth.textContent =
+            displayedDate.toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric"
+            });
+
+        calendarDays.innerHTML = "";
+
+        const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        weekdays.forEach(day => {
+            const heading = document.createElement("span");
+            heading.textContent = day;
+            calendarDays.appendChild(heading);
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            const empty = document.createElement("span");
+            calendarDays.appendChild(empty);
+        }
+
+        const today = new Date();
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateCell = document.createElement("span");
+
+            dateCell.textContent = day;
+            dateCell.classList.add("calendar-day");
+
+            if (
+                day === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear()
+            ) {
+                dateCell.classList.add("today");
+            }
+
+            calendarDays.appendChild(dateCell);
+        }
+    }
+
+    if (previousMonth) {
+        previousMonth.addEventListener("click", () => {
+            displayedDate.setMonth(displayedDate.getMonth() - 1);
+            renderCalendar();
+        });
+    }
+
+    if (nextMonth) {
+        nextMonth.addEventListener("click", () => {
+            displayedDate.setMonth(displayedDate.getMonth() + 1);
+            renderCalendar();
+        });
+    }
+
+    renderCalendar();
+
+
+    /* =====================================
+       7. YEARLY GOALS STATISTICS
+    ===================================== */
+
+    function updateYearlyGoals() {
+        const goals = loadData(GOALS_KEY, []);
+
+        const total = goals.length;
+
+        const achieved = goals.filter(goal =>
+            goal.completed === true ||
+            Number(goal.progress) >= 100
+        ).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((achieved / total) * 100);
+
+        const percentageElement =
+            document.getElementById("yearly-goals-percentage");
+
+        const achievedElement =
+            document.getElementById("yearly-goals-achieved");
+
+        const totalElement =
+            document.getElementById("yearly-goals-total");
+
+        if (percentageElement) {
+            percentageElement.textContent = percentage + "%";
+        }
+
+        if (achievedElement) {
+            achievedElement.textContent = achieved;
+        }
+
+        if (totalElement) {
+            totalElement.textContent = total;
+        }
+    }
+
+    /* =====================================
+       8. DAYS REMAINING IN 2027
+    ===================================== */
+
+    function updateDaysRemaining() {
+        const element = document.getElementById("days-remaining");
+
+        if (!element) return;
+
+        const today = new Date();
+
+        const endOfYear = new Date(2027, 11, 31);
+
+        const todayDate = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        );
+
+        const difference = Math.max(
+            0,
+            Math.ceil(
+                (endOfYear - todayDate) / (1000 * 60 * 60 * 24)
+            )
+        );
+
+        element.textContent = difference;
+    }
+
+    updateYearlyGoals();
+    updateDaysRemaining();
+
+    // Refresh goal statistics when returning to the dashboard.
+    window.addEventListener("focus", updateYearlyGoals);
+
+    window.addEventListener("storage", event => {
+        if (event.key === GOALS_KEY) {
+            updateYearlyGoals();
+        }
+    });
+
 });
 
 

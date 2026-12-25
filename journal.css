@@ -3,6 +3,13 @@
    2027 BLOOM — THE JOURNAL
 ========================================= */
 
+.journal-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(83, 119, 174, 0.22), transparent 55%),
+        linear-gradient(135deg, #0b172c, #142744 55%, #101c32);
+    color: #F5F8FD;
+}
 
 /* MAIN JOURNAL AREA */
 

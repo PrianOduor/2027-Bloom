@@ -1,0 +1,325 @@
+
+/* =========================================================
+   2027 BLOOM — LIFE WORLD WORKSPACES
+========================================================= */
+
+.bloom-workspace {
+    width: 100%;
+    padding: 35px 25px;
+    animation: workspaceBloom .45s ease;
+}
+
+@keyframes workspaceBloom {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.workspace-back {
+    border: 1px solid rgba(169, 197, 232, .5);
+    background: rgba(220, 235, 250, .35);
+    color: #334d70;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.workspace-back:hover {
+    transform: translateX(-5px);
+    background: rgba(169, 197, 232, .5);
+}
+
+.workspace-heading {
+    text-align: center;
+    padding: 45px 15px 35px;
+}
+
+.workspace-symbol {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.workspace-eyebrow {
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #7998c0;
+}
+
+.workspace-heading h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 65px);
+    color: #344d73;
+    margin: 12px 0;
+}
+
+.workspace-heading p:last-child {
+    color: #7185a2;
+}
+
+.workspace-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0 40px;
+}
+
+.workspace-stat {
+    padding: 22px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 22px;
+    background: rgba(220,235,250,.4);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(49,78,120,.08);
+}
+
+.workspace-stat strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #48658e;
+}
+
+.workspace-stat span {
+    color: #7d91ad;
+    font-size: 12px;
+}
+
+.workspace-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.workspace-feature-card {
+    padding: 26px 22px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 25px;
+    background: rgba(226,238,251,.45);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(46,76,120,.08);
+    transition: .3s ease;
+}
+
+.workspace-feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(46,76,120,.14);
+}
+
+.workspace-feature-symbol {
+    font-size: 32px;
+}
+
+.workspace-feature-card h3 {
+    color: #3c5579;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    margin: 13px 0 8px;
+}
+
+.workspace-feature-card p {
+    color: #7b8da8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.workspace-entry-count {
+    display: block;
+    margin: 17px 0;
+    font-size: 12px;
+    color: #8198b8;
+}
+
+.workspace-feature-card button,
+.workspace-entry-form button,
+.workspace-saved-actions button {
+    border: 1px solid rgba(255,255,255,.8);
+    background: linear-gradient(135deg, #dceafa, #b9d0ed);
+    color: #385477;
+    padding: 11px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.workspace-feature-card button:hover,
+.workspace-entry-form button:hover,
+.workspace-saved-actions button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(74,111,160,.2);
+}
+
+#workspace-feature-detail {
+    margin-top: 45px;
+    scroll-margin-top: 30px;
+}
+
+.workspace-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.workspace-detail-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #3c5579;
+}
+
+.workspace-detail-heading p {
+    color: #8093ad;
+    font-size: 13px;
+}
+
+.workspace-detail-heading > button {
+    border: none;
+    background: transparent;
+    color: #7087a6;
+    cursor: pointer;
+}
+
+.workspace-entry-form {
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 25px;
+    background: rgba(226,238,251,.4);
+    backdrop-filter: blur(15px);
+}
+
+.workspace-entry-form h3,
+.workspace-saved-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #405b80;
+    margin-bottom: 22px;
+}
+
+.workspace-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.workspace-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #627b9d;
+    font-size: 13px;
+}
+
+.workspace-field input,
+.workspace-field select,
+.workspace-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid rgba(169,197,232,.5);
+    border-radius: 13px;
+    outline: none;
+    color: #405777;
+    background: rgba(255,255,255,.65);
+    font: inherit;
+}
+
+.workspace-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.workspace-field input:focus,
+.workspace-field select:focus,
+.workspace-field textarea:focus {
+    border-color: #8fb5e8;
+    box-shadow: 0 0 0 3px rgba(143,181,232,.15);
+}
+
+.workspace-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.workspace-saved-section {
+    margin-top: 38px;
+}
+
+.workspace-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.workspace-saved-card {
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 8px 20px rgba(46,76,120,.06);
+}
+
+.workspace-saved-field {
+    margin-bottom: 13px;
+}
+
+.workspace-saved-field strong {
+    color: #7188a7;
+    font-size: 12px;
+}
+
+.workspace-saved-field p {
+    color: #405777;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 5px;
+}
+
+.workspace-saved-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.workspace-empty {
+    padding: 35px;
+    text-align: center;
+    color: #8298b6;
+    border: 1px dashed rgba(143,181,232,.5);
+    border-radius: 20px;
+}
+
+.workspace-empty span {
+    font-size: 30px;
+}
+
+@media (max-width: 650px) {
+    .bloom-workspace {
+        padding: 20px 12px;
+    }
+
+    .workspace-summary {
+        gap: 8px;
+    }
+
+    .workspace-stat {
+        padding: 15px 8px;
+    }
+
+    .workspace-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-detail-heading {
+        flex-direction: column;
+    }
+}
