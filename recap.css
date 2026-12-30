@@ -1,0 +1,980 @@
+
+/* =========================================
+   2027 BLOOM — RECAP
+========================================= */
+
+.recap-main {
+    padding-bottom: 60px;
+}
+
+.recap-hero {
+    position: relative;
+    text-align: center;
+    padding: 65px 25px 55px;
+    border-radius: 28px;
+    margin-bottom: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(28, 43, 75, .92),
+        rgba(91, 119, 159, .65),
+        rgba(169, 197, 232, .35)
+    );
+    border: 1px solid rgba(220, 235, 250, .35);
+    box-shadow: 0 15px 45px rgba(16, 23, 45, .18);
+    overflow: hidden;
+}
+
+.recap-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #8eadd5;
+    margin-bottom: 12px;
+}
+
+.recap-hero h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(45px, 7vw, 76px);
+    color: #fff;
+    margin: 10px 0;
+    font-weight: 400;
+}
+
+.recap-subtitle {
+    color: #e1edfa;
+    max-width: 550px;
+    margin: 12px auto;
+    line-height: 1.8;
+}
+
+.recap-hero-decoration {
+    color: #dceffa;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: rgba(220, 235, 250, .12);
+    border: 1px solid rgba(220, 235, 250, .35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(16, 23, 45, .08);
+}
+
+.recap-intro {
+    padding: 30px;
+    margin-bottom: 45px;
+}
+
+.recap-intro h2,
+.recap-section h2,
+.recap-export-card h2 {
+    font-family: "Cormorant Garamond", serif;
+    color: #dceafa;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.recap-intro p:not(.recap-eyebrow),
+.recap-export-card > p:not(.recap-eyebrow) {
+    line-height: 1.8;
+    color: inherit;
+    opacity: .85;
+}
+
+.recap-section {
+    margin: 45px 0;
+}
+
+.recap-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.recap-stat {
+    padding: 25px 15px;
+    text-align: center;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.recap-stat:hover,
+.recap-feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(169, 197, 232, .2);
+}
+
+.recap-stat > span {
+    font-size: 25px;
+}
+
+.recap-stat h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    color: #dceafa;
+    margin: 12px 0 5px;
+}
+
+.recap-stat p {
+    font-size: 13px;
+    opacity: .8;
+}
+
+.recap-month-grid,
+.recap-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.recap-month {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(169, 197, 232, .11);
+    border: 1px solid rgba(220, 235, 250, .2);
+}
+
+.recap-month h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    color: #dceafa;
+    margin-bottom: 8px;
+}
+
+.recap-month p {
+    font-size: 12px;
+    opacity: .75;
+    line-height: 1.6;
+}
+
+.recap-feature {
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(220, 235, 250, .1);
+    border: 1px solid rgba(220, 235, 250, .25);
+    transition: .3s ease;
+}
+
+.feature-icon {
+    font-size: 27px;
+}
+
+.recap-feature h3 {
+    color: #dceafa;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    margin: 14px 0 8px;
+}
+
+.recap-feature p {
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: .8;
+}
+
+.recap-export-card {
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        rgba(28, 43, 75, .92),
+        rgba(91, 119, 159, .72)
+    );
+    border: 1px solid rgba(220, 235, 250, .3);
+}
+
+.recap-export-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.recap-button {
+    border: 1px solid rgba(220, 235, 250, .5);
+    border-radius: 30px;
+    padding: 13px 20px;
+    background: rgba(220, 235, 250, .16);
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s ease;
+}
+
+.recap-button:hover {
+    background: #dceafa;
+    color: #1c2b4b;
+    transform: translateY(-3px);
+}
+
+.recap-export-note {
+    font-size: 11px;
+    opacity: .7;
+    line-height: 1.6;
+}
+
+.recap-footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #dceafa;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+}
+
+.recap-footer span {
+    display: block;
+    font-family: "Great Vibes", cursive;
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .recap-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .recap-month-grid,
+    .recap-collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .recap-month-grid,
+    .recap-collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recap-hero {
+        padding: 45px 15px;
+    }
+
+    .recap-export-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   BLOOM 2027 — SCRAPBOOK RECAP COVER
+   Keeps the original app background.
+========================================== */
+
+.scrapbook-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 690px;
+    padding: 65px 35px 45px;
+    margin-bottom: 45px;
+    text-align: center;
+
+/* Paper decorations */
+
+.scrapbook-hero::before,
+.scrapbook-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 190px;
+    height: 100px;
+    background: #2868b5;
+    opacity: .9;
+    pointer-events: none;
+}
+
+.scrapbook-hero::before {
+    top: -65px;
+    right: -65px;
+    transform: rotate(25deg);
+    border-radius: 50%;
+}
+
+.scrapbook-hero::after {
+    bottom: -75px;
+    left: -65px;
+    transform: rotate(-20deg);
+    border-radius: 50%;
+}
+
+/* Decorative tape */
+
+.scrapbook-tape {
+    position: absolute;
+    width: 150px;
+    height: 34px;
+    background: rgba(35, 104, 184, .8);
+    background-image: radial-gradient(#102c5d 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+    box-shadow: 0 3px 7px rgba(0,0,0,.12);
+    z-index: 5;
+}
+
+.tape-top {
+    top: 35px;
+    left: -35px;
+    transform: rotate(-28deg);
+}
+
+.tape-bottom {
+    right: -35px;
+    bottom: 45px;
+    transform: rotate(-28deg);
+}
+
+/* Heading */
+
+.scrapbook-heading {
+    position: relative;
+    z-index: 2;
+}
+
+.recap-script {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(48px, 7vw, 75px);
+    color: #101b42;
+    margin: 0;
+    line-height: 1.2;
+    transform: rotate(-3deg);
+}
+
+.scrapbook-heading h1 {
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(65px, 11vw, 125px);
+    font-weight: 1000;
+    letter-spacing: -7px;
+    line-height: .95;
+    color: #2368b8;
+    margin: 0;
+    text-shadow: 3px 5px 0 rgba(16, 38, 82, .09);
+}
+
+.recap-year {
+    display: block;
+    font-family: "Great Vibes", cursive;
+    font-size: 65px;
+    color: #101b42;
+    margin-top: -2px;
+    transform: rotate(-5deg);
+}
+
+/* Polaroid collage */
+
+.memory-collage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+    max-width: 850px;
+    margin: 5px auto 20px;
+}
+
+.memory-photo {
+    position: relative;
+    width: 205px;
+    padding: 12px 12px 32px;
+    background: #fffefa;
+    box-shadow: 0 9px 20px rgba(20, 38, 70, .2);
+    transition: transform .3s ease;
+}
+
+.memory-photo:hover {
+    transform: rotate(0deg) translateY(-12px);
+    z-index: 10;
+}
+
+.memory-photo p {
+    font-family: "Great Vibes", cursive;
+    font-size: 19px;
+    color: #172449;
+    margin: 9px 0 0;
+}
+
+.photo-placeholder {
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(145deg, #c6dff4, #6e9dce);
+    color: #163c70;
+}
+
+.photo-placeholder span {
+    font-size: 42px;
+}
+
+.photo-placeholder small {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+}
+
+.photo-one {
+    transform: rotate(-9deg);
+    z-index: 1;
+}
+
+.photo-two {
+    transform: rotate(-5deg) translateY(28px);
+    z-index: 3;
+}
+
+.photo-two .photo-placeholder {
+    background: linear-gradient(145deg, #d8e9f8, #4e87bd);
+}
+
+.photo-three {
+    transform: rotate(5deg) translateY(5px);
+    z-index: 4;
+}
+
+.photo-three .photo-placeholder {
+    background: linear-gradient(145deg, #f3e7d7, #a8c8e5);
+}
+
+.photo-four {
+    transform: rotate(10deg);
+    z-index: 2;
+}
+
+.photo-four .photo-placeholder {
+    background: linear-gradient(145deg, #d9e8f7, #8eb5db);
+}
+
+/* Introductory message */
+
+.scrapbook-caption {
+    max-width: 680px;
+    margin: 35px auto 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    line-height: 1.65;
+    color: #101b42;
+}
+
+/* Little decorations */
+
+.scrapbook-star {
+    position: absolute;
+    color: #2368b8;
+    font-size: 32px;
+}
+
+.star-one {
+    top: 32%;
+    left: 7%;
+}
+
+.star-two {
+    top: 55%;
+    right: 7%;
+}
+
+.star-three {
+    bottom: 13%;
+    left: 9%;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .scrapbook-hero {
+        padding: 55px 15px 35px;
+        min-height: auto;
+    }
+
+    .scrapbook-heading h1 {
+        letter-spacing: -3px;
+    }
+
+    .memory-collage {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 20px 5px;
+        min-height: auto;
+    }
+
+    .memory-photo {
+        width: 100%;
+        padding: 8px 8px 22px;
+    }
+
+    .memory-photo,
+    .photo-one,
+    .photo-two,
+    .photo-three,
+    .photo-four {
+        transform: rotate(0deg);
+    }
+
+    .photo-placeholder {
+        height: 130px;
+    }
+
+    .scrapbook-caption {
+        font-size: 19px;
+    }
+}
+
+@media print {
+    .scrapbook-hero {
+        break-inside: avoid;
+    }
+}
+
+/* =========================================
+   RECAP FUNCTIONAL ELEMENTS
+========================================= */
+
+.recap-month {
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .25s ease;
+}
+
+.recap-month:hover {
+    transform: translateY(-5px);
+    background: rgba(169, 197, 232, .24);
+}
+
+.recap-month span {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8eadd5;
+}
+
+.recap-memory-content {
+    display: grid;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.recap-memory-group {
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(220, 235, 250, .1);
+    border: 1px solid rgba(220, 235, 250, .25);
+}
+
+.recap-memory-group h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    color: #dceafa;
+    margin-bottom: 15px;
+}
+
+.recap-memory-entry {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 13px;
+    background: rgba(220, 235, 250, .1);
+}
+
+.recap-memory-entry strong {
+    color: #dceafa;
+}
+
+.recap-memory-entry p {
+    margin: 7px 0;
+    line-height: 1.6;
+}
+
+.recap-memory-entry small {
+    opacity: .65;
+}
+
+.recap-finance-panel {
+    margin-top: 25px;
+    padding: 28px;
+}
+
+.recap-finance-panel h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    color: #dceafa;
+}
+
+.recap-finance-numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.recap-finance-numbers div {
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(169, 197, 232, .12);
+}
+
+.recap-finance-numbers small,
+.recap-finance-numbers strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.recap-finance-numbers strong {
+    color: #dceafa;
+    overflow-wrap: anywhere;
+}
+
+.recap-note {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.recap-letter {
+    padding: 28px;
+}
+
+.recap-letter input,
+.recap-letter textarea {
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid rgba(220, 235, 250, .4);
+    border-radius: 12px;
+    background: rgba(220, 235, 250, .12);
+    color: inherit;
+    font-family: inherit;
+    outline: none;
+}
+
+.recap-letter textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.recap-letter input::placeholder,
+.recap-letter textarea::placeholder {
+    color: rgba(220, 235, 250, .65);
+}
+
+.recap-saved-letter {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(169, 197, 232, .12);
+}
+
+.recap-saved-letter h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    color: #dceafa;
+}
+
+.recap-saved-letter p {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.recap-saved-letter button {
+    border: 0;
+    background: transparent;
+    color: #a9c5e8;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.recap-empty {
+    padding: 25px;
+    text-align: center;
+    opacity: .7;
+}
+
+@media(max-width: 650px) {
+    .recap-finance-numbers {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .sidebar,
+    .recap-export-buttons,
+    #save-recap-letter,
+    .recap-saved-letter button {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 10px !important;
+    }
+
+    body {
+        background: white !important;
+        color: #172449 !important;
+    }
+
+    .recap-section,
+    .recap-hero,
+    .recap-stat,
+    .recap-feature,
+    .recap-month {
+        break-inside: avoid;
+    }
+}
+.recap-back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #dceafa;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+.recap-back-link:hover {
+    color: #a9c5e8;
+    transform: translateX(-4px);
+}
+
+/* =========================================
+   FINANCIAL JOURNEY — LAYOUT FIX
+========================================= */
+
+.recap-finance-panel {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px !important;
+    margin-top: 25px;
+    border-radius: 22px;
+    background: rgba(220, 235, 250, .13);
+    border: 1px solid rgba(220, 235, 250, .3);
+    backdrop-filter: blur(16px);
+}
+
+.recap-finance-panel h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 29px;
+    margin: 0 0 8px;
+    color: #dceafa;
+}
+
+.recap-finance-panel > p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.recap-finance-numbers {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.recap-finance-numbers div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    min-width: 0;
+    border-radius: 16px;
+    background: rgba(220, 235, 250, .12);
+    border: 1px solid rgba(220, 235, 250, .2);
+}
+
+.recap-finance-numbers small {
+    font-size: 13px;
+    color: #dceafa;
+}
+
+.recap-finance-numbers strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.recap-finance-panel .recap-note {
+    font-size: 12px;
+    opacity: .7;
+}
+
+/* =========================================
+   DEAR FUTURE ME — LAYOUT FIX
+========================================= */
+
+.recap-letter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 30px !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.recap-letter > p {
+    margin: 0 0 5px;
+    line-height: 1.7;
+}
+
+.recap-letter input,
+.recap-letter textarea {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px !important;
+    margin: 0 !important;
+    border: 1px solid rgba(220, 235, 250, .4);
+    border-radius: 14px;
+    background: rgba(220, 235, 250, .12);
+    color: #fff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    outline: none;
+}
+
+.recap-letter input {
+    min-height: 52px;
+}
+
+.recap-letter textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.recap-letter input:focus,
+.recap-letter textarea:focus {
+    border-color: #a9c5e8;
+    box-shadow: 0 0 12px rgba(169, 197, 232, .2);
+}
+
+.recap-letter input::placeholder,
+.recap-letter textarea::placeholder {
+    color: rgba(220, 235, 250, .7);
+}
+
+.recap-letter .recap-button {
+    align-self: flex-start;
+    min-height: 46px;
+}
+
+.recap-saved-letter {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .recap-finance-numbers {
+        grid-template-columns: 1fr !important;
+    }
+
+    .recap-letter {
+        padding: 20px !important;
+    }
+
+    .recap-letter .recap-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   MONTHLY RECAP NAVIGATION
+========================================= */
+
+.recap-month {
+    font-family: "DM Sans", sans-serif !important;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 23px;
+    cursor: pointer;
+    color: inherit;
+    border-radius: 18px;
+    transition: .3s ease;
+}
+
+.recap-month h3 {
+    font-family: "DM Sans", sans-serif !important;
+    font-size: 17px;
+    font-weight: 600;
+    color: #dceafa;
+    margin: 0;
+}
+
+.recap-month p,
+.month-open-label,
+.month-number {
+    font-family: "DM Sans", sans-serif !important;
+}
+
+.month-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a9c5e8;
+}
+
+.recap-month p {
+    font-size: 12px;
+    margin: 0;
+    opacity: .8;
+}
+
+.month-open-label {
+    font-size: 11px;
+    color: #a9c5e8;
+    margin-top: 7px;
+}
+
+.recap-month:hover {
+    transform: translateY(-5px);
+    border-color: rgba(220,235,250,.65);
+    background: rgba(169,197,232,.22);
+}
+
+#monthly-memory-details {
+    scroll-margin-top: 35px;
+}
+
+#monthly-memory-details h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    color: #dceafa;
+}
+
+.recap-empty {
+    padding: 35px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(220,235,250,.1);
+}
+
+.recap-empty h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    margin: 12px 0;
+}
+.recap-main {
+    font-family: "DM Sans", sans-serif;
+}
+
+.recap-main h1,
+.recap-main h2,
+.recap-main h3 {
+    font-family: "Cormorant Garamond", serif;
+}
+
+.recap-main .recap-script {
+    font-family: "Great Vibes", cursive;
+}

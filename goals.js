@@ -518,6 +518,133 @@ function saveWorkspaceData() {
 
 
 /* =========================================================
+   2027 BLOOM — WEEKLY GOALS HISTORY & CARRY-FORWARD
+========================================================= */
+
+const WEEKLY_HISTORY_KEY = "bloom2027WeeklyGoalHistory";
+const CURRENT_WEEK_KEY = "bloom2027CurrentGoalWeek";
+
+function getLocalDateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+// Monday is the beginning of our Bloom week.
+function getWeekStart(date = new Date()) {
+    const monday = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    );
+
+    const day = monday.getDay();
+    const difference = day === 0 ? -6 : 1 - day;
+
+    monday.setDate(monday.getDate() + difference);
+
+    return getLocalDateKey(monday);
+}
+
+function getWeeklyHistory() {
+    const history = loadFromStorage(WEEKLY_HISTORY_KEY, []);
+    return Array.isArray(history) ? history : [];
+}
+
+function saveWeeklyHistory(history) {
+    saveToStorage(WEEKLY_HISTORY_KEY, history);
+}
+
+function runWeeklyCarryForward() {
+    const currentWeek = getWeekStart();
+    const previousWeek = localStorage.getItem(CURRENT_WEEK_KEY);
+
+    // First installation: establish the current week.
+    if (!previousWeek) {
+        bloomGoals = bloomGoals.map(goal => {
+            if (goal.duration !== "weekly") return goal;
+
+            return {
+                ...goal,
+                currentWeekStart: currentWeek,
+                carryForwardCount: goal.carryForwardCount || 0
+            };
+        });
+
+        localStorage.setItem(CURRENT_WEEK_KEY, currentWeek);
+        saveGoals();
+        return;
+    }
+
+    // Nothing to do if the week has not changed.
+    if (previousWeek === currentWeek) return;
+
+    const history = getWeeklyHistory();
+
+    // Prevent duplicate history records.
+    const alreadyArchived = history.some(
+        entry => entry.weekStart === previousWeek
+    );
+
+    if (!alreadyArchived) {
+        const previousWeekGoals = bloomGoals
+            .filter(goal =>
+                goal.duration === "weekly" &&
+                (
+                    !goal.currentWeekStart ||
+                    goal.currentWeekStart <= previousWeek
+                )
+            )
+            .map(goal => ({
+                ...goal,
+                archivedWeek: previousWeek,
+                archivedAt: new Date().toISOString()
+            }));
+
+        history.push({
+            weekStart: previousWeek,
+            weekEnded: getLocalDateKey(
+                new Date(new Date(previousWeek + "T12:00:00").getTime() + 6 * 86400000)
+            ),
+            archivedAt: new Date().toISOString(),
+            goals: previousWeekGoals
+        });
+
+        saveWeeklyHistory(history);
+    }
+
+    // Carry unfinished weekly goals into the new week.
+    bloomGoals = bloomGoals.map(goal => {
+        if (goal.duration !== "weekly" || goal.completed) {
+            return goal;
+        }
+
+        const alreadyCarried = goal.currentWeekStart !== currentWeek;
+
+        return {
+            ...goal,
+            currentWeekStart: currentWeek,
+            carryForwardCount:
+                (Number(goal.carryForwardCount) || 0) +
+                (alreadyCarried ? 1 : 0),
+            lastCarriedAt: new Date().toISOString()
+        };
+    });
+
+    localStorage.setItem(CURRENT_WEEK_KEY, currentWeek);
+    saveGoals();
+
+    console.log("2027 Bloom: Weekly goals updated.");
+}
+
+// Retrieve archived weekly goals for the recap page.
+function getArchivedWeeklyGoals() {
+    return getWeeklyHistory();
+}
+
+/* =========================================================
    4. HTML ELEMENTS
 ========================================================= */
 
@@ -761,20 +888,29 @@ if (goalForm) {
 
             if (!goal.completed) goal.completedAt = null;
         } else {
-            bloomGoals.push({
-                id: generateId(),
-                title,
-                description,
-                category,
-                deadline,
-                duration,
-                priority,
-                progress,
-                completed: progress === 100,
-                completedAt: progress === 100 ? new Date().toISOString() : null,
-                createdAt: new Date().toISOString()
-            });
-        }
+             
+bloomGoals.push({
+    id: generateId(),
+    title,
+    description,
+    category,
+    deadline,
+    duration,
+    priority,
+    progress,
+    completed: progress === 100,
+    completedAt: progress === 100 ? new Date().toISOString() : null,
+    createdAt: new Date().toISOString(),
+
+    // Weekly tracking
+    currentWeekStart: duration === "weekly"
+        ? getWeekStart()
+        : null,
+
+    carryForwardCount: 0,
+    lastCarriedAt: null
+});
+
 
         saveGoals();
         closeGoalModal();
@@ -1718,7 +1854,8 @@ function refreshObservatory() {
    23. INITIALISE
 ========================================================= */
 
-function initialiseGoals() {
+function runWeeklyCarryForward();
+initialiseGoals();
     // Repair older records without deleting existing information.
     bloomGoals = bloomGoals.map(goal => ({
         ...goal,

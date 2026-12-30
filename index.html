@@ -4,10 +4,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-     <title>2027 Bloom | My Year of Becoming</title>
+    <title>2027 Bloom | My Year of Becoming</title>
 
     <!-- Elegant fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,12 +15,397 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
           rel="stylesheet">
 
-
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+
+    <!-- =================================
+         BLOOM WELCOME EXPERIENCE STYLES
+    ================================== -->
+
+    <style>
+        #bloom-welcome {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(74, 105, 157, .28), transparent 55%),
+                radial-gradient(circle at 15% 15%, rgba(169, 197, 232, .13), transparent 30%),
+                linear-gradient(145deg, #080F22, #10172D 50%, #1C2B4B);
+
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+
+        #bloom-welcome.bloom-exit {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, #ffffffaa 50%, transparent 100%),
+                radial-gradient(2px 2px at 80% 15%, #dcebfaaa 50%, transparent 100%),
+                radial-gradient(2px 2px at 30% 75%, #ffffff99 50%, transparent 100%),
+                radial-gradient(2px 2px at 90% 70%, #dcebfaaa 50%, transparent 100%),
+                radial-gradient(2px 2px at 55% 10%, #ffffff99 50%, transparent 100%),
+                radial-gradient(2px 2px at 65% 85%, #ffffffaa 50%, transparent 100%),
+                radial-gradient(2px 2px at 20% 50%, #dcebfaaa 50%, transparent 100%);
+
+            animation: starGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes starGlow {
+            from { opacity: .35; }
+            to { opacity: 1; }
+        }
+
+        .welcome-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: rgba(169, 197, 232, .08);
+            filter: blur(75px);
+            animation: glowPulse 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from {
+                transform: scale(.8);
+                opacity: .35;
+            }
+            to {
+                transform: scale(1.2);
+                opacity: .8;
+            }
+        }
+
+        .welcome-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-heart {
+            position: absolute;
+            bottom: -60px;
+            color: #c5d9f3;
+            opacity: 0;
+            animation: heartFloat linear infinite;
+            text-shadow: 0 0 15px rgba(169, 197, 232, .8);
+        }
+
+        .welcome-heart:nth-child(1) {
+            left: 8%;
+            font-size: 22px;
+            animation-duration: 11s;
+        }
+
+        .welcome-heart:nth-child(2) {
+            left: 23%;
+            font-size: 15px;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        .welcome-heart:nth-child(3) {
+            left: 75%;
+            font-size: 25px;
+            animation-duration: 12s;
+            animation-delay: 1s;
+        }
+
+        .welcome-heart:nth-child(4) {
+            left: 90%;
+            font-size: 17px;
+            animation-duration: 15s;
+            animation-delay: 4s;
+        }
+
+        .welcome-heart:nth-child(5) {
+            left: 48%;
+            font-size: 13px;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: .8; }
+            85% { opacity: .65; }
+            100% {
+                transform: translateY(-110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        .welcome-butterfly {
+            position: absolute;
+            font-size: clamp(25px, 4vw, 43px);
+            opacity: 0;
+            filter: drop-shadow(0 0 12px rgba(169, 197, 232, .8));
+        }
+
+        .butterfly-one {
+            top: 17%;
+            left: -10%;
+            animation: butterflyOne 13s ease-in-out infinite;
+        }
+
+        .butterfly-two {
+            top: 65%;
+            right: -10%;
+            animation: butterflyTwo 15s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .butterfly-three {
+            top: 35%;
+            left: -10%;
+            font-size: 25px;
+            animation: butterflyThree 17s ease-in-out infinite;
+            animation-delay: 5s;
+        }
+
+        @keyframes butterflyOne {
+            0% { transform: translate(0, 0) rotate(-15deg); opacity: 0; }
+            12% { opacity: .9; }
+            50% { transform: translate(55vw, 25vh) rotate(15deg); }
+            90% { opacity: .8; }
+            100% { transform: translate(115vw, 5vh) rotate(-10deg); opacity: 0; }
+        }
+
+        @keyframes butterflyTwo {
+            0% { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+            15% { opacity: .8; }
+            50% { transform: translate(-55vw, -30vh) rotate(-20deg); }
+            90% { opacity: .8; }
+            100% { transform: translate(-115vw, -10vh) rotate(10deg); opacity: 0; }
+        }
+
+        @keyframes butterflyThree {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: .75; }
+            50% { transform: translate(45vw, -15vh) rotate(25deg); }
+            90% { opacity: .7; }
+            100% { transform: translate(110vw, 20vh) rotate(-15deg); opacity: 0; }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 760px;
+            padding: 25px;
+        }
+
+        .welcome-emblem {
+            font-size: 28px;
+            color: #A9C5E8;
+            letter-spacing: 13px;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: welcomeReveal 1.5s ease forwards .5s;
+        }
+
+        .welcome-eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #A9C5E8;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: welcomeReveal 1.5s ease forwards 1s;
+        }
+
+        .welcome-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(48px, 9vw, 88px);
+            line-height: 1.25;
+            font-weight: 400;
+            color: #DCEBFA;
+            text-shadow: 0 0 30px rgba(169, 197, 232, .4);
+            margin: 0;
+            opacity: 0;
+            animation: welcomeReveal 2s ease forwards 1.6s;
+        }
+
+        .welcome-title span {
+            display: block;
+            color: #A9C5E8;
+        }
+
+        .welcome-divider {
+            width: 0;
+            height: 1px;
+            margin: 30px auto;
+            background: linear-gradient(90deg, transparent, #A9C5E8, transparent);
+            animation: dividerReveal 1.5s ease forwards 2.7s;
+        }
+
+        .welcome-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(18px, 3vw, 25px);
+            letter-spacing: 1px;
+            color: #DCEBFA;
+            line-height: 1.7;
+            opacity: 0;
+            animation: welcomeReveal 1.5s ease forwards 3s;
+        }
+
+        .welcome-button {
+            margin-top: 35px;
+            padding: 16px 37px;
+            border: 1px solid rgba(220, 235, 250, .55);
+            border-radius: 50px;
+            color: #10172D;
+            background: linear-gradient(120deg, #A9C5E8, #DCEBFA);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(169, 197, 232, .2);
+            opacity: 0;
+            animation: welcomeReveal 1.5s ease forwards 3.8s;
+            transition: .35s ease;
+        }
+
+        .welcome-button:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 0 40px rgba(169, 197, 232, .5);
+        }
+
+        .welcome-footer {
+            margin-top: 28px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 25px;
+            color: #A9C5E8;
+            opacity: 0;
+            animation: welcomeReveal 1.5s ease forwards 4.4s;
+        }
+
+        @keyframes welcomeReveal {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dividerReveal {
+            to { width: 180px; }
+        }
+
+        @media (max-width: 600px) {
+            .welcome-content { padding: 10px; }
+            .welcome-title { font-size: 55px; }
+            .welcome-eyebrow { letter-spacing: 3px; }
+            .welcome-button { padding: 15px 25px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #bloom-welcome *,
+            #bloom-welcome *::before,
+            #bloom-welcome *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
+    <!-- =================================
+         2027 BLOOM WELCOME EXPERIENCE
+    ================================== -->
+
+    <section id="bloom-welcome" aria-label="Welcome to 2027 Bloom">
+
+        <div class="welcome-stars"></div>
+        <div class="welcome-glow"></div>
+
+        <div class="welcome-particles" aria-hidden="true">
+            <span class="welcome-heart">♡</span>
+            <span class="welcome-heart">♥</span>
+            <span class="welcome-heart">✧</span>
+            <span class="welcome-heart">♡</span>
+            <span class="welcome-heart">♥</span>
+
+            <span class="welcome-butterfly butterfly-one">🦋</span>
+            <span class="welcome-butterfly butterfly-two">🦋</span>
+            <span class="welcome-butterfly butterfly-three">🦋</span>
+        </div>
+
+        <div class="welcome-content">
+
+            <div class="welcome-emblem">✧ ♡ ✧</div>
+
+            <p class="welcome-eyebrow">
+                YOUR LITTLE WORLD OF DREAMS
+            </p>
+
+            <h1 class="welcome-title">
+                Welcome to
+                <span>your world, beautiful.</span>
+            </h1>
+
+            <div class="welcome-divider"></div>
+
+            <p class="welcome-message">
+                A place for your dreams, your growth,
+                your memories and everything you are becoming.
+                <br>
+                Let your beautiful journey bloom.
+            </p>
+
+            <button type="button"
+                    class="welcome-button"
+                    id="enter-bloom">
+                ENTER 2027 BLOOM ♡
+            </button>
+
+            <div class="welcome-footer">
+                Your world. Your dreams. Your becoming.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         EXISTING 2027 BLOOM APPLICATION
+    ================================== -->
 
     <div class="app-container">
 
@@ -37,23 +421,23 @@
             <nav class="navigation">
 
                 <a href="#dashboard" class="nav-link active" data-page="dashboard-page">
-                  <span>✧</span> Dashboard
-               </a>
+                    <span>✧</span> Dashboard
+                </a>
 
-              <a href="vision-board.html" class="nav-link">
-                <span>♡</span> Vision Board
-            </a>
+                <a href="vision-board.html" class="nav-link">
+                    <span>♡</span> Vision Board
+                </a>
+
                 <a href="goals.html" class="nav-link">
                     <span>☾</span> Goals
                 </a>
 
                 <a href="planner.html" class="nav-link">
-               <span>✿</span>
-                Planner
+                    <span>✿</span> Planner
                 </a>
 
                 <a href="habit tracker.html" class="nav-link">
-                  <span>❀</span> Habit Tracker
+                    <span>❀</span> Habit Tracker
                 </a>
 
                 <a href="finance.html" class="nav-link">
@@ -64,10 +448,19 @@
                     <span>✎</span> Journal
                 </a>
 
-                
-
                 <a href="bucket-list.html" class="nav-link">
                     <span>☆</span> Bucket List
+                </a>
+                <a href="ceo-era.html" class="nav-link">
+                    <span>♀︎</span> My CEO Era
+                </a>
+
+                <a href="recap.html" class="nav-link">
+                    <span>📖</span> 2027 Recap
+                </a>
+
+                <a href="backup.html" class="nav-link">
+                    <span>☁️</span> Cloud Backup
                 </a>
 
             </nav>
@@ -86,207 +479,228 @@
 
             <section id="dashboard-page" class="app-page active">
 
-            <header class="welcome-section">
-                <p id="current-date"></p>
+                <header class="welcome-section">
+                    <p id="current-date"></p>
 
-                <h1>
-                    Welcome to your
-                    <span>becoming era.</span>
-                </h1>
+                    <h1>
+                        Welcome to your
+                        <span>becoming era.</span>
+                    </h1>
 
-                <p>
-                    A little progress every day
-                    creates a beautiful tomorrow. ✧
-                </p>
-            </header>
+                    <p>
+                        A little progress every day
+                        creates a beautiful tomorrow. ✧
+                    </p>
+                </header>
 
-            <!-- More dashboard sections will go here -->
-        
-<!-- TODAY'S PRIORITIES -->
-<section class="priorities-section">
+                <!-- TODAY'S PRIORITIES -->
+                <section class="priorities-section">
 
+                    <!-- BLOOM WIDGETS -->
+                    <section class="bloom-widgets">
 
-<!-- BLOOM WIDGETS -->
-<section class="bloom-widgets">
+                        <!-- DAILY AFFIRMATION -->
+                        <div class="bloom-widget affirmation-widget">
+                            <span class="widget-decoration">✧ ♡ ✧</span>
+                            <p class="little-label">A LOVE LETTER TO YOURSELF</p>
+                            <h3>Dear beautiful,</h3>
+                            <p class="affirmation-text">
+                                You are allowed to grow at your own pace.
+                                Your dreams are valid, and your future is beautiful.
+                            </p>
+                            <span class="affirmation-signature">With love, you. ♡</span>
+                        </div>
 
-    <!-- DAILY AFFIRMATION -->
-    <div class="bloom-widget affirmation-widget">
-        <span class="widget-decoration">✧ ♡ ✧</span>
-        <p class="little-label">A LOVE LETTER TO YOURSELF</p>
-        <h3>Dear beautiful,</h3>
-        <p class="affirmation-text">
-            You are allowed to grow at your own pace.
-            Your dreams are valid, and your future is beautiful.
-        </p>
-        <span class="affirmation-signature">With love, you. ♡</span>
-    </div>
+                        <!-- MINI CALENDAR -->
+                        <div class="bloom-widget calendar-widget">
+                            <div class="widget-heading">
+                                <h3>My little calendar</h3>
+                                <span>✧</span>
+                            </div>
 
-    <!-- MINI CALENDAR -->
-    <div class="bloom-widget calendar-widget">
-        <div class="widget-heading">
-            <h3>My little calendar</h3>
-            <span>✧</span>
-        </div>
+                            <div class="calendar-month">
+                                <button id="previous-month" type="button">‹</button>
+                                <h4 id="calendar-month"></h4>
+                                <button id="next-month" type="button">›</button>
+                            </div>
 
-        <div class="calendar-month">
-            <button id="previous-month" type="button">‹</button>
-            <h4 id="calendar-month"></h4>
-            <button id="next-month" type="button">›</button>
-        </div>
+                            <div class="calendar-grid" id="calendar-days"></div>
+                        </div>
 
-        <div class="calendar-grid" id="calendar-days"></div>
-    </div>
+                        <!-- MOOD DIARY -->
+                        <div class="bloom-widget mood-widget">
+                            <div class="widget-heading">
+                                <h3>Today's mood</h3>
+                                <span>♡</span>
+                            </div>
 
-    <!-- MOOD DIARY -->
-    <div class="bloom-widget mood-widget">
-        <div class="widget-heading">
-            <h3>Today's mood</h3>
-            <span>♡</span>
-        </div>
+                            <p class="little-label">How is your heart feeling today?</p>
 
-        <p class="little-label">How is your heart feeling today?</p>
+                            <div class="mood-options">
+                                <button type="button" data-mood="Happy">
+                                    <span>☺</span>
+                                    Happy
+                                </button>
 
-        <div class="mood-options">
-            <button type="button" data-mood="Happy">
-                <span>☺</span>
-                Happy
-            </button>
+                                <button type="button" data-mood="Loved">
+                                    <span>♡</span>
+                                    Loved
+                                </button>
 
-            <button type="button" data-mood="Loved">
-                <span>♡</span>
-                Loved
-            </button>
+                                <button type="button" data-mood="Okay">
+                                    <span>☻</span>
+                                    Okay
+                                </button>
 
-            <button type="button" data-mood="Okay">
-                <span>☻</span>
-                Okay
-            </button>
+                                <button type="button" data-mood="Tired">
+                                    <span>☾</span>
+                                    Tired
+                                </button>
+                            </div>
 
-            <button type="button" data-mood="Tired">
-                <span>☾</span>
-                Tired
-            </button>
-        </div>
+                            <p id="mood-message">Choose how you're feeling today. ♡</p>
+                        </div>
 
-        <p id="mood-message">Choose how you're feeling today. ♡</p>
-    </div>
+                        <!-- HYDRATION TRACKER -->
+                        <div class="bloom-widget hydration-widget">
+                            <div class="widget-heading">
+                                <h3>Hydration diary</h3>
+                                <span>♡</span>
+                            </div>
 
-    <!-- HYDRATION TRACKER -->
-    <div class="bloom-widget hydration-widget">
-        <div class="widget-heading">
-            <h3>Hydration diary</h3>
-            <span>♡</span>
-        </div>
+                            <p class="little-label">A little reminder to care for yourself.</p>
 
-        <p class="little-label">A little reminder to care for yourself.</p>
+                            <div class="water-glasses" id="water-glasses">
+                                <button type="button" class="water-glass" aria-label="Glass 1">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 2">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 3">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 4">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 5">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 6">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 7">♡</button>
+                                <button type="button" class="water-glass" aria-label="Glass 8">♡</button>
+                            </div>
 
-        <div class="water-glasses" id="water-glasses">
-            <button type="button" class="water-glass" aria-label="Glass 1">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 2">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 3">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 4">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 5">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 6">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 7">♡</button>
-            <button type="button" class="water-glass" aria-label="Glass 8">♡</button>
-        </div>
+                            <p id="water-count">0 of 8 glasses</p>
+                        </div>
 
-        <p id="water-count">0 of 8 glasses</p>
-    </div>
+                    </section>
 
-</section>
+                    <div class="section-heading">
+                        <div>
+                            <p class="little-label">A little progress every day</p>
+                            <h2>Today's little promises to myself <span>♡</span></h2>
+                        </div>
 
-</section>
+                        <div class="priority-progress">
+                            <div class="progress-circle">
+                                <span id="progress-number">0%</span>
+                            </div>
+                            <p>Daily progress</p>
+                        </div>
+                    </div>
 
-    <div class="section-heading">
-        <div>
-            <p class="little-label">A little progress every day</p>
-            <h2>Today's little promises to myself <span>♡</span></h2>
-        </div>
+                    <div class="priorities-card">
 
-        <div class="priority-progress">
-            <div class="progress-circle">
-                <span id="progress-number">0%</span>
-            </div>
-            <p>Daily progress</p>
-        </div>
-    </div>
+                        <div class="priority-top">
+                            <h3>My priorities ✧</h3>
+                            <span id="task-count">0 completed</span>
+                        </div>
 
-    <div class="priorities-card">
+                        <div class="task-list" id="task-list">
 
-        <div class="priority-top">
-            <h3>My priorities ✧</h3>
-            <span id="task-count">0 completed</span>
-        </div>
+                            <label class="priority-task">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Complete my assignments</span>
+                                <span class="task-star">✧</span>
+                            </label>
 
-        <div class="task-list" id="task-list">
+                            <label class="priority-task">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Work on my yearly goals</span>
+                                <span class="task-star">♡</span>
+                            </label>
 
-            <label class="priority-task">
-                <input type="checkbox" class="task-checkbox">
-                <span>Complete my assignments</span>
-                <span class="task-star">✧</span>
-            </label>
+                            <label class="priority-task">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Read for 30 minutes</span>
+                                <span class="task-star">✦</span>
+                            </label>
 
-            <label class="priority-task">
-                <input type="checkbox" class="task-checkbox">
-                <span>Work on my yearly goals</span>
-                <span class="task-star">♡</span>
-            </label>
+                            <label class="priority-task">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Take care of myself</span>
+                                <span class="task-star">✧</span>
+                            </label>
 
-            <label class="priority-task">
-                <input type="checkbox" class="task-checkbox">
-                <span>Read for 30 minutes</span>
-                <span class="task-star">✦</span>
-            </label>
+                        </div>
 
-            <label class="priority-task">
-                <input type="checkbox" class="task-checkbox">
-                <span>Take care of myself</span>
-                <span class="task-star">✧</span>
-            </label>
+                        <div class="add-task-area">
+                            <input type="text" id="new-task"
+                                   placeholder="Add another little promise...">
+                            <button type="button" id="add-task">+ Add task</button>
+                        </div>
 
-        </div>
+                        <div class="yearly-statistics">
 
-        <div class="add-task-area">
-            <input type="text" id="new-task"
-                placeholder="Add another little promise...">
-            <button type="button" id="add-task">+ Add task</button>
-        </div>
+                            <div class="stat-item">
+                                <h3>Yearly Goals Completed</h3>
+                                <p id="yearly-goals-percentage">0%</p>
+                            </div>
 
+                            <div class="stat-item">
+                                <h3>Goals Achieved</h3>
+                                <p id="yearly-goals-achieved">0</p>
+                                <span>out of <span id="yearly-goals-total">0</span> goals</span>
+                            </div>
 
-<div class="yearly-statistics">
+                            <div class="stat-item">
+                                <h3>Days Remaining in 2027</h3>
+                                <p id="days-remaining">0</p>
+                            </div>
 
-    <div class="stat-item">
-        <h3>Yearly Goals Completed</h3>
-        <p id="yearly-goals-percentage">0%</p>
-    </div>
+                        </div>
 
-    <div class="stat-item">
-        <h3>Goals Achieved</h3>
-        <p id="yearly-goals-achieved">0</p>
-        <span>out of <span id="yearly-goals-total">0</span> goals</span>
-    </div>
+                        <p class="priority-footer">
+                            You're doing better than you think. Keep blooming. ♡
+                        </p>
 
-    <div class="stat-item">
-        <h3>Days Remaining in 2027</h3>
-        <p id="days-remaining">0</p>
-    </div>
+                    </div>
 
-</div>
+                </section>
 
-
-        <p class="priority-footer">
-            You're doing better than you think. Keep blooming. ♡
-        </p>
-
-    </div>
-</section>
+            </section>
 
         </main>
 
     </div>
-     <script src="bloom-engine.js"></script>
+
+
+    <!-- EXISTING APPLICATION SCRIPTS -->
+    <script src="bloom-engine.js"></script>
+    <script src="daily-reset.js"></script>
+    <script src="recap.js"></script>
+    <script src="recap-data.js"></script>
     <script src="script.js"></script>
+
+
+    <!-- WELCOME SCREEN INTERACTION -->
+    <script>
+        (() => {
+            const welcome = document.getElementById("bloom-welcome");
+            const enterButton = document.getElementById("enter-bloom");
+
+            if (!welcome || !enterButton) return;
+
+            enterButton.addEventListener("click", () => {
+                welcome.classList.add("bloom-exit");
+
+                window.setTimeout(() => {
+                    welcome.remove();
+                }, 1300);
+            });
+        })();
+    </script>
 
 </body>
 </html>

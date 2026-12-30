@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Bloom | Cloud Backup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 18px;
+            font-family: 'DM Sans', sans-serif;
+            color: #DCEBFA;
+            background:
+                radial-gradient(circle at 15% 10%, #30466d 0, transparent 35%),
+                linear-gradient(135deg, #10172D, #1C2B4B);
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .back {
+            color: #A9C5E8;
+            text-decoration: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 15px 30px;
+        }
+
+        .script {
+            font-family: 'Great Vibes', cursive;
+            color: #A9C5E8;
+            font-size: 32px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 7vw, 55px);
+            margin: 8px 0;
+        }
+
+        .subtitle {
+            color: #B8C9DF;
+            line-height: 1.7;
+        }
+
+        .panel {
+            padding: 30px;
+            border: 1px solid rgba(220,235,250,.22);
+            background: rgba(255,255,255,.075);
+            backdrop-filter: blur(18px);
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin: 22px 0;
+        }
+
+        .number {
+            min-width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(169,197,232,.18);
+            display: grid;
+            place-items: center;
+            color: #DCEBFA;
+        }
+
+        .step strong { display: block; margin-bottom: 5px; }
+        .step p { margin: 0; color: #B8C9DF; line-height: 1.6; font-size: 14px; }
+
+        button {
+            width: 100%;
+            border: 0;
+            border-radius: 30px;
+            padding: 16px 20px;
+            margin-top: 14px;
+            background: linear-gradient(120deg, #A9C5E8, #DCEBFA);
+            color: #10172D;
+            font: 600 15px 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px #0004; }
+        button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 14px;
+            background: rgba(0,0,0,.15);
+            color: #DCEBFA;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #A9C5E8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 500px) {
+            .panel { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <a href="index.html" class="back">← Back to 2027 Bloom</a>
+
+        <header class="hero">
+            <div class="script">Your memories deserve protection</div>
+            <h1>Bloom Cloud Backup</h1>
+            <p class="subtitle">
+                A little safe place for everything you're building,
+                dreaming and becoming. ♡
+            </p>
+        </header>
+
+        <section class="panel">
+            <div class="step">
+                <div class="number">1</div>
+                <div>
+                    <strong>Choose your OneDrive backup folder</strong>
+                    <p>Select the Daily Backups folder you created inside 2027 Bloom Backups.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="number">2</div>
+                <div>
+                    <strong>Create your first backup</strong>
+                    <p>We'll collect your website's local records and Vision Board database.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="number">3</div>
+                <div>
+                    <strong>Save your backup</strong>
+                    <p>A dated backup file will be created in your selected OneDrive folder.</p>
+                </div>
+            </div>
+
+            <button id="backupButton">Choose Folder & Create Backup ♡</button>
+
+            <div id="status" role="status" aria-live="polite">
+                Your first backup is waiting to be created.
+            </div>
+
+            <p class="note">
+                ♡ This is a read-only backup operation. Your original browser
+                records and Vision Board data will not be modified.
+                Keep this page open while the backup is being created.
+            </p>
+        </section>
+    </main>
+
+    <script src="backup.js"></script>
+</body>
+</html>

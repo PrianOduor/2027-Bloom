@@ -1,0 +1,258 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My CEO Era ♔ | 2027 Bloom</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ceo-era.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="ceo-auth.js"></script>
+  <script defer src="ceo-estate.js"></script>
+</head>
+
+<body class="ceo-body">
+
+  <!-- PASSWORD ENTRANCE -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+
+      <div class="crown-mark">♔</div>
+
+      <p class="eyebrow">YOUR EMPIRE BEGINS HERE</p>
+
+      <h1>My CEO Era</h1>
+
+      <p class="auth-copy">
+        A private little headquarters for the empire you're building.
+      </p>
+
+      <div id="auth-setup" hidden>
+        <label for="new-password">Create your private password</label>
+
+        <input
+          id="new-password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="At least 12 characters"
+        >
+
+        <label for="confirm-password">Confirm password</label>
+
+        <input
+          id="confirm-password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Enter it again"
+        >
+
+        <button id="create-password" class="primary-btn">
+          Create my private entrance
+        </button>
+      </div>
+
+      <div id="auth-login" hidden>
+        <label for="login-password">Your password</label>
+
+        <input
+          id="login-password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+        >
+
+        <button id="login-button" class="primary-btn">
+          Unlock My CEO Era
+        </button>
+      </div>
+
+      <p id="auth-message" class="auth-message" aria-live="polite"></p>
+
+      <p class="auth-footnote">
+        Your password gate is local-browser protection. A public GitHub Pages
+        site cannot provide server-grade privacy by itself.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- MAIN CEO WORKSPACE -->
+  <div id="app" class="app-shell" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <a class="brand" href="#headquarters" aria-label="My CEO Era home">
+        <span class="brand-crown">♔</span>
+
+        <span>
+          <b>MY CEO ERA</b>
+          <small>THE EMPIRE EDITION</small>
+        </span>
+      </a>
+
+      <div class="profile-chip">
+        <span class="profile-orb">✦</span>
+
+        <span>
+          <b>Welcome, CEO</b>
+          <small>Founder & Visionary</small>
+        </span>
+      </div>
+
+
+      <nav id="ceo-nav" class="main-nav" aria-label="CEO navigation">
+
+        <button class="nav-link active" data-page="headquarters">
+          <span>⌂</span> CEO Headquarters
+        </button>
+
+        <button class="nav-link" data-page="portfolio">
+          <span>♕</span> My Empire Portfolio
+        </button>
+
+
+        <p class="nav-caption">THE EMPIRE BUILDER</p>
+
+        <button class="nav-link" data-page="ideas">
+          <span>✧</span> Business Ideas
+        </button>
+
+        <button class="nav-link" data-page="roadmap">
+          <span>➤</span> Launch Roadmap
+        </button>
+
+        <button class="nav-link" data-page="finances">
+          <span>◈</span> Business Finances
+        </button>
+
+        <button class="nav-link" data-page="inventory">
+          <span>❀</span> Suppliers & Inventory
+        </button>
+
+        <button class="nav-link" data-page="sales">
+          <span>♡</span> Customers & Sales
+        </button>
+
+        <button class="nav-link" data-page="marketing">
+          <span>✦</span> Marketing & Branding
+        </button>
+
+        <button class="nav-link" data-page="growth">
+          <span>↗</span> Growth & Expansion
+        </button>
+
+
+        <p class="nav-caption">THE PRIVATE VAULT</p>
+
+        <button class="nav-link" data-page="vision">
+          <span>☆</span> Empire Vision Board
+        </button>
+
+        <button class="nav-link" data-page="opportunities">
+          <span>◇</span> Opportunity Vault
+        </button>
+
+        <button class="nav-link" data-page="assets">
+          <span>⌂</span> Assets & Investments
+        </button>
+
+        <button class="nav-link" data-page="team">
+          <span>♙</span> Team & Leadership
+        </button>
+
+        <button class="nav-link" data-page="documents">
+          <span>▤</span> Contracts & Documents
+        </button>
+
+        <button class="nav-link" data-page="journal">
+          <span>✎</span> CEO Journal
+        </button>
+
+      </nav>
+
+
+      <div class="sidebar-bottom">
+
+        <button id="export-data" class="soft-btn">
+          ⇩ Export my records
+        </button>
+
+        <button id="lock-button" class="lock-link">
+          ♧ Lock private vault
+        </button>
+
+        <a href="index.html" class="back-link">
+          ← Back to 2027 Bloom
+        </a>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+      <header class="topbar">
+
+        <div>
+          <p class="eyebrow" id="top-eyebrow">
+            THE EMPIRE AT A GLANCE
+          </p>
+
+          <h2 id="page-heading">
+            CEO Headquarters
+          </h2>
+        </div>
+
+        <div class="top-actions">
+          <span class="today-pill" id="today-label"></span>
+          <span class="butterfly">🦋</span>
+        </div>
+
+      </header>
+
+
+      <div class="decor decor-one">♡</div>
+      <div class="decor decor-two">✧</div>
+
+
+      <section
+        id="page-content"
+        class="page-content"
+        aria-live="polite"
+      ></section>
+
+
+      <footer class="page-footer">
+        Built with intention. Led with vision. ♡
+        <span>MY CEO ERA</span>
+      </footer>
+
+    </main>
+
+  </div>
+  <a href="index.html" class="back-dashboard">
+    ← Back to Dashboard
+  </a>
+
+
+  <!-- NOTIFICATIONS -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Recap | My Year of Becoming</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="recap.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <main class="main-content recap-main">
+
+        
+<header class="recap-hero scrapbook-hero">
+
+    <div class="scrapbook-tape tape-top"></div>
+    <div class="scrapbook-tape tape-bottom"></div>
+
+    <div class="scrapbook-heading">
+        <p class="recap-script">End of Year</p>
+        <h1>RECAP</h1>
+        <span class="recap-year">2027</span>
+    </div>
+
+    <div class="memory-collage">
+
+        <div class="memory-photo photo-one">
+            <div class="photo-placeholder">
+                <span>✿</span>
+                <small>Beautiful beginnings</small>
+            </div>
+            <p>Little moments ♡</p>
+        </div>
+
+        <div class="memory-photo photo-two">
+            <div class="photo-placeholder">
+                <span>🦋</span>
+                <small>Dreams in progress</small>
+            </div>
+            <p>She kept growing</p>
+        </div>
+
+        <div class="memory-photo photo-three">
+            <div class="photo-placeholder">
+                <span>✧</span>
+                <small>Memories to keep</small>
+            </div>
+            <p>Unforgettable days</p>
+        </div>
+
+        <div class="memory-photo photo-four">
+            <div class="photo-placeholder">
+                <span>♡</span>
+                <small>A year of becoming</small>
+            </div>
+            <p>My favourite chapter</p>
+        </div>
+
+    </div>
+
+    <p class="scrapbook-caption">
+        Here's a look back at 2027 — a year filled with
+        growth, learning, beautiful memories and becoming.
+    </p>
+
+    <span class="scrapbook-star star-one">✧</span>
+    <span class="scrapbook-star star-two">♡</span>
+    <span class="scrapbook-star star-three">✦</span>
+
+</header>
+
+
+        <section class="recap-intro glass-card">
+            <div>
+                <p class="recap-eyebrow">DEAR FUTURE ME</p>
+                <h2>Look how far you've come.</h2>
+                <p>
+                    Your little victories, your lessons, your memories,
+                    your growth and every dream you dared to pursue.
+                    They're all worth keeping.
+                </p>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <div class="recap-section-heading">
+                <div>
+                    <p class="recap-eyebrow">THE BIG PICTURE</p>
+                    <h2>My Year at a Glance</h2>
+                </div>
+            </div>
+
+            <div class="recap-stat-grid">
+                <article class="recap-stat glass-card">
+                    <span>♡</span>
+                    <h3 id="recap-goals">0</h3>
+                    <p>Goals recorded</p>
+                </article>
+
+                <article class="recap-stat glass-card">
+                    <span>✧</span>
+                    <h3 id="recap-completed">0</h3>
+                    <p>Goals completed</p>
+                </article>
+
+                <article class="recap-stat glass-card">
+                    <span>✎</span>
+                    <h3 id="recap-journals">0</h3>
+                    <p>Journal entries</p>
+                </article>
+
+                <article class="recap-stat glass-card">
+                    <span>♡</span>
+                    <h3 id="recap-habits">0</h3>
+                    <p>Habits recorded</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <p class="recap-eyebrow">YOUR STORY, MONTH BY MONTH</p>
+            <h2>Monthly Memories</h2>
+            
+            <div class="recap-month-grid" id="recap-months"></div>
+        </section>
+
+
+
+<!-- MONTHLY MEMORY DETAILS -->
+<section class="recap-section" id="monthly-memory-details" hidden>
+    <p class="recap-eyebrow">A LITTLE TRIP DOWN MEMORY LANE</p>
+    <h2 id="selected-month-title">January Memories</h2>
+    <div id="selected-month-content" class="recap-memory-content"></div>
+</section>
+
+<!-- FINANCIAL AND PERSONAL STATISTICS -->
+<section class="recap-section">
+    <p class="recap-eyebrow">THE NUMBERS BEHIND YOUR GROWTH</p>
+    <h2>My Progress Report</h2>
+
+    <div class="recap-stat-grid">
+        <article class="recap-stat glass-card">
+            <span>📅</span>
+            <h3 id="recap-planner">0</h3>
+            <p>Planner events</p>
+        </article>
+
+        <article class="recap-stat glass-card">
+            <span>🌷</span>
+            <h3 id="recap-bucket">0</h3>
+            <p>Bucket list experiences completed</p>
+        </article>
+
+        <article class="recap-stat glass-card">
+            <span>💙</span>
+            <h3 id="recap-visions">0</h3>
+            <p>Vision board items</p>
+        </article>
+
+        <article class="recap-stat glass-card">
+            <span>✨</span>
+            <h3 id="recap-transactions">0</h3>
+            <p>Financial records</p>
+        </article>
+    </div>
+
+    <div class="recap-finance-panel glass-card">
+        <h3>My Financial Journey</h3>
+        <p>Kenyan Shillings (KES)</p>
+        <div class="recap-finance-numbers">
+            <div>
+                <small>Total income</small>
+                <strong id="recap-income">KES 0</strong>
+            </div>
+            <div>
+                <small>Total expenses</small>
+                <strong id="recap-expenses">KES 0</strong>
+            </div>
+            <div>
+                <small>Balance</small>
+                <strong id="recap-balance">KES 0</strong>
+            </div>
+        </div>
+        <p class="recap-note">Your existing finance records are read, not changed.</p>
+    </div>
+</section>
+
+<!-- LETTER TO FUTURE SELF -->
+<section class="recap-section">
+    <p class="recap-eyebrow">A LETTER THROUGH TIME</p>
+    <h2>Dear Future Me...</h2>
+
+    <div class="recap-letter glass-card">
+        <p>Write something you never want to forget about this year.</p>
+
+        <input id="recap-letter-title"
+               type="text"
+               placeholder="Give your letter a title...">
+
+        <textarea id="recap-letter-text"
+                  rows="7"
+                  placeholder="Dear future me, I hope you remember..."></textarea>
+
+        <button id="save-recap-letter" class="recap-button">
+            Save My Letter ♡
+        </button>
+
+        <div id="recap-saved-letters"></div>
+    </div>
+</section>
+
+
+        <section class="recap-section">
+            <p class="recap-eyebrow">EVERY LITTLE THING COUNTS</p>
+            <h2>Your Bloom Collection</h2>
+
+            <div class="recap-collection-grid">
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">🎓</span>
+                    <h3>Academic & Career</h3>
+                    <p>Your projects, milestones, skills and achievements.</p>
+                </article>
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Financial Growth</h3>
+                    <p>Your income, expenses, savings and money milestones.</p>
+                </article>
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">🦋</span>
+                    <h3>Personal Growth</h3>
+                    <p>Your habits, lessons, wellness and transformations.</p>
+                </article>
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">🌷</span>
+                    <h3>Vision Board Review</h3>
+                    <p>Compare the dreams you set with what you achieved.</p>
+                </article>
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">📸</span>
+                    <h3>Memories & Moments</h3>
+                    <p>Keep your photographs, memorable days and highlights.</p>
+                </article>
+
+                <article class="recap-feature glass-card">
+                    <span class="feature-icon">💌</span>
+                    <h3>Letters to Myself</h3>
+                    <p>Revisit the promises and letters you wrote to your future self.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="recap-section">
+            <div class="recap-export-card">
+                <p class="recap-eyebrow">KEEP YOUR MEMORIES FOREVER</p>
+                <h2>Export My 2027 Yearbook</h2>
+                <p>
+                    Save your Bloom journey in formats you can keep,
+                    open and revisit even outside this app.
+                </p>
+
+                <div class="recap-export-buttons">
+                    <button id="export-json" class="recap-button">
+                        Download JSON Backup
+                    </button>
+
+                    <button id="export-csv" class="recap-button">
+                        Download Excel-Compatible File
+                    </button>
+
+                    <button id="export-zip" class="recap-button">
+                        Download Complete ZIP
+                    </button>
+
+                    <button id="export-pdf" class="recap-button">
+                        Create PDF Yearbook
+                    </button>
+                </div>
+
+                <p class="recap-export-note">
+                    Your exports are generated from data currently available
+                    in this browser. Cloud backup will be connected separately.
+                </p>
+            </div>
+        </section>
+
+        <footer class="recap-footer">
+            <p>With love, from the woman you were becoming. ♡</p>
+            <span>2027 Bloom</span>
+        </footer>
+
+    </main>
+
+</div>
+
+     <a href="index.html" class="nav-link">
+       ✧ Back to Dashboard
+      </a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="bloom-engine.js"></script>
+<script src="recap.js"></script>
+<script src="recap-data.js"></script>
+<script src="recap.js"></script>
+
+</body>
+</html>
