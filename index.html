@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,28 +8,44 @@
 
     <title>2027 Bloom | My Year of Becoming</title>
 
-    <!-- Elegant fonts -->
+    <!-- Daily Welcome Check -->
+    <script>
+        (() => {
+            const now = new Date();
+
+            const today = [
+                now.getFullYear(),
+                String(now.getMonth() + 1).padStart(2, "0"),
+                String(now.getDate()).padStart(2, "0")
+            ].join("-");
+
+            if (localStorage.getItem("bloomWelcomeDate") === today) {
+                document.documentElement.classList.add("skip-bloom-welcome");
+            }
+        })();
+    </script>
+
+    <!-- Elegant Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
 
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js');
-        }
-    </script>
-
-    <!-- =================================
-         BLOOM WELCOME EXPERIENCE STYLES
-    ================================== -->
-
+    <!-- Hide welcome immediately if already visited today -->
     <style>
+        html.skip-bloom-welcome #bloom-welcome {
+            display: none !important;
+        }
+
+        /* =================================
+           BLOOM WELCOME EXPERIENCE STYLES
+        ================================= */
+
         #bloom-welcome {
             position: fixed;
             inset: 0;
@@ -61,6 +77,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
+
             background-image:
                 radial-gradient(2px 2px at 10% 20%, #ffffffaa 50%, transparent 100%),
                 radial-gradient(2px 2px at 80% 15%, #dcebfaaa 50%, transparent 100%),
@@ -93,6 +110,7 @@
                 transform: scale(.8);
                 opacity: .35;
             }
+
             to {
                 transform: scale(1.2);
                 opacity: .8;
@@ -154,8 +172,10 @@
                 transform: translateY(0) rotate(0deg);
                 opacity: 0;
             }
+
             15% { opacity: .8; }
             85% { opacity: .65; }
+
             100% {
                 transform: translateY(-110vh) rotate(35deg);
                 opacity: 0;
@@ -191,27 +211,63 @@
         }
 
         @keyframes butterflyOne {
-            0% { transform: translate(0, 0) rotate(-15deg); opacity: 0; }
+            0% {
+                transform: translate(0, 0) rotate(-15deg);
+                opacity: 0;
+            }
+
             12% { opacity: .9; }
-            50% { transform: translate(55vw, 25vh) rotate(15deg); }
+
+            50% {
+                transform: translate(55vw, 25vh) rotate(15deg);
+            }
+
             90% { opacity: .8; }
-            100% { transform: translate(115vw, 5vh) rotate(-10deg); opacity: 0; }
+
+            100% {
+                transform: translate(115vw, 5vh) rotate(-10deg);
+                opacity: 0;
+            }
         }
 
         @keyframes butterflyTwo {
-            0% { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+            0% {
+                transform: translate(0, 0) rotate(15deg);
+                opacity: 0;
+            }
+
             15% { opacity: .8; }
-            50% { transform: translate(-55vw, -30vh) rotate(-20deg); }
+
+            50% {
+                transform: translate(-55vw, -30vh) rotate(-20deg);
+            }
+
             90% { opacity: .8; }
-            100% { transform: translate(-115vw, -10vh) rotate(10deg); opacity: 0; }
+
+            100% {
+                transform: translate(-115vw, -10vh) rotate(10deg);
+                opacity: 0;
+            }
         }
 
         @keyframes butterflyThree {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+
             15% { opacity: .75; }
-            50% { transform: translate(45vw, -15vh) rotate(25deg); }
+
+            50% {
+                transform: translate(45vw, -15vh) rotate(25deg);
+            }
+
             90% { opacity: .7; }
-            100% { transform: translate(110vw, 20vh) rotate(-15deg); opacity: 0; }
+
+            100% {
+                transform: translate(110vw, 20vh) rotate(-15deg);
+                opacity: 0;
+            }
         }
 
         .welcome-content {
@@ -314,6 +370,7 @@
                 opacity: 0;
                 transform: translateY(22px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -325,10 +382,21 @@
         }
 
         @media (max-width: 600px) {
-            .welcome-content { padding: 10px; }
-            .welcome-title { font-size: 55px; }
-            .welcome-eyebrow { letter-spacing: 3px; }
-            .welcome-button { padding: 15px 25px; }
+            .welcome-content {
+                padding: 10px;
+            }
+
+            .welcome-title {
+                font-size: 55px;
+            }
+
+            .welcome-eyebrow {
+                letter-spacing: 3px;
+            }
+
+            .welcome-button {
+                padding: 15px 25px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -340,6 +408,18 @@
             }
         }
     </style>
+
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .catch(error => {
+                        console.error('Service worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 
 </head>
 
@@ -355,6 +435,7 @@
         <div class="welcome-glow"></div>
 
         <div class="welcome-particles" aria-hidden="true">
+
             <span class="welcome-heart">♡</span>
             <span class="welcome-heart">♥</span>
             <span class="welcome-heart">✧</span>
@@ -364,6 +445,7 @@
             <span class="welcome-butterfly butterfly-one">🦋</span>
             <span class="welcome-butterfly butterfly-two">🦋</span>
             <span class="welcome-butterfly butterfly-three">🦋</span>
+
         </div>
 
         <div class="welcome-content">
@@ -420,7 +502,9 @@
 
             <nav class="navigation">
 
-                <a href="#dashboard" class="nav-link active" data-page="dashboard-page">
+                <a href="#dashboard"
+                   class="nav-link active"
+                   data-page="dashboard-page">
                     <span>✧</span> Dashboard
                 </a>
 
@@ -451,6 +535,7 @@
                 <a href="bucket-list.html" class="nav-link">
                     <span>☆</span> Bucket List
                 </a>
+
                 <a href="ceo-era.html" class="nav-link">
                     <span>♀︎</span> My CEO Era
                 </a>
@@ -466,9 +551,11 @@
             </nav>
 
             <div class="sidebar-bottom">
+
                 <a href="settings.html" class="nav-link">
                     <span>⚙</span> Settings
                 </a>
+
             </div>
 
         </aside>
@@ -479,7 +566,9 @@
 
             <section id="dashboard-page" class="app-page active">
 
+                <!-- DASHBOARD WELCOME -->
                 <header class="welcome-section">
+
                     <p id="current-date"></p>
 
                     <h1>
@@ -491,52 +580,88 @@
                         A little progress every day
                         creates a beautiful tomorrow. ✧
                     </p>
+
                 </header>
+
 
                 <!-- TODAY'S PRIORITIES -->
                 <section class="priorities-section">
 
+
                     <!-- BLOOM WIDGETS -->
                     <section class="bloom-widgets">
 
+
                         <!-- DAILY AFFIRMATION -->
                         <div class="bloom-widget affirmation-widget">
+
                             <span class="widget-decoration">✧ ♡ ✧</span>
-                            <p class="little-label">A LOVE LETTER TO YOURSELF</p>
+
+                            <p class="little-label">
+                                A LOVE LETTER TO YOURSELF
+                            </p>
+
                             <h3>Dear beautiful,</h3>
+
                             <p class="affirmation-text">
                                 You are allowed to grow at your own pace.
                                 Your dreams are valid, and your future is beautiful.
                             </p>
-                            <span class="affirmation-signature">With love, you. ♡</span>
+
+                            <span class="affirmation-signature">
+                                With love, you. ♡
+                            </span>
+
                         </div>
+
 
                         <!-- MINI CALENDAR -->
                         <div class="bloom-widget calendar-widget">
+
                             <div class="widget-heading">
+
                                 <h3>My little calendar</h3>
+
                                 <span>✧</span>
+
                             </div>
 
                             <div class="calendar-month">
-                                <button id="previous-month" type="button">‹</button>
+
+                                <button id="previous-month" type="button">
+                                    ‹
+                                </button>
+
                                 <h4 id="calendar-month"></h4>
-                                <button id="next-month" type="button">›</button>
+
+                                <button id="next-month" type="button">
+                                    ›
+                                </button>
+
                             </div>
 
                             <div class="calendar-grid" id="calendar-days"></div>
+
                         </div>
+
 
                         <!-- MOOD DIARY -->
                         <div class="bloom-widget mood-widget">
+
                             <div class="widget-heading">
+
                                 <h3>Today's mood</h3>
+
                                 <span>♡</span>
+
                             </div>
 
-                            <p class="little-label">How is your heart feeling today?</p>
+                            <p class="little-label">
+                                How is your heart feeling today?
+                            </p>
 
                             <div class="mood-options">
+
                                 <button type="button" data-mood="Happy">
                                     <span>☺</span>
                                     Happy
@@ -556,113 +681,227 @@
                                     <span>☾</span>
                                     Tired
                                 </button>
+
                             </div>
 
-                            <p id="mood-message">Choose how you're feeling today. ♡</p>
+                            <p id="mood-message">
+                                Choose how you're feeling today. ♡
+                            </p>
+
                         </div>
+
 
                         <!-- HYDRATION TRACKER -->
                         <div class="bloom-widget hydration-widget">
+
                             <div class="widget-heading">
+
                                 <h3>Hydration diary</h3>
+
                                 <span>♡</span>
+
                             </div>
 
-                            <p class="little-label">A little reminder to care for yourself.</p>
+                            <p class="little-label">
+                                A little reminder to care for yourself.
+                            </p>
 
                             <div class="water-glasses" id="water-glasses">
-                                <button type="button" class="water-glass" aria-label="Glass 1">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 2">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 3">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 4">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 5">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 6">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 7">♡</button>
-                                <button type="button" class="water-glass" aria-label="Glass 8">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 1">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 2">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 3">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 4">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 5">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 6">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 7">♡</button>
+
+                                <button type="button" class="water-glass"
+                                    aria-label="Glass 8">♡</button>
+
                             </div>
 
-                            <p id="water-count">0 of 8 glasses</p>
+                            <p id="water-count">
+                                0 of 8 glasses
+                            </p>
+
                         </div>
 
                     </section>
 
+
+                    <!-- DAILY PRIORITIES HEADING -->
                     <div class="section-heading">
+
                         <div>
-                            <p class="little-label">A little progress every day</p>
-                            <h2>Today's little promises to myself <span>♡</span></h2>
+
+                            <p class="little-label">
+                                A little progress every day
+                            </p>
+
+                            <h2>
+                                Today's little promises to myself
+                                <span>♡</span>
+                            </h2>
+
                         </div>
 
                         <div class="priority-progress">
+
                             <div class="progress-circle">
+
                                 <span id="progress-number">0%</span>
+
                             </div>
+
                             <p>Daily progress</p>
+
                         </div>
+
                     </div>
 
+
+                    <!-- PRIORITIES CARD -->
                     <div class="priorities-card">
 
                         <div class="priority-top">
+
                             <h3>My priorities ✧</h3>
-                            <span id="task-count">0 completed</span>
+
+                            <span id="task-count">
+                                0 completed
+                            </span>
+
                         </div>
 
+
+                        <!-- TASK LIST -->
                         <div class="task-list" id="task-list">
 
                             <label class="priority-task">
-                                <input type="checkbox" class="task-checkbox">
+
+                                <input type="checkbox"
+                                       class="task-checkbox">
+
                                 <span>Complete my assignments</span>
+
                                 <span class="task-star">✧</span>
+
                             </label>
 
+
                             <label class="priority-task">
-                                <input type="checkbox" class="task-checkbox">
+
+                                <input type="checkbox"
+                                       class="task-checkbox">
+
                                 <span>Work on my yearly goals</span>
+
                                 <span class="task-star">♡</span>
+
                             </label>
 
+
                             <label class="priority-task">
-                                <input type="checkbox" class="task-checkbox">
+
+                                <input type="checkbox"
+                                       class="task-checkbox">
+
                                 <span>Read for 30 minutes</span>
+
                                 <span class="task-star">✦</span>
+
                             </label>
+
 
                             <label class="priority-task">
-                                <input type="checkbox" class="task-checkbox">
+
+                                <input type="checkbox"
+                                       class="task-checkbox">
+
                                 <span>Take care of myself</span>
+
                                 <span class="task-star">✧</span>
+
                             </label>
 
                         </div>
 
+
+                        <!-- ADD TASK -->
                         <div class="add-task-area">
-                            <input type="text" id="new-task"
+
+                            <input type="text"
+                                   id="new-task"
                                    placeholder="Add another little promise...">
-                            <button type="button" id="add-task">+ Add task</button>
+
+                            <button type="button" id="add-task">
+                                + Add task
+                            </button>
+
                         </div>
 
+
+                        <!-- YEARLY STATISTICS -->
                         <div class="yearly-statistics">
 
                             <div class="stat-item">
+
                                 <h3>Yearly Goals Completed</h3>
-                                <p id="yearly-goals-percentage">0%</p>
+
+                                <p id="yearly-goals-percentage">
+                                    0%
+                                </p>
+
                             </div>
 
+
                             <div class="stat-item">
+
                                 <h3>Goals Achieved</h3>
-                                <p id="yearly-goals-achieved">0</p>
-                                <span>out of <span id="yearly-goals-total">0</span> goals</span>
+
+                                <p id="yearly-goals-achieved">
+                                    0
+                                </p>
+
+                                <span>
+                                    out of
+                                    <span id="yearly-goals-total">0</span>
+                                    goals
+                                </span>
+
                             </div>
 
+
                             <div class="stat-item">
+
                                 <h3>Days Remaining in 2027</h3>
-                                <p id="days-remaining">0</p>
+
+                                <p id="days-remaining">
+                                    0
+                                </p>
+
                             </div>
 
                         </div>
 
+
                         <p class="priority-footer">
-                            You're doing better than you think. Keep blooming. ♡
+                            You're doing better than you think.
+                            Keep blooming. ♡
                         </p>
 
                     </div>
@@ -676,7 +915,10 @@
     </div>
 
 
-    <!-- EXISTING APPLICATION SCRIPTS -->
+    <!-- =================================
+         EXISTING APPLICATION SCRIPTS
+    ================================== -->
+
     <script src="bloom-engine.js"></script>
     <script src="daily-reset.js"></script>
     <script src="recap.js"></script>
@@ -684,23 +926,54 @@
     <script src="script.js"></script>
 
 
-    <!-- WELCOME SCREEN INTERACTION -->
+    <!-- =================================
+         DAILY WELCOME SCREEN INTERACTION
+    ================================== -->
+
     <script>
         (() => {
+
             const welcome = document.getElementById("bloom-welcome");
             const enterButton = document.getElementById("enter-bloom");
 
             if (!welcome || !enterButton) return;
 
+            // Get today's local date
+            const now = new Date();
+
+            const today = [
+                now.getFullYear(),
+                String(now.getMonth() + 1).padStart(2, "0"),
+                String(now.getDate()).padStart(2, "0")
+            ].join("-");
+
+            const lastWelcome = localStorage.getItem("bloomWelcomeDate");
+
+            // If already welcomed today, remove the welcome screen
+            if (lastWelcome === today) {
+                welcome.remove();
+                return;
+            }
+
+            // User enters 2027 Bloom
             enterButton.addEventListener("click", () => {
+
+                // Save today's welcome date
+                localStorage.setItem("bloomWelcomeDate", today);
+
+                // Begin welcome screen exit animation
                 welcome.classList.add("bloom-exit");
 
+                // Remove welcome screen after animation
                 window.setTimeout(() => {
                     welcome.remove();
                 }, 1300);
+
             });
+
         })();
     </script>
 
 </body>
 </html>
+```

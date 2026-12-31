@@ -879,44 +879,45 @@ if (goalForm) {
             goal.duration = duration;
             goal.priority = priority;
             goal.progress = progress;
+            goal.completed = progress === 100;
 
-            if (progress === 100 && !goal.completed) {
+            if (goal.completed && !goal.completedAt) {
                 goal.completedAt = new Date().toISOString();
             }
 
-            goal.completed = progress === 100;
+            if (!goal.completed) {
+                goal.completedAt = null;
+            }
 
-            if (!goal.completed) goal.completedAt = null;
         } else {
-             
-bloomGoals.push({
-    id: generateId(),
-    title,
-    description,
-    category,
-    deadline,
-    duration,
-    priority,
-    progress,
-    completed: progress === 100,
-    completedAt: progress === 100 ? new Date().toISOString() : null,
-    createdAt: new Date().toISOString(),
-
-    // Weekly tracking
-    currentWeekStart: duration === "weekly"
-        ? getWeekStart()
-        : null,
-
-    carryForwardCount: 0,
-    lastCarriedAt: null
-});
-
+            bloomGoals.push({
+                id: generateId(),
+                title,
+                description,
+                category,
+                deadline,
+                duration,
+                priority,
+                progress,
+                completed: progress === 100,
+                completedAt: progress === 100
+                    ? new Date().toISOString()
+                    : null,
+                createdAt: new Date().toISOString(),
+                currentWeekStart: duration === "weekly"
+                    ? getWeekStart()
+                    : null,
+                carryForwardCount: 0,
+                lastCarriedAt: null
+            });
+        }
 
         saveGoals();
         closeGoalModal();
         refreshObservatory();
     });
 }
+
 
 
 /* =========================================================
@@ -1849,13 +1850,12 @@ function refreshObservatory() {
     }
 }
 
-
 /* =========================================================
    23. INITIALISE
 ========================================================= */
 
-function runWeeklyCarryForward();
-initialiseGoals();
+function initialiseGoals() {
+
     // Repair older records without deleting existing information.
     bloomGoals = bloomGoals.map(goal => ({
         ...goal,
@@ -1866,13 +1866,20 @@ initialiseGoals();
         deadline: goal.deadline || "",
         duration: goal.duration || "yearly",
         priority: goal.priority || "medium",
-        progress: Math.min(100, Math.max(0, Number(goal.progress || 0))),
+        progress: Math.min(
+            100,
+            Math.max(0, Number(goal.progress || 0))
+        ),
         completed: Boolean(goal.completed),
         completedAt: goal.completedAt || null
     }));
 
     saveGoals();
 
+    // Update weekly goals.
+    runWeeklyCarryForward();
+
+    // Connect filters and render the Goals Observatory.
     bindGoalFilters();
     updateCategoryOptions();
     renderGoals();
@@ -1883,6 +1890,9 @@ initialiseGoals();
     renderPriorityChart();
     renderMonthlyAchievements();
     renderGrowthInsights();
+
+    console.log("2027 Bloom Goals Observatory initialized successfully.");
 }
 
+// Start the application.
 initialiseGoals();

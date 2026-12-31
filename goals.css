@@ -323,3 +323,244 @@
         flex-direction: column;
     }
 }
+/* =====================================================
+   2027 BLOOM — DEFINITIVE LIFE WORLD BALLOON FIX
+   Scoped specifically to the Goals Life Worlds section
+===================================================== */
+
+.goals-observatory .life-worlds-section .life-worlds-ribbon {
+    position: relative;
+    padding: 45px 12px 65px;
+    overflow: visible;
+}
+
+.goals-observatory .life-worlds-section .life-worlds-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 45px 30px !important;
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    justify-items: center;
+    overflow: visible;
+}
+
+.goals-observatory .life-worlds-section .life-world-card {
+    position: relative;
+    width: 100%;
+    max-width: 235px;
+    min-height: 225px !important;
+    padding: 25px 15px !important;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow: visible !important;
+
+    border-radius: 50% 50% 46% 46% / 43% 43% 57% 57% !important;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 22%,
+            rgba(255,255,255,.48),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.34),
+            rgba(169,197,232,.24),
+            rgba(213,183,215,.25)
+        ) !important;
+
+    border: 1px solid rgba(255,255,255,.58) !important;
+
+    box-shadow:
+        inset 8px 8px 20px rgba(255,255,255,.24),
+        inset -8px -8px 20px rgba(164,184,230,.15),
+        0 14px 30px rgba(111,145,205,.20) !important;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    animation: bloomBalloonFloat 4s ease-in-out infinite;
+    animation-delay: calc(var(--balloon-index, 0) * .25s);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+/* Floating movement */
+
+@keyframes bloomBalloonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Balloon shine */
+
+.goals-observatory .life-worlds-section .life-world-card::before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 17px;
+    top: 20px;
+    left: 22%;
+    border-radius: 50%;
+    background: rgba(255,255,255,.42);
+    filter: blur(7px);
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+
+/* Balloon string */
+
+.goals-observatory .life-worlds-section .life-world-card::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 52px;
+    bottom: -52px;
+    left: 50%;
+    background: linear-gradient(
+        rgba(225,219,255,.9),
+        rgba(233,169,202,.55)
+    );
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* Balloon contents */
+
+.goals-observatory .life-world-section .life-world-card .world-symbol {
+    font-size: 32px;
+    margin-bottom: 9px;
+}
+
+.goals-observatory .life-worlds-section .life-world-card .world-symbol {
+    font-size: 32px;
+    margin-bottom: 9px;
+    filter: drop-shadow(0 3px 8px rgba(255,255,255,.6));
+}
+
+.goals-observatory .life-worlds-section .life-world-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: #F5F8FD;
+}
+
+.goals-observatory .life-worlds-section .life-world-card .world-count {
+    font-size: 11px;
+    margin-bottom: 12px;
+    color: #DCEBFA;
+}
+
+.goals-observatory .life-worlds-section .world-progress-track {
+    width: 75%;
+    height: 5px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.25);
+    overflow: hidden;
+}
+
+.goals-observatory .life-worlds-section .world-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #E9A9CA,
+        #D5B7D7,
+        #FFFFFF
+    );
+    transition: width .6s ease;
+}
+
+.goals-observatory .life-worlds-section .world-percentage {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #F5F8FD;
+}
+
+/* Explore button */
+
+.goals-observatory .life-worlds-section .world-explore-button {
+    margin-top: 12px;
+    padding: 7px 13px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 22px;
+    background: rgba(255,255,255,.15);
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.goals-observatory .life-worlds-section .world-explore-button:hover {
+    background: rgba(255,255,255,.32);
+    transform: scale(1.08);
+}
+
+/* Balloon hover */
+
+.goals-observatory .life-worlds-section .life-world-card:hover {
+    transform: translateY(-12px) scale(1.06);
+    animation-play-state: paused;
+    box-shadow:
+        inset 8px 8px 20px rgba(255,255,255,.3),
+        0 18px 38px rgba(139,166,225,.3),
+        0 0 20px rgba(225,205,255,.3) !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .goals-observatory .life-worlds-section .life-worlds-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 40px 18px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .goals-observatory .life-worlds-section .life-worlds-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 35px 15px !important;
+    }
+
+    .goals-observatory .life-worlds-section .life-world-card {
+        min-height: 195px !important;
+    }
+}
+/* =========================================
+   2027 BLOOM — SIX BALLOONS ACROSS
+========================================= */
+
+.life-worlds-section #life-worlds-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 12px 8px !important;
+    box-sizing: border-box !important;
+    justify-items: stretch !important;
+    align-items: start !important;
+}
+
+/* Keep the existing balloon styling */
+.life-worlds-section #life-worlds-grid .life-world-card {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
