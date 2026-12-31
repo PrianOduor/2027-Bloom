@@ -1,18 +1,20 @@
 
-/* =========================================
+/* =========================================================
    2027 BLOOM — THE JOURNAL ENGINE
-   Version 1.0
-========================================= */
+   Version 2.0 — INFINITE JOURNAL PAGES
+========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* =====================================
-       1. JOURNAL CONFIGURATION
-    ===================================== */
+    /* =====================================================
+       1. CONFIGURATION
+    ===================================================== */
 
     const STORAGE_KEY = "bloom_2027_journal_v1";
     const PASSWORD_KEY = "bloom_2027_journal_password";
-    const MAX_WORDS = 500;
+    const MODE_KEY = "bloom_journal_writing_mode";
+
+    const MAX_WORDS = 1000;
 
     const categories = [
         "diary",
@@ -26,15 +28,18 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     let entries = [];
+
     let currentEntryId = null;
     let currentPage = 0;
     let currentCategory = "diary";
     let currentMode = "calligraphy";
     let privateUnlocked = false;
+    let isLoadingPage = false;
 
-    /* =====================================
-       2. GET HTML ELEMENTS
-    ===================================== */
+
+    /* =====================================================
+       2. HTML ELEMENTS
+    ===================================================== */
 
     const entryTitle = document.getElementById("entry-title");
     const journalWriting = document.getElementById("journal-writing");
@@ -61,9 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const writingModes = document.querySelectorAll(".writing-mode");
 
 
-    /* =====================================
+    /* =====================================================
        3. DATE DISPLAY
-    ===================================== */
+    ===================================================== */
 
     function updateDate() {
 
@@ -91,32 +96,15 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDate();
 
 
-    /* =====================================
+    /* =====================================================
        4. WORD COUNT
-    ===================================== */
+    ===================================================== */
 
     function countWords(text) {
 
-        const trimmed = text.trim();
+        const matches = text.match(/\S+/g);
 
-        if (!trimmed) return 0;
-
-        return trimmed.split(/\s+/).length;
-    }
-
-
-    function enforceWordLimit() {
-
-        let words = journalWriting.value.trim().split(/\s+/);
-
-        if (words.length > MAX_WORDS) {
-
-            words = words.slice(0, MAX_WORDS);
-
-            journalWriting.value = words.join(" ");
-        }
-
-        updateWordCounter();
+        return matches ? matches.length : 0;
     }
 
 
@@ -129,30 +117,101 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${total} / ${MAX_WORDS} words`;
         }
 
-        if (wordWarning) {
+        if (!wordWarning) return;
 
-            if (total >= MAX_WORDS) {
+        if (total >= MAX_WORDS) {
 
-                wordWarning.textContent =
-                    "♡ This page is full";
+            wordWarning.textContent =
+                "♡ Your next page is waiting";
 
-            } else if (total >= 450) {
+        } else if (total >= 900) {
 
-                wordWarning.textContent =
-                    "✧ Almost at your page limit";
+            wordWarning.textContent =
+                "✧ Almost ready for your next page";
 
-            } else {
+        } else {
 
-                wordWarning.textContent =
-                    "✧ Every word matters";
-            }
+            wordWarning.textContent =
+                "✧ Every word matters";
         }
     }
 
 
-    /* =====================================
-       5. STORAGE
-    ===================================== */
+    /* =====================================================
+       5. SPLIT CONTENT INTO 1000-WORD PAGES
+    ===================================================== */
+
+    function splitContent(text) {
+
+        const words = text.match(/\S+\s*/g) || [];
+
+        const firstPage = words.slice(0, MAX_WORDS).join("");
+
+        const remainingContent = words
+            .slice(MAX_WORDS)
+            .join("");
+
+        return {
+            firstPage,
+            remainingContent
+        };
+    }
+
+
+    /* =====================================================
+       6. STORAGE
+    ===================================================== */
+
+    function normalizeEntry(entry) {
+
+        if (!entry || typeof entry !== "object") {
+            return null;
+        }
+
+        if (!entry.id) {
+            entry.id = generateId();
+        }
+
+        if (!categories.includes(entry.category)) {
+            entry.category = "diary";
+        }
+
+        if (!Array.isArray(entry.pages)) {
+            entry.pages = [
+                { content: entry.content || "" }
+            ];
+        }
+
+        entry.pages = entry.pages.map(page => {
+
+            if (typeof page === "string") {
+                return { content: page };
+            }
+
+            return {
+                content: typeof page?.content === "string"
+                    ? page.content
+                    : ""
+            };
+        });
+
+        if (entry.pages.length === 0) {
+            entry.pages = [{ content: "" }];
+        }
+
+        entry.title = entry.title || "";
+
+        entry.dateCreated =
+            entry.dateCreated || new Date().toISOString();
+
+        entry.dateUpdated =
+            entry.dateUpdated || entry.dateCreated;
+
+        entry.bookmarked = Boolean(entry.bookmarked);
+
+        return entry;
+    }
+
 
     function loadJournal() {
 
@@ -160,22 +219,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const stored = localStorage.getItem(STORAGE_KEY);
 
-            if (stored) {
-
-                const parsed = JSON.parse(stored);
-
-                entries = Array.isArray(parsed) ? parsed : [];
-
-            } else {
-
+            if (!stored) {
                 entries = [];
+                return;
             }
+
+            const parsed = JSON.parse(stored);
+
+            entries = Array.isArray(parsed)
+                ? parsed.map(normalizeEntry).filter(Boolean)
+                : [];
 
         } catch (error) {
 
             console.error("Journal loading error:", error);
 
             entries = [];
+
+            showSaveStatus("Unable to load journal data.");
         }
     }
 
@@ -197,7 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error("Journal saving error:", error);
 
-            showSaveStatus("Unable to save. Check your browser storage.");
+            showSaveStatus(
+                "Unable to save. Browser storage may be full."
+            );
 
             return false;
         }
@@ -206,15 +269,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showSaveStatus(message) {
 
-        if (!saveStatus) return;
-
-        saveStatus.textContent = message;
+        if (saveStatus) {
+            saveStatus.textContent = message;
+        }
     }
 
 
-    /* =====================================
-       6. ENTRY HELPERS
-    ===================================== */
+    /* =====================================================
+       7. ENTRY HELPERS
+    ===================================================== */
 
     function generateId() {
 
@@ -231,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return entries.find(
             entry => entry.id === currentEntryId
-        );
+        ) || null;
     }
 
 
@@ -241,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             id: generateId(),
 
-            category: category,
+            category,
 
             title: "",
 
@@ -252,9 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bookmarked: false,
 
             pages: [
-                {
-                    content: ""
-                }
+                { content: "" }
             ]
         };
 
@@ -274,15 +335,70 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       7. SAVE CURRENT PAGE
-    ===================================== */
+    function ensureCurrentEntry() {
+
+        let entry = getCurrentEntry();
+
+        if (!entry) {
+            entry = createEntry(currentCategory);
+        }
+
+        return entry;
+    }
+
+
+    /* =====================================================
+       8. AUTOMATIC PAGE DISTRIBUTION
+    ===================================================== */
+
+    function distributeOverflow(entry, pageIndex, content) {
+
+        const result = splitContent(content);
+
+        entry.pages[pageIndex] = {
+            content: result.firstPage
+        };
+
+        if (result.remainingContent.length > 0) {
+
+            const nextIndex = pageIndex + 1;
+
+            if (!entry.pages[nextIndex]) {
+
+                entry.pages[nextIndex] = {
+                    content: ""
+                };
+            }
+
+            const existingNextContent =
+                entry.pages[nextIndex].content || "";
+
+            const combinedContent =
+                result.remainingContent +
+                existingNextContent;
+
+            distributeOverflow(
+                entry,
+                nextIndex,
+                combinedContent
+            );
+
+        } else if (!entry.pages[pageIndex + 1]) {
+
+            // No unnecessary page is created.
+        }
+    }
+
+
+    /* =====================================================
+       9. SAVE CURRENT PAGE
+    ===================================================== */
 
     function saveCurrentPage() {
 
         const entry = getCurrentEntry();
 
-        if (!entry) return;
+        if (!entry || isLoadingPage) return;
 
         if (!entry.pages[currentPage]) {
 
@@ -293,33 +409,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
         entry.title = entryTitle.value.trim();
 
-        entry.pages[currentPage].content =
-            journalWriting.value;
+        distributeOverflow(
+            entry,
+            currentPage,
+            journalWriting.value
+        );
 
         entry.dateUpdated = new Date().toISOString();
 
-        saveJournalData();
+        const saved = saveJournalData();
+
+        updateWordCounter();
+
+        updatePageNumber();
+
+        updateBookmarkButton();
 
         renderEntryList();
+
+        return saved;
     }
 
 
-    /* =====================================
-       8. DISPLAY CURRENT ENTRY
-    ===================================== */
+    /* =====================================================
+       10. DISPLAY CURRENT ENTRY
+    ===================================================== */
 
     function displayCurrentEntry() {
 
         const entry = getCurrentEntry();
 
+        isLoadingPage = true;
+
         if (!entry) {
 
             entryTitle.value = "";
+
             journalWriting.value = "";
 
             if (entryHeading) {
                 entryHeading.textContent = "A New Beginning";
             }
+
+            isLoadingPage = false;
 
             updateWordCounter();
             updatePageNumber();
@@ -328,11 +460,17 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const page = entry.pages[currentPage];
+        if (!entry.pages[currentPage]) {
+
+            entry.pages[currentPage] = {
+                content: ""
+            };
+        }
 
         entryTitle.value = entry.title || "";
 
-        journalWriting.value = page ? page.content : "";
+        journalWriting.value =
+            entry.pages[currentPage].content || "";
 
         if (entryHeading) {
 
@@ -340,19 +478,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 entry.title || "A New Beginning";
         }
 
+        isLoadingPage = false;
+
         updateWordCounter();
-
         updatePageNumber();
-
         updateBookmarkButton();
 
         showSaveStatus("✧ Your thoughts are ready...");
     }
 
 
-    /* =====================================
-       9. PAGE NAVIGATION
-    ===================================== */
+    /* =====================================================
+       11. PAGE NUMBER
+    ===================================================== */
 
     function updatePageNumber() {
 
@@ -369,16 +507,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pageNumber.textContent =
             `${String(currentPage + 1).padStart(2, "0")} / ${String(entry.pages.length).padStart(2, "0")}`;
+
+        if (previousButton) {
+            previousButton.disabled = currentPage === 0;
+        }
+
+        if (nextButton) {
+            nextButton.disabled =
+                currentPage >= entry.pages.length - 1 &&
+                countWords(journalWriting.value) < MAX_WORDS;
+        }
     }
 
+
+    /* =====================================================
+       12. PREVIOUS PAGE
+    ===================================================== */
 
     function turnToPreviousPage() {
 
         const entry = getCurrentEntry();
 
-        if (!entry) return;
-
-        if (currentPage <= 0) {
+        if (!entry || currentPage <= 0) {
 
             showSaveStatus("♡ You are on the first page");
 
@@ -390,8 +540,14 @@ document.addEventListener("DOMContentLoaded", () => {
         currentPage--;
 
         displayCurrentEntry();
+
+        renderEntryList();
     }
 
+
+    /* =====================================================
+       13. NEXT PAGE
+    ===================================================== */
 
     function turnToNextPage() {
 
@@ -401,7 +557,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         saveCurrentPage();
 
-        if (currentPage === entry.pages.length - 1) {
+        if (currentPage >= entry.pages.length - 1) {
+
+            if (countWords(journalWriting.value) < MAX_WORDS) {
+
+                showSaveStatus(
+                    "♡ Finish this page before creating another."
+                );
+
+                return;
+            }
 
             entry.pages.push({
                 content: ""
@@ -413,12 +578,71 @@ document.addEventListener("DOMContentLoaded", () => {
         saveJournalData();
 
         displayCurrentEntry();
+
+        renderEntryList();
     }
 
 
-    /* =====================================
-       10. ENTRY LIST
-    ===================================== */
+    /* =====================================================
+       14. AUTOMATIC PAGINATION WHILE WRITING
+    ===================================================== */
+
+    function handleWritingInput() {
+
+        if (isLoadingPage) return;
+
+        const entry = ensureCurrentEntry();
+
+        const typedContent = journalWriting.value;
+
+        const previousPage = currentPage;
+
+        distributeOverflow(
+            entry,
+            currentPage,
+            typedContent
+        );
+
+        const currentPageContent =
+            entry.pages[previousPage].content;
+
+        const overflowOccurred =
+            currentPageContent !== typedContent;
+
+        entry.dateUpdated = new Date().toISOString();
+
+        if (overflowOccurred) {
+
+            const nextIndex = previousPage + 1;
+
+            currentPage = nextIndex;
+
+            displayCurrentEntry();
+
+            renderEntryList();
+
+            saveJournalData();
+
+            showSaveStatus(
+                "♡ A new page has opened. Keep writing..."
+            );
+
+        } else {
+
+            updateWordCounter();
+
+            updatePageNumber();
+
+            saveJournalData();
+
+            renderEntryList();
+        }
+    }
+
+
+    /* =====================================================
+       15. ENTRY LIBRARY
+    ===================================================== */
 
     function renderEntryList() {
 
@@ -456,6 +680,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 item.classList.add("active");
             }
 
+            item.setAttribute("role", "button");
+            item.setAttribute("tabindex", "0");
+
             const title = document.createElement("div");
 
             title.className = "journal-entry-title";
@@ -463,17 +690,23 @@ document.addEventListener("DOMContentLoaded", () => {
             title.textContent =
                 entry.title || "Untitled memories";
 
+            const details = document.createElement("div");
+
+            details.className = "journal-entry-details";
+
             const date = document.createElement("small");
 
             date.textContent = new Date(
                 entry.dateUpdated
             ).toLocaleDateString();
 
-            const details = document.createElement("div");
+            const pageCount = document.createElement("small");
 
-            details.className = "journal-entry-details";
+            pageCount.textContent =
+                `${entry.pages.length} page${entry.pages.length === 1 ? "" : "s"}`;
 
             details.appendChild(date);
+            details.appendChild(pageCount);
 
             if (entry.bookmarked) {
 
@@ -507,7 +740,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             item.appendChild(deleteButton);
 
-            item.addEventListener("click", () => {
+
+            // OPEN SAVED ENTRY
+
+            function openEntry() {
+
+                if (entry.id === currentEntryId) return;
 
                 saveCurrentPage();
 
@@ -518,6 +756,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 displayCurrentEntry();
 
                 renderEntryList();
+            }
+
+            item.addEventListener("click", openEntry);
+
+            item.addEventListener("keydown", event => {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    openEntry();
+                }
             });
 
             entryList.appendChild(item);
@@ -525,9 +778,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       11. DELETE ENTRY
-    ===================================== */
+    /* =====================================================
+       16. DELETE ENTRY
+    ===================================================== */
 
     function deleteEntry(id) {
 
@@ -552,9 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (replacement) {
-
                 currentEntryId = replacement.id;
-
             }
         }
 
@@ -566,19 +817,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       12. CATEGORY NAVIGATION
-    ===================================== */
+    /* =====================================================
+       17. CATEGORY NAVIGATION
+    ===================================================== */
 
-    function changeCategory(category) {
+    async function changeCategory(category) {
 
         if (!categories.includes(category)) return;
 
         if (category === "private" && !privateUnlocked) {
 
-            if (!unlockPrivateJournal()) {
-                return;
-            }
+            const unlocked = await unlockPrivateJournal();
+
+            if (!unlocked) return;
         }
 
         saveCurrentPage();
@@ -602,15 +853,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (firstEntry) {
-
             currentEntryId = firstEntry.id;
-
-            displayCurrentEntry();
-
-        } else {
-
-            displayCurrentEntry();
         }
+
+        displayCurrentEntry();
 
         renderEntryList();
     }
@@ -625,9 +871,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       13. PRIVATE JOURNAL PASSWORD
-    ===================================== */
+    /* =====================================================
+       18. PRIVATE JOURNAL PASSWORD
+    ===================================================== */
 
     async function hashPassword(password) {
 
@@ -646,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         throw new Error(
-            "Secure password hashing is unavailable. Open the site using localhost or HTTPS."
+            "Secure password hashing is unavailable. Use localhost or HTTPS."
         );
     }
 
@@ -661,14 +907,16 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!storedPassword) {
 
                 const newPassword = prompt(
-                    "♡ Welcome to your private little world.\n\nCreate a password for your private journal:"
+                    "♡ Welcome to your private little world.\n\nCreate a password:"
                 );
 
                 if (!newPassword) return false;
 
                 if (newPassword.length < 4) {
 
-                    alert("Please choose a password with at least 4 characters.");
+                    alert(
+                        "Please choose a password with at least 4 characters."
+                    );
 
                     return false;
                 }
@@ -688,7 +936,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const enteredPassword = prompt(
-                "♡ Hey gorgeous, welcome back.\n\nEnter your private journal password:"
+                "♡ Welcome back.\n\nEnter your private journal password:"
             );
 
             if (!enteredPassword) return false;
@@ -702,7 +950,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 privateUnlocked = true;
 
                 return true;
-
             }
 
             alert("That password isn't correct. Try again.");
@@ -713,16 +960,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error("Private journal error:", error);
 
-            alert(error.message || "Unable to unlock your private journal.");
+            alert(
+                error.message ||
+                "Unable to unlock your private journal."
+            );
 
             return false;
         }
     }
 
 
-    /* =====================================
-       14. CALLIGRAPHY / HANDWRITING MODES
-    ===================================== */
+    /* =====================================================
+       19. WRITING MODES
+    ===================================================== */
 
     function setWritingMode(mode) {
 
@@ -741,10 +991,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        localStorage.setItem(
-            "bloom_journal_writing_mode",
-            currentMode
-        );
+        localStorage.setItem(MODE_KEY, currentMode);
     }
 
 
@@ -757,9 +1004,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    const savedMode = localStorage.getItem(
-        "bloom_journal_writing_mode"
-    );
+    const savedMode = localStorage.getItem(MODE_KEY);
 
     setWritingMode(
         savedMode === "handwriting"
@@ -768,9 +1013,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
-    /* =====================================
-       15. BOOKMARK ENTRIES
-    ===================================== */
+    /* =====================================================
+       20. BOOKMARKS
+    ===================================================== */
 
     function updateBookmarkButton() {
 
@@ -809,9 +1054,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       16. BUTTON EVENTS
-    ===================================== */
+    /* =====================================================
+       21. NEW ENTRY
+    ===================================================== */
 
     if (newEntryButton) {
 
@@ -828,21 +1073,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    /* =====================================================
+       22. SAVE BUTTON
+    ===================================================== */
+
     if (saveButton) {
 
         saveButton.addEventListener("click", () => {
 
-            if (!currentEntryId) {
-
-                createEntry(currentCategory);
-            }
+            const entry = ensureCurrentEntry();
 
             saveCurrentPage();
 
-            showSaveStatus("♡ Saved with love!");
+            showSaveStatus(
+                "♡ Your thoughts have been saved with love!"
+            );
+
+            renderEntryList();
         });
     }
 
+
+    /* =====================================================
+       23. PAGE NAVIGATION EVENTS
+    ===================================================== */
 
     if (previousButton) {
 
@@ -851,7 +1105,6 @@ document.addEventListener("DOMContentLoaded", () => {
             turnToPreviousPage
         );
     }
-
 
     if (nextButton) {
 
@@ -862,57 +1115,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       17. AUTOMATIC SAVING
-    ===================================== */
+    /* =====================================================
+       24. WRITING EVENTS
+    ===================================================== */
 
     if (journalWriting) {
 
-        journalWriting.addEventListener("input", () => {
-
-            enforceWordLimit();
-
-            if (currentEntryId) {
-
-                saveCurrentPage();
-
-            } else {
-
-                showSaveStatus("✧ Save your first thoughts...");
-            }
-        });
+        journalWriting.addEventListener(
+            "input",
+            handleWritingInput
+        );
     }
 
+
+    /* =====================================================
+       25. TITLE EVENTS
+    ===================================================== */
 
     if (entryTitle) {
 
         entryTitle.addEventListener("input", () => {
 
-            const entry = getCurrentEntry();
+            const entry = ensureCurrentEntry();
 
-            if (entry) {
+            entry.title = entryTitle.value.trim();
 
-                entry.title = entryTitle.value.trim();
+            entry.dateUpdated = new Date().toISOString();
 
-                entry.dateUpdated = new Date().toISOString();
+            if (entryHeading) {
 
-                if (entryHeading) {
-
-                    entryHeading.textContent =
-                        entry.title || "A New Beginning";
-                }
-
-                saveJournalData();
-
-                renderEntryList();
+                entryHeading.textContent =
+                    entry.title || "A New Beginning";
             }
+
+            saveJournalData();
+
+            renderEntryList();
         });
     }
 
 
-    /* =====================================
-       18. START THE JOURNAL
-    ===================================== */
+    /* =====================================================
+       26. INITIALIZE JOURNAL
+    ===================================================== */
 
     loadJournal();
 
@@ -926,17 +1171,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         currentPage = 0;
 
-        displayCurrentEntry();
-
-    } else {
-
-        displayCurrentEntry();
     }
+
+    displayCurrentEntry();
 
     renderEntryList();
 
     updateWordCounter();
 
-    console.log("♡ 2027 Bloom Journal is ready!");
+    updatePageNumber();
+
+    console.log(
+        "♡ 2027 Bloom Journal — Infinite Pages Engine Ready!"
+    );
 
 });
