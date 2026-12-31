@@ -324,16 +324,14 @@
     min-height: 350px;
     position: relative;
     padding-left: 18px;
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0px,
-            transparent 34px,
-            rgba(122, 151, 183, 0.28) 35px
-        );
+
+    /* The writing lines now belong to the textarea */
+    background: transparent;
+
     border-left: 1px solid rgba(199, 142, 187, 0.55);
-    background-position: 0 12px;
 }
+
+/* ENTRY TITLE */
 
 .entry-title-input {
     width: 100%;
@@ -345,6 +343,7 @@
     font-weight: 600;
     color: #344F75;
     margin-bottom: 12px;
+    box-sizing: border-box;
 }
 
 .entry-title-input::placeholder {
@@ -352,18 +351,43 @@
     font-style: italic;
 }
 
+/* JOURNAL TEXTAREA — ALIGNED RULED LINES */
+
 .journal-writing {
+    display: block;
     width: 100%;
     min-height: 300px;
     resize: vertical;
+
     border: none;
     outline: none;
-    background: transparent;
+    box-shadow: none;
+
     color: #35527B;
     font-family: 'Great Vibes', cursive;
     font-size: 25px;
+
+    /* Text and ruled lines use identical spacing */
     line-height: 35px;
+
+    /* No extra vertical padding to shift the text */
     padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: transparent;
+
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 34px,
+        rgba(122, 151, 183, 0.28) 34px,
+        rgba(122, 151, 183, 0.28) 35px
+    );
+
+    background-size: 100% 35px;
+    background-position: 0 0;
+    background-repeat: repeat;
 }
 
 .journal-writing::placeholder {
@@ -376,6 +400,7 @@
 .journal-writing.handwriting-mode {
     font-family: 'Dancing Script', cursive;
     font-size: 24px;
+    line-height: 35px;
 }
 
 /* PAGE FOOTERS */
@@ -528,6 +553,9 @@
     }
 
 }
+
+/* SAVED JOURNAL ENTRIES */
+
 .journal-entry-title {
     font-family: 'Dancing Script', cursive;
     font-size: 20px;
